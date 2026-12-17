@@ -2,37 +2,25 @@
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.getElementById('global-nav');
 
+function setMenu(open) {
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+  nav.classList.toggle('is-open', open);
+}
+
 toggle.addEventListener('click', () => {
-  const open = toggle.getAttribute('aria-expanded') === 'true';
-  toggle.setAttribute('aria-expanded', String(!open));
-  toggle.setAttribute('aria-label', open ? 'メニューを開く' : 'メニューを閉じる');
-  nav.classList.toggle('is-open', !open);
+  setMenu(toggle.getAttribute('aria-expanded') !== 'true');
 });
 
 // メニュー内のリンクを押したら閉じる
 nav.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'メニューを開く');
-    nav.classList.remove('is-open');
-  });
+  link.addEventListener('click', () => setMenu(false));
 });
 
-// スクロールに合わせてふわっと表示
-const targets = document.querySelectorAll(
-  '.section-head, .section-lead, .strength, .plan, .work, .flow-step, .profile-body, .contact-inner'
-);
-targets.forEach((el) => el.classList.add('js-fade'));
-
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.15 }
-);
-targets.forEach((el) => observer.observe(el));
+// Escキーでも閉じる（キーボード操作の人のため）
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+    setMenu(false);
+    toggle.focus();
+  }
+});

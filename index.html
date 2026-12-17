@@ -3,55 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tsukasa Oikawa｜建築設計事務所・工務店のためのWEB制作</title>
-  <meta name="description" content="建築を学んだ制作者が、設計事務所・工務店のホームページをつくります。図面や施工事例の見せ方、専門用語の伝え方まで、建築の言葉で相談できるWEB制作。">
-  <meta property="og:title" content="Tsukasa Oikawa｜建築設計事務所・工務店のためのWEB制作">
-  <meta property="og:description" content="建築を学んだ制作者が、設計事務所・工務店のホームページをつくります。">
+  <title>及川 司｜建築設計事務所・工務店のためのWEB制作</title>
+  <meta name="description" content="建築構造（RC造）を学んだ制作者が、設計事務所・工務店のホームページをつくります。耐震や性能など「見えない部分」の価値まで、建築の言葉で相談できるWEB制作。">
+  <meta name="theme-color" content="#eeeeeb">
+  <meta property="og:title" content="及川 司｜建築設計事務所・工務店のためのWEB制作">
+  <meta property="og:description" content="建築構造を学んだ制作者が、設計事務所・工務店のホームページをつくります。">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tsukasaoikawa-coco.github.io/portfolio/">
+  <meta property="og:image" content="https://tsukasaoikawa-coco.github.io/portfolio/images/ogp.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+  <a href="#main" class="skip-link">本文へ移動</a>
+
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="logo">
+      <a href="#top" class="logo" aria-label="及川 司 WEB制作 トップへ">
         <span class="logo-mark" aria-hidden="true"></span>
-        <span class="logo-text">TSUKASA OIKAWA<small>Web Design for Architecture</small></span>
+        <span class="logo-text">及川 司<small>建築のためのWEB制作</small></span>
       </a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="global-nav" aria-label="メニューを開く">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="global-nav" aria-label="メニューを開く">
         <span></span><span></span>
       </button>
-      <nav id="global-nav" class="global-nav">
+      <nav id="global-nav" class="global-nav" aria-label="メインメニュー">
         <ul>
           <li><a href="#about">強み</a></li>
-          <li><a href="#service">サービス</a></li>
+          <li><a href="#service">料金</a></li>
           <li><a href="#works">制作実績</a></li>
           <li><a href="#flow">制作の流れ</a></li>
           <li><a href="#profile">プロフィール</a></li>
-          <li><a href="#contact" class="nav-cta">お問い合わせ</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#contact" class="nav-cta">相談する</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main id="top">
+  <main id="main">
 
     <!-- ===== Hero ===== -->
-    <section class="hero">
+    <section class="hero" id="top">
       <div class="container hero-inner">
         <div class="hero-text">
-          <p class="eyebrow">Web Design for Architects &amp; Builders</p>
+          <p class="hero-kicker">設計事務所・工務店のためのWEB制作</p>
           <h1 class="hero-title">
             建築の言葉がわかる、<br>
             ホームページづくり。
           </h1>
           <p class="hero-lead">
-            設計事務所・工務店のためのWEB制作。<br>
-            建築を学んだ立場から、建物の性能や家づくりの考え方が<br class="pc-only">
-            正しく伝わるサイトを設計します。
+            大学院で建築構造（RC造）を研究してきた視点で、<br class="pc-only">建物の性能や家づくりの考え方が、<br class="pc-only">施主にきちんと伝わるサイトをつくります。
           </p>
           <div class="hero-actions">
             <a href="#contact" class="btn btn-primary">無料で相談する</a>
@@ -59,266 +65,298 @@
           </div>
         </div>
 
-        <!-- 図面風のモチーフ（画像を使わずSVGで描画） -->
+        <!-- 構造図（床伏図）をモチーフにしたSVG。柱・梁が順に描かれる -->
         <figure class="hero-drawing" aria-hidden="true">
           <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
             <g class="grid">
-              <line x1="40" y1="0" x2="40" y2="400"/><line x1="200" y1="0" x2="200" y2="400"/><line x1="360" y1="0" x2="360" y2="400"/>
-              <line x1="0" y1="40" x2="400" y2="40"/><line x1="0" y1="200" x2="400" y2="200"/><line x1="0" y1="360" x2="400" y2="360"/>
+              <line x1="60" y1="20" x2="60" y2="370"/><line x1="200" y1="20" x2="200" y2="370"/><line x1="340" y1="20" x2="340" y2="370"/>
+              <line x1="20" y1="60" x2="370" y2="60"/><line x1="20" y1="200" x2="370" y2="200"/><line x1="20" y1="340" x2="370" y2="340"/>
             </g>
             <g class="grid-label">
-              <circle cx="40" cy="16" r="10"/><text x="40" y="20">X1</text>
-              <circle cx="200" cy="16" r="10"/><text x="200" y="20">X2</text>
-              <circle cx="360" cy="16" r="10"/><text x="360" y="20">X3</text>
-              <circle cx="16" cy="40" r="10"/><text x="16" y="44">Y1</text>
-              <circle cx="16" cy="200" r="10"/><text x="16" y="204">Y2</text>
-              <circle cx="16" cy="360" r="10"/><text x="16" y="364">Y3</text>
+              <circle cx="60" cy="14" r="11"/><text x="60" y="18">X1</text>
+              <circle cx="200" cy="14" r="11"/><text x="200" y="18">X2</text>
+              <circle cx="340" cy="14" r="11"/><text x="340" y="18">X3</text>
+              <circle cx="14" cy="60" r="11"/><text x="14" y="64">Y1</text>
+              <circle cx="14" cy="200" r="11"/><text x="14" y="204">Y2</text>
+              <circle cx="14" cy="340" r="11"/><text x="14" y="344">Y3</text>
             </g>
-            <g class="wall">
-              <path d="M40 40 H360 V360 H40 Z"/>
-              <path d="M200 40 V150 M200 250 V360"/>
-              <path d="M40 200 H130 M270 200 H360"/>
+            <g class="slab">
+              <rect x="210" y="210" width="120" height="120"/>
             </g>
-            <g class="door">
-              <path d="M200 150 A100 100 0 0 1 300 250" />
-              <path d="M130 200 A70 70 0 0 0 200 270" />
+            <g class="beam">
+              <path d="M60 55 H340 M60 65 H340"/>
+              <path d="M60 195 H340 M60 205 H340"/>
+              <path d="M60 335 H340 M60 345 H340"/>
+              <path d="M55 60 V340 M65 60 V340"/>
+              <path d="M195 60 V340 M205 60 V340"/>
+              <path d="M335 60 V340 M345 60 V340"/>
             </g>
-            <g class="window">
-              <line x1="80" y1="36" x2="160" y2="36"/><line x1="80" y1="44" x2="160" y2="44"/>
-              <line x1="240" y1="356" x2="320" y2="356"/><line x1="240" y1="364" x2="320" y2="364"/>
+            <g class="column">
+              <rect x="49" y="49" width="22" height="22" style="--d:0"/>
+              <rect x="189" y="49" width="22" height="22" style="--d:1"/>
+              <rect x="329" y="49" width="22" height="22" style="--d:2"/>
+              <rect x="49" y="189" width="22" height="22" style="--d:3"/>
+              <rect x="189" y="189" width="22" height="22" style="--d:4"/>
+              <rect x="329" y="189" width="22" height="22" style="--d:5"/>
+              <rect x="49" y="329" width="22" height="22" style="--d:6"/>
+              <rect x="189" y="329" width="22" height="22" style="--d:7"/>
+              <rect x="329" y="329" width="22" height="22" style="--d:8"/>
+            </g>
+            <g class="member-label">
+              <text x="130" y="48">G1</text><text x="270" y="48">G1</text>
+              <text x="130" y="188">G2</text><text x="270" y="188">G2</text>
+              <text x="130" y="328">G1</text>
+              <text x="88" y="88">C1</text>
+              <text x="270" y="274">S1</text>
             </g>
             <g class="dim">
-              <line x1="40" y1="385" x2="360" y2="385"/>
-              <line x1="40" y1="380" x2="40" y2="390"/><line x1="360" y1="380" x2="360" y2="390"/>
-              <text x="200" y="381">7,280</text>
-            </g>
-            <g class="room-label">
-              <text x="120" y="125">LIVING</text>
-              <text x="280" y="125">DINING</text>
-              <text x="120" y="290">STUDY</text>
-              <text x="280" y="300">ENTRANCE</text>
+              <line x1="60" y1="385" x2="340" y2="385"/>
+              <line x1="60" y1="379" x2="60" y2="391"/><line x1="200" y1="379" x2="200" y2="391"/><line x1="340" y1="379" x2="340" y2="391"/>
+              <text x="130" y="380">3,640</text><text x="270" y="380">3,640</text>
             </g>
           </svg>
-          <figcaption>PLAN S=1:100</figcaption>
+          <figcaption>2階 床伏図　S=1:100</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- ===== About / 強み ===== -->
+    <!-- ===== 強み ===== -->
     <section id="about" class="section">
       <div class="container">
-        <header class="section-head">
-          <p class="section-num">01</p>
-          <h2 class="section-title">建築を学んだ制作者だから<span>Why Me</span></h2>
-        </header>
+        <h2 class="section-title">建築を学んだ制作者だから、できること</h2>
         <p class="section-lead">
-          建築系の大学院で構造（RC造）を研究し、一級建築士を目指して勉強を続けています。<br class="pc-only">
-          建物のしくみがわかるからこそ、「何を、どう見せるか」から一緒に考えられます。
+          建築系の大学院で鉄筋コンクリート造の構造を研究し、いまは一級建築士を目指して勉強しています。<br class="pc-only">建物のしくみがわかるから、「何を、どう見せるか」から一緒に考えられます。
         </p>
 
         <div class="strengths">
           <article class="strength">
-            <p class="strength-num">— 01</p>
-            <h3>構造・性能の強みを<br>正しく伝える</h3>
+            <h3>見えない部分の価値を、<br>正しく伝えます</h3>
             <p>
-              耐震等級、構造計算、基礎や躯体のこだわり。写真だけでは伝わりにくい「見えない部分」の価値を、
-              構造を学んだ視点で読み取り、誤解のない言葉と図で伝えます。
+              耐震等級、構造計算、基礎や躯体へのこだわり。完成写真には写らない部分こそ、工務店や設計事務所の腕の見せどころです。構造を学んだ目で読み取り、誤解のない言葉と図にします。
             </p>
           </article>
           <article class="strength">
-            <p class="strength-num">— 02</p>
-            <h3>専門用語で<br>そのまま相談できる</h3>
+            <h3>専門用語のまま、<br>相談できます</h3>
             <p>
-              「許容応力度計算の話を載せたい」「矩計図で断面を見せたい」といったご要望も、言い換えなしで伝わります。
-              打ち合わせの手間を減らし、本業の時間を守ります。
+              「許容応力度計算のことを載せたい」「矩計図で断面を見せたい」。そんなご要望も、言い換えずにそのまま伝わります。説明の手間が減るぶん、本業に時間を使えます。
             </p>
           </article>
           <article class="strength">
-            <p class="strength-num">— 03</p>
-            <h3>施主の目線で<br>わかりやすく翻訳</h3>
+            <h3>施主にわかる言葉に、<br>置き換えます</h3>
             <p>
-              一方で、お客様にとって建築の言葉は難しいもの。断熱・耐震・家づくりの流れなどを、
-              一般の方にも伝わる言葉と図で整理します。
+              一方で、施主にとって建築の言葉は難しいもの。断熱・耐震・家づくりの流れを、はじめて家を建てる人にも伝わる文章と図に整理します。
             </p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ===== Service ===== -->
+    <!-- ===== 料金 ===== -->
     <section id="service" class="section section-alt">
       <div class="container">
-        <header class="section-head">
-          <p class="section-num">02</p>
-          <h2 class="section-title">サービス・料金の目安<span>Service</span></h2>
-        </header>
+        <h2 class="section-title">サービスと料金の目安</h2>
         <p class="section-lead">
-          規模やご要望に合わせてお見積りします。下記は目安です。<!-- 【仮】料金は本人確認後に確定 -->
+          ページ数やご要望に合わせてお見積りします。下記は目安です。<!-- 【仮】税込/税別の表記は本人確認後に追記 -->
         </p>
 
         <div class="plans">
           <article class="plan">
-            <p class="plan-label">Plan A</p>
             <h3 class="plan-name">ライトプラン</h3>
             <p class="plan-target">独立したての設計事務所に</p>
-            <p class="plan-price">10<span>万円〜</span></p>
+            <p class="plan-price">10<span>万円から</span></p>
             <ul class="plan-list">
-              <li>トップ＋4ページ程度</li>
+              <li>トップページと4ページ程度</li>
               <li>作品紹介ページ（5件まで）</li>
               <li>スマートフォン対応</li>
               <li>お問い合わせフォーム</li>
             </ul>
           </article>
           <article class="plan plan-featured">
-            <p class="plan-label">Plan B</p>
+            <p class="plan-badge">工務店におすすめ</p>
             <h3 class="plan-name">スタンダードプラン</h3>
             <p class="plan-target">施工事例を発信したい工務店に</p>
-            <p class="plan-price">25<span>万円〜</span></p>
+            <p class="plan-price">25<span>万円から</span></p>
             <ul class="plan-list">
-              <li>トップ＋8ページ程度</li>
-              <li>施工事例・ブログを自分で更新（WordPress）</li>
-              <li>家づくりの流れ・性能の解説ページ</li>
-              <li>基本的なSEO設定</li>
+              <li>トップページと8ページ程度</li>
+              <li>施工事例・ブログを自分で更新できる（WordPress）</li>
+              <li>家づくりの流れ・住宅性能の解説ページ</li>
+              <li>検索で見つけてもらうための基本設定</li>
             </ul>
           </article>
           <article class="plan">
-            <p class="plan-label">Option</p>
-            <h3 class="plan-name">更新・保守</h3>
-            <p class="plan-target">公開後も安心して運用したい方に</p>
-            <p class="plan-price">月5<span>千円〜</span></p>
+            <h3 class="plan-name">公開後の更新・保守</h3>
+            <p class="plan-target">更新を任せたい方に</p>
+            <p class="plan-price">月5,000<span>円から</span></p>
             <ul class="plan-list">
-              <li>作品・事例の追加代行</li>
+              <li>作品・施工事例の追加代行</li>
               <li>サーバー・WordPressの保守</li>
-              <li>アクセス状況の簡易レポート</li>
+              <li>アクセス状況の簡単なレポート</li>
             </ul>
           </article>
         </div>
+        <p class="plans-note">どのプランが合うかわからない場合も、相談しながら決められます。</p>
       </div>
     </section>
 
-    <!-- ===== Works ===== -->
+    <!-- ===== 制作実績 ===== -->
     <section id="works" class="section">
       <div class="container">
-        <header class="section-head">
-          <p class="section-num">03</p>
-          <h2 class="section-title">制作実績<span>Works</span></h2>
-        </header>
+        <h2 class="section-title">制作実績</h2>
         <p class="section-lead">
-          架空の事務所を想定したサンプルサイトです。実案件は順次掲載します。
+          架空の設計事務所・工務店を想定したサンプルサイトを制作中です。完成したものから順に掲載します。
         </p>
 
         <div class="works-grid">
-          <!-- 【仮】サンプル制作ができたらリンクと画像を差し替える -->
           <article class="work">
-            <div class="work-thumb work-thumb--a"><span>Coming soon</span></div>
+            <a href="#top" class="work-link">
+              <img class="work-thumb" src="images/works-portfolio.jpg" width="1200" height="900" loading="lazy"
+                   alt="このポートフォリオサイトのトップ画面。床伏図をモチーフにした図と見出しが並ぶ">
+              <div class="work-body">
+                <p class="work-cat">ポートフォリオ（本サイト）</p>
+                <h3>及川 司 WEB制作</h3>
+                <p>HTML/CSSで制作。構造図の表現をモチーフに、建築の言葉で語るデザインにしました。</p>
+              </div>
+            </a>
+          </article>
+          <!-- 【仮】サンプル制作ができたら画像とリンクを差し替える -->
+          <article class="work">
+            <div class="work-thumb work-thumb--empty" aria-hidden="true">
+              <span>制作中</span>
+            </div>
             <div class="work-body">
-              <p class="work-cat">設計事務所 ／ サンプル</p>
+              <p class="work-cat">設計事務所（サンプル）</p>
               <h3>小さなアトリエ系設計事務所のサイト</h3>
-              <p>作品写真を大きく見せ、設計意図を図面とテキストで補う構成。</p>
+              <p>作品写真を大きく見せ、設計意図を図面と文章で補う構成を予定しています。</p>
             </div>
           </article>
           <article class="work">
-            <div class="work-thumb work-thumb--b"><span>Coming soon</span></div>
-            <div class="work-body">
-              <p class="work-cat">工務店 ／ サンプル</p>
-              <h3>地域密着型工務店のサイト</h3>
-              <p>施工事例の更新しやすさと、性能・家づくりの流れのわかりやすさを重視。</p>
+            <div class="work-thumb work-thumb--empty" aria-hidden="true">
+              <span>制作中</span>
             </div>
-          </article>
-          <article class="work">
-            <div class="work-thumb work-thumb--c"><span>Coming soon</span></div>
             <div class="work-body">
-              <p class="work-cat">ポートフォリオ ／ 本サイト</p>
-              <h3>このサイト</h3>
-              <p>HTML/CSSで制作。図面表現をモチーフに、建築の言葉で語るデザイン。</p>
+              <p class="work-cat">工務店（サンプル）</p>
+              <h3>地域の工務店のサイト</h3>
+              <p>施工事例を更新しやすく、住宅性能と家づくりの流れが伝わる構成を予定しています。</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ===== Flow ===== -->
+    <!-- ===== 制作の流れ ===== -->
     <section id="flow" class="section section-alt">
       <div class="container">
-        <header class="section-head">
-          <p class="section-num">04</p>
-          <h2 class="section-title">制作の流れ<span>Flow</span></h2>
-        </header>
+        <h2 class="section-title">制作の流れ</h2>
         <p class="section-lead">
-          家づくりと同じように、ヒアリングから基本設計・実施設計・竣工へと進めます。
+          家づくりと同じように、ヒアリングから基本設計・実施設計を経て、竣工へと進めます。
         </p>
 
         <ol class="flow">
           <li class="flow-step">
-            <p class="flow-phase">01 ヒアリング</p>
+            <h3 class="flow-phase"><span>01</span>ヒアリング</h3>
             <p>事務所の考え方、得意な建物、来てほしいお客様をうかがいます。</p>
           </li>
           <li class="flow-step">
-            <p class="flow-phase">02 基本設計</p>
+            <h3 class="flow-phase"><span>02</span>基本設計</h3>
             <p>サイトの構成（ページの間取り）と、お見積り・スケジュールをご提案します。</p>
           </li>
           <li class="flow-step">
-            <p class="flow-phase">03 実施設計</p>
-            <p>デザインを作成し、写真・文章の見せ方を詰めていきます。</p>
+            <h3 class="flow-phase"><span>03</span>実施設計</h3>
+            <p>デザインをつくり、写真や文章の見せ方を詰めていきます。</p>
           </li>
           <li class="flow-step">
-            <p class="flow-phase">04 施工</p>
-            <p>コーディング・WordPressの構築。確認用URLで随時ご確認いただけます。</p>
+            <h3 class="flow-phase"><span>04</span>施工</h3>
+            <p>コーディングとWordPressの構築。確認用のURLで、途中経過をいつでも見られます。</p>
           </li>
           <li class="flow-step">
-            <p class="flow-phase">05 竣工・引き渡し</p>
-            <p>公開と、更新方法のレクチャー。公開後の保守もお任せいただけます。</p>
+            <h3 class="flow-phase"><span>05</span>竣工・引き渡し</h3>
+            <p>サイトを公開し、更新のしかたをお伝えします。公開後の保守もお任せいただけます。</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- ===== Profile ===== -->
+    <!-- ===== プロフィール ===== -->
     <section id="profile" class="section">
-      <div class="container profile">
-        <header class="section-head">
-          <p class="section-num">05</p>
-          <h2 class="section-title">プロフィール<span>Profile</span></h2>
-        </header>
+      <div class="container">
+        <h2 class="section-title">プロフィール</h2>
 
         <div class="profile-body">
-          <div class="profile-photo" aria-hidden="true">
-            <!-- 【仮】顔写真やスケッチに差し替え可 -->
-            <span>T.O.</span>
-          </div>
+          <!-- RC柱の断面（配筋図）。研究分野をモチーフにした図 -->
+          <figure class="profile-figure">
+            <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rc-title">
+              <title id="rc-title">鉄筋コンクリート柱の断面図</title>
+              <rect class="rc-concrete" x="30" y="20" width="180" height="180"/>
+              <rect class="rc-hoop" x="46" y="36" width="148" height="148" rx="6"/>
+              <g class="rc-bar">
+                <circle cx="58" cy="48" r="7"/><circle cx="101" cy="48" r="7"/><circle cx="139" cy="48" r="7"/><circle cx="182" cy="48" r="7"/>
+                <circle cx="58" cy="172" r="7"/><circle cx="101" cy="172" r="7"/><circle cx="139" cy="172" r="7"/><circle cx="182" cy="172" r="7"/>
+                <circle cx="58" cy="91" r="7"/><circle cx="58" cy="129" r="7"/>
+                <circle cx="182" cy="91" r="7"/><circle cx="182" cy="129" r="7"/>
+              </g>
+              <g class="rc-dim">
+                <line x1="30" y1="222" x2="210" y2="222"/>
+                <line x1="30" y1="216" x2="30" y2="228"/><line x1="210" y1="216" x2="210" y2="228"/>
+                <text x="120" y="217">600</text>
+              </g>
+            </svg>
+            <figcaption>C1 柱断面<br>主筋 12-D25　帯筋 D13@100</figcaption>
+          </figure>
           <div class="profile-text">
             <p class="profile-name">及川 司<span>Tsukasa Oikawa</span></p>
             <p>
-              建築系大学院の構造系研究室にて、鉄筋コンクリート（RC）造の研究に取り組み、2026年に修了。
-              建物を「見えない骨組み」から理解してきた経験を、建築の価値を伝えるWEB制作に活かしています。
-              現在は一級建築士の取得に向けて勉強しながら、設計事務所・工務店のためのWEB制作を行っています。
+              建築系大学院の構造系研究室で、鉄筋コンクリート（RC）造の研究に取り組み、2026年に修了しました。建物を「見えない骨組み」から理解してきた経験を、建築の価値を伝えるWEB制作に活かしています。
             </p>
             <p>
-              「良い建築をつくっているのに、ホームページではそれが伝わっていない」。
-              そんなもったいなさを減らすことが目標です。
+              良い建築をつくっているのに、ホームページではそれが伝わっていない。そんなもったいなさを、ひとつでも減らしたいと考えています。
             </p>
             <dl class="profile-data">
               <div><dt>専門</dt><dd>建築構造・RC造（大学院修了）</dd></div>
-              <div><dt>資格</dt><dd>一級建築士 取得に向けて勉強中</dd></div>
-              <div><dt>スキル</dt><dd>HTML / CSS / WordPress / 図面の読解</dd></div>
-              <div><dt>対応</dt><dd>オンライン打ち合わせで全国対応</dd></div>
+              <div><dt>資格</dt><dd>一級建築士の取得に向けて勉強中</dd></div>
+              <div><dt>できること</dt><dd>HTML・CSSでのサイト制作、WordPress、図面の読み取り</dd></div>
+              <div><dt>対応地域</dt><dd>オンラインの打ち合わせで全国対応</dd></div>
             </dl>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== Contact ===== -->
+    <!-- ===== よくある質問 ===== -->
+    <!-- 【仮】回答内容は本人確認後に確定 -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">よくある質問</h2>
+        <div class="faq">
+          <details>
+            <summary>パソコンが苦手でも、自分で更新できますか？</summary>
+            <p>WordPressで制作すれば、ブログを書く感覚で施工事例やお知らせを追加できます。引き渡しのときに、実際の画面を見ながら更新のしかたをお伝えします。</p>
+          </details>
+          <details>
+            <summary>写真や文章は、こちらで用意する必要がありますか？</summary>
+            <p>作品や施工事例の写真はご用意をお願いしています。文章は、打ち合わせでうかがった内容をもとに、こちらで下書きをつくることもできます。</p>
+          </details>
+          <details>
+            <summary>今あるホームページのリニューアルもお願いできますか？</summary>
+            <p>はい、できます。今のサイトで伝わりにくくなっている部分を一緒に確認するところから始めます。</p>
+          </details>
+          <details>
+            <summary>遠方の事務所でも依頼できますか？</summary>
+            <p>打ち合わせはオンラインで行うので、全国どこからでもご依頼いただけます。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== お問い合わせ ===== -->
     <section id="contact" class="section contact">
       <div class="container contact-inner">
-        <p class="eyebrow">Contact</p>
         <h2 class="contact-title">まずは、気軽にご相談ください。</h2>
         <p class="contact-lead">
-          「今のサイトを見直したい」「何から始めればいいかわからない」という段階でも大丈夫です。<br class="pc-only">
-          ご相談・お見積りは無料です。
+          「今のサイトを見直したい」「何から始めればいいかわからない」という段階でも大丈夫です。<br class="pc-only">ご相談とお見積りは無料です。
         </p>
-        <a href="mailto:coco1207t@gmail.com" class="btn btn-light">メールで相談する</a>
-        <p class="contact-note">通常2営業日以内にご返信します。</p>
+        <a href="mailto:coco1207t@gmail.com?subject=%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E5%88%B6%E4%BD%9C%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87" class="btn btn-light">メールで相談する</a>
+        <p class="contact-address">coco1207t@gmail.com</p>
+        <p class="contact-note">2営業日以内にご返信します。</p>
       </div>
     </section>
 
@@ -326,7 +364,8 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-logo">TSUKASA OIKAWA</p>
+      <p class="footer-logo">及川 司　建築のためのWEB制作</p>
+      <a href="#top" class="footer-top">ページの先頭へ</a>
       <p class="copyright"><small>&copy; 2026 Tsukasa Oikawa</small></p>
     </div>
   </footer>
