@@ -9,10 +9,18 @@
   <!-- ▼制作サンプルなので検索エンジンに載せない設定。本番では この1行を削除 -->
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#f5f3ee">
-  <meta property="og:title" content="山並建築設計室">
-  <meta property="og:description" content="住宅・店舗の設計監理を行う一級建築士事務所です。">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="images/hero.jpg">
+  <meta property="og:site_name" content="山並建築設計室">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="灯りのカウンター｜山並建築設計室">
+  <meta property="og:description" content="京都の路地に面した、カウンター8席の小さな飲食店の内装設計。山並建築設計室の設計実績です。">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- ▼公開するときに、https://www.example.com/ を本番の住所に書き換えて、この下の3行を囲んでいるコメントの印を外す。
+       canonical＝このページの正式な住所、og:url / og:image＝SNSでシェアされたときのURLと画像（https から始まる住所でないと表示されない）
+  <link rel="canonical" href="https://www.example.com/work-04.html">
+  <meta property="og:url" content="https://www.example.com/work-04.html">
+  <meta property="og:image" content="https://www.example.com/images/work-04.jpg">
+  -->
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,8 +66,8 @@
     </div>
 
     <article class="container work-detail">
-      <p class="breadcrumb"><a href="index.html">トップ</a> ／ <a href="index.html#works">設計実績</a> ／ 灯りのカウンター</p>
-      <h1 class="work-title">灯りのカウンター</h1>
+      <p class="breadcrumb"><a href="index.html">トップ</a> ／ <a href="index.html#works">設計実績</a> ／ 灯りの<wbr>カウンター</p>
+      <h1 class="work-title">灯りの<wbr>カウンター</h1>
       <p class="work-sub">店舗内装｜京都府｜2026年竣工</p>
 
       <div class="work-detail-inner">
@@ -71,8 +79,8 @@
         <table class="work-spec">
           <tr><th scope="row">所在地</th><td>京都府京都市〇〇区</td></tr>
           <tr><th scope="row">用途</th><td>飲食店</td></tr>
-          <tr><th scope="row">構造・規模</th><td>木造 地上2階のうち1階</td></tr>
-          <tr><th scope="row">面積</th><td>42.8㎡（12.9坪）</td></tr>
+          <tr><th scope="row">構造・規模</th><td>木造 地上2階の<wbr>うち1階</td></tr>
+          <tr><th scope="row">面積</th><td>42.8㎡<wbr>（12.9坪）</td></tr>
           <tr><th scope="row">竣工</th><td>2026年4月</td></tr>
           <tr><th scope="row">施工</th><td>〇〇工務店</td></tr>
           <tr><th scope="row">写真</th><td>〇〇写真事務所</td></tr>
@@ -98,6 +106,9 @@
       <p class="copyright"><small>&copy; 2026 Yamanami Architects</small></p>
     </div>
   </footer>
+
+  <!-- スマートフォンだけ、画面の下に相談ボタンを出す（お問い合わせ欄・フッターが見えている間は隠れる） -->
+  <a href="index.html#contact" class="sp-cta">設計の相談をする</a>
 
   <script src="js/main.js"></script>
 </body>

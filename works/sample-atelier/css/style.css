@@ -41,6 +41,17 @@ h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; height: auto; display: block; }
+
+/* 日本語の改行：見出し・表・リストなどは、HTML に入れた <wbr>（文節の切れ目）でだけ改行する。
+   文章を差し替えたら <wbr> も入れ直す（入れなくても崩れはしないが、改行の位置が不自然になることがある） */
+h1, h2, h3, summary, dt, dd, th, td, li,
+.hero-sub, .hero-area, .lead, .work-sub, .work-data, .price-desc, .price-note, .section-note, .fee-note, .event-text, .profile-role, .message-role, .voice-name {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+/* 長い文章は、対応ブラウザ（Chrome・Edge）だけ文節で改行する */
+p { word-break: auto-phrase; }
+
 table { border-collapse: collapse; width: 100%; }
 
 .container { width: min(100% - 48px, var(--container)); margin-inline: auto; }
@@ -292,8 +303,24 @@ table { border-collapse: collapse; width: 100%; }
   .work-gallery { grid-template-columns: 1fr; margin-top: 56px; }
 }
 
+/* スマートフォン用：画面の下の相談ボタン（768px 以下だけ表示） */
+.sp-cta { display: none; }
+@media (max-width: 768px) {
+  .sp-cta {
+    display: block; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60;
+    padding: 14px; background: var(--dark); color: #f1eee8; text-align: center;
+    font-size: 15px; letter-spacing: .12em; box-shadow: 0 4px 16px rgba(42, 40, 37, .2);
+    transition: opacity .2s, visibility .2s;
+  }
+  .sp-cta.is-hidden { opacity: 0; visibility: hidden; }
+  .site-footer { padding-bottom: 88px; }   /* 固定ボタンでフッターが隠れないように */
+}
+
 /* 動きを減らす設定の人には、アニメーションを止める */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* メニューの項目は途中で折り返さない */
+@media (min-width: 961px) { .global-nav a { white-space: nowrap; } }
