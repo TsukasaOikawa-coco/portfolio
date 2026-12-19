@@ -274,10 +274,19 @@ picture { display: block; }
 /* ---------- 料金 ---------- */
 .plans {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 24px;
-  align-items: start;
+  align-items: stretch;   /* 2つのプランの高さをそろえる */
 }
+/* 保守：2つのプランの下に横長で。左に名前と金額、右に内容 */
+.plan--support {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 56px;
+  align-items: center;
+}
+.plan--support .plan-price { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
 .plan {
   background: var(--paper);
   border: 1px solid var(--line);
@@ -737,6 +746,8 @@ picture { display: block; }
   .strength { grid-template-columns: 1fr; gap: 12px; padding: 32px 0; }
   .plans { gap: 32px; }
   .plan-featured { order: -1; }
+  .plan--support { grid-template-columns: 1fr; }
+  .plan--support .plan-price { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
   .flow { grid-template-columns: 1fr; row-gap: 0; }
   .flow-step::after { top: 0; bottom: 0; left: 7px; right: auto; width: 1px; height: auto; }
   .flow-step:last-child::after { display: none; }
