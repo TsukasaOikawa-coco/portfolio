@@ -38,6 +38,15 @@ body {
 
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 h1, h2, h3, summary { text-wrap: balance; }
+/* 日本語の改行：見出しや短い文は、HTML に入れた <wbr>（文節の切れ目）でだけ改行する。
+   「設計しま／す」のように言葉の途中で折れるのを防ぐ。入りきらない長い語だけは途中で折る */
+h1, h2, h3, summary, dt, dd, li,
+.flow-you, .plan-target, .hero-target, .hero-note, .case-cat, .work-cat, .work-more, .footer-logo, .cta-inline p {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+/* 長い文章は、対応ブラウザ（Chrome・Edge）だけ文節で改行する。ほかのブラウザでは普通に折り返す */
+p { word-break: auto-phrase; }
 p, li, dd { text-wrap: pretty; }
 a, button, summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 ul, ol { padding: 0; list-style: none; }
