@@ -9,15 +9,35 @@
   <!-- ▼制作サンプルなので検索エンジンに載せない設定。本番では この1行を削除 -->
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#f5f3ee">
-  <meta property="og:title" content="山並建築設計室">
+  <meta property="og:site_name" content="山並建築設計室">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="山並建築設計室｜暮らしに寄り添う住まいと店舗の設計">
   <meta property="og:description" content="住宅・店舗の設計監理を行う一級建築士事務所です。">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="images/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- ▼公開するときに、https://www.example.com/ を本番の住所に書き換えて、この下の3行を囲んでいるコメントの印を外す。
+       canonical＝このページの正式な住所、og:url / og:image＝SNSでシェアされたときのURLと画像（https から始まる住所でないと表示されない）
+  <link rel="canonical" href="https://www.example.com/">
+  <meta property="og:url" content="https://www.example.com/">
+  <meta property="og:image" content="https://www.example.com/images/hero.jpg">
+  -->
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <!-- ▼差し替え：検索エンジン向けの事務所情報（Googleの検索結果や地図に使われることがある）。住所・電話・URLを本物に -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "山並建築設計室",
+    "description": "住宅・店舗の設計監理を行う一級建築士事務所",
+    "url": "https://www.example.com/",
+    "telephone": "03-0000-0000",
+    "address": { "@type": "PostalAddress", "addressRegion": "東京都", "addressLocality": "〇〇区", "streetAddress": "〇〇1-2-3" }
+  }
+  </script>
 </head>
 <body>
 
@@ -58,8 +78,8 @@
       <!-- ▼差し替え：いちばん見せたい建築写真（横長 1800×1200px 程度） -->
       <img class="hero-img" src="images/hero.jpg" width="1800" height="1200" alt="大きな窓から木の床に光が差し込む、白い壁の部屋">
       <div class="hero-text">
-        <h1 class="hero-copy">光と風を読み、<br>長く住み継がれる家を。</h1>
-        <p class="hero-sub">住宅・店舗の設計監理｜一級建築士事務所</p>
+        <h1 class="hero-copy">光と<wbr>風を<wbr>読み、<br>長く<wbr>住み継がれる<wbr>家を。</h1>
+        <p class="hero-sub">住宅・店舗の<wbr>設計監理｜一級建築士事務所</p>
       </div>
     </section>
 
@@ -68,19 +88,19 @@
       <div class="container concept-inner">
         <h2 class="section-title">考え方</h2>
         <div class="concept-body">
-          <p class="lead">敷地に立ち、季節ごとの光の入り方や風の通り道を確かめることから、設計は始まります。</p>
+          <p class="lead">敷地に<wbr>立ち、<wbr>季節ごとの<wbr>光の<wbr>入り方や<wbr>風の<wbr>通り道を<wbr>確かめる<wbr>ことから、<wbr>設計は<wbr>始まります。</p>
           <p>私たちが大切にしているのは、建てた日がいちばん美しい家ではなく、住むほどに手になじみ、暮らしとともに育っていく家です。ご家族の話をじっくりと伺い、図面と模型を重ねながら、その土地とその人にしかない答えを一緒に探します。</p>
           <ul class="concept-points">
             <li>
-              <h3>土地を読む</h3>
+              <h3>土地を<wbr>読む</h3>
               <p>日当たり・眺望・周辺環境を現地で調べ、敷地の可能性を最大限に引き出します。</p>
             </li>
             <li>
-              <h3>模型で確かめる</h3>
+              <h3>模型で<wbr>確かめる</h3>
               <p>打ち合わせのたびに模型をつくり、図面だけでは伝わりにくい空間を共有します。</p>
             </li>
             <li>
-              <h3>現場に立ち会う</h3>
+              <h3>現場に<wbr>立ち会う</h3>
               <p>工事が図面どおりに進んでいるか、設計者として第三者の目で確認します。</p>
             </li>
           </ul>
@@ -94,14 +114,14 @@
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">設計実績</h2>
-          <p class="section-note">これまでに手がけた住宅・店舗の一部をご紹介します。</p>
+          <p class="section-note">これまでに<wbr>手が<wbr>けた<wbr>住宅・店舗の<wbr>一部を<wbr>ご紹介します。</p>
         </div>
         <ul class="works-grid">
           <li class="work-card">
             <a href="work-01.html">
               <img src="images/work-01.jpg" width="1800" height="1200" loading="lazy" alt="黒い木の外壁と天窓のある、切妻屋根の住宅の外観">
               <div class="work-meta">
-                <h3>森の端の家</h3>
+                <h3>森の<wbr>端の<wbr>家</h3>
                 <p>新築住宅｜長野県｜木造2階建て</p>
               </div>
             </a>
@@ -110,7 +130,7 @@
             <a href="work-02.html">
               <img src="images/work-02.jpg" width="1800" height="1200" loading="lazy" alt="打ち放しコンクリートの壁と床に落ちる光">
               <div class="work-meta">
-                <h3>光の溝の家</h3>
+                <h3>光の<wbr>溝の<wbr>家</h3>
                 <p>新築住宅｜東京都｜RC造3階建て</p>
               </div>
             </a>
@@ -119,7 +139,7 @@
             <a href="work-03.html">
               <img src="images/work-03.jpg" width="1800" height="1200" loading="lazy" alt="白い壁に沿って上がる木の階段">
               <div class="work-meta">
-                <h3>段々の家</h3>
+                <h3>段々の<wbr>家</h3>
                 <p>リノベーション｜神奈川県｜木造2階建て</p>
               </div>
             </a>
@@ -128,7 +148,7 @@
             <a href="work-04.html">
               <img src="images/work-04.jpg" width="1800" height="1200" loading="lazy" alt="ペンダント照明が並ぶ飲食店のカウンター">
               <div class="work-meta">
-                <h3>灯りのカウンター</h3>
+                <h3>灯りの<wbr>カウンター</h3>
                 <p>店舗内装｜京都府｜飲食店</p>
               </div>
             </a>
@@ -141,8 +161,8 @@
     <section id="flow" class="section flow">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title">家づくりの流れ</h2>
-          <p class="section-note">ご相談から完成まで、およそ1年〜1年半が目安です。</p>
+          <h2 class="section-title">家づくりの<wbr>流れ</h2>
+          <p class="section-note">ご相談から<wbr>完成まで、<wbr>およそ1年〜1年半が<wbr>目安です。</p>
         </div>
         <ol class="flow-list">
           <li>
@@ -184,12 +204,12 @@
         <div class="fee-body">
           <p>設計監理料は、建物の規模や内容に応じてお見積もりします。目安は次のとおりです（税込）。</p>
           <dl class="fee-table">
-            <div><dt>新築住宅</dt><dd>総工事費の 10〜12%</dd></div>
-            <div><dt>リノベーション</dt><dd>総工事費の 12〜15%</dd></div>
+            <div><dt>新築住宅</dt><dd>総工事費の<wbr> 10〜12%</dd></div>
+            <div><dt>リノベーション</dt><dd>総工事費の<wbr> 12〜15%</dd></div>
             <div><dt>店舗内装</dt><dd>330万円〜</dd></div>
             <div><dt>初回相談</dt><dd>無料</dd></div>
           </dl>
-          <p class="fee-note">※ 敷地調査・ご提案の段階で費用は発生しません。遠方の場合は交通費のみご負担をお願いしています。</p>
+          <p class="fee-note">※ 敷地調査・ご提案の<wbr>段階で<wbr>費用は<wbr>発生しません。<wbr>遠方の<wbr>場合は<wbr>交通費のみ<wbr>ご負担を<wbr>お願いしています。</p>
         </div>
       </div>
     </section>
@@ -204,7 +224,7 @@
         <div class="office-body">
           <h2 class="section-title">事務所案内</h2>
           <div class="profile">
-            <p class="profile-role">代表・一級建築士</p>
+            <p class="profile-role">代表・<wbr>一級建築士</p>
             <p class="profile-name">山並 一郎<span>Ichiro Yamanami</span></p>
             <p>1980年生まれ。大学で建築を学び、設計事務所勤務を経て2015年に山並建築設計室を設立。「住み手と一緒に考える」ことを大切に、住宅を中心に設計を続けています。</p>
           </div>
@@ -212,8 +232,8 @@
             <tr><th scope="row">事務所名</th><td>山並建築設計室</td></tr>
             <tr><th scope="row">所在地</th><td>〒000-0000 東京都〇〇区〇〇町1-2-3</td></tr>
             <tr><th scope="row">登録</th><td>一級建築士事務所 東京都知事登録 第00000号</td></tr>
-            <tr><th scope="row">業務内容</th><td>住宅・店舗の設計監理、リノベーション、家具デザイン</td></tr>
-            <tr><th scope="row">対応エリア</th><td>関東一円（その他の地域もご相談ください）</td></tr>
+            <tr><th scope="row">業務内容</th><td>住宅・店舗の<wbr>設計監理、<wbr>リノベーション、<wbr>家具デザイン</td></tr>
+            <tr><th scope="row">対応エリア</th><td>関東<wbr>一円<wbr>（<wbr>その<wbr>他の<wbr>地域も<wbr>ご相談ください）</td></tr>
           </table>
         </div>
       </div>
@@ -235,7 +255,7 @@
     <!-- ===================== お問い合わせ ===================== -->
     <section id="contact" class="section contact">
       <div class="container contact-inner">
-        <h2 class="section-title">ご相談・お問い合わせ</h2>
+        <h2 class="section-title">ご相談・<wbr>お問い合わせ</h2>
         <p>家づくりのこと、土地探しの段階からお気軽にご相談ください。<br class="pc-only">初回のご相談は無料です。</p>
         <div class="contact-ways">
           <a class="contact-btn" href="mailto:info@example.com">メールで相談する</a>
@@ -254,6 +274,9 @@
       <p class="copyright"><small>&copy; 2026 Yamanami Architects</small></p>
     </div>
   </footer>
+
+  <!-- スマートフォンだけ、画面の下に相談ボタンを出す（お問い合わせ欄・フッターが見えている間は隠れる） -->
+  <a href="#contact" class="sp-cta">設計の相談をする</a>
 
   <script src="js/main.js"></script>
 </body>

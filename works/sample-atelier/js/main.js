@@ -24,3 +24,17 @@ document.addEventListener('keydown', (e) => {
     toggle.focus();
   }
 });
+
+// スマートフォンの「設計の相談をする」固定ボタン：お問い合わせ欄やフッターが見えている間は隠す
+const spCta = document.querySelector('.sp-cta');
+if (spCta && 'IntersectionObserver' in window) {
+  const visible = new Set();
+  const ctaObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    });
+    spCta.classList.toggle('is-hidden', visible.size > 0);
+  });
+  document.querySelectorAll('#contact, .site-footer').forEach((el) => ctaObserver.observe(el));
+}
