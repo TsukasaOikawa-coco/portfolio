@@ -63,6 +63,25 @@ sample-komuten/
 - **よくある質問を増やす**：`<details>〜</details>` を1つコピーして貼る。クリックで開閉する仕組みはHTMLだけで動く
 - **予約フォームを付けたい**：静的なHTMLだけではメールを送れないので、外部のフォームサービス（Googleフォーム、formrun など）を埋め込む。工務店は「見学会予約」「資料請求」でフォームを分けることが多い
 
+## 写真の出典（サンプル用）
+
+このサンプルの写真は、無料写真サイト **[Unsplash](https://unsplash.com/)** のものです（2026年12月に取得）。
+**[Unsplashライセンス](https://unsplash.com/license)** で公開されていて、商用でも無料・許可不要・クレジット表記不要で使えます（表記は「あると喜ばれる」程度の任意）。
+禁止されているのは主に「写真をそのまま（加工せず）売ること」と「Unsplashのような写真配布サービスを作ること」です。
+サイズ調整・切り抜き・圧縮はこちらで行っています。
+
+| ファイル | 写真 | 撮影者 |
+|---|---|---|
+| `images/hero.jpg` | [unsplash.com/photos/FtUpVRdcBm4](https://unsplash.com/photos/FtUpVRdcBm4) | Anton Borzenkov |
+| `images/work-01.jpg` | [unsplash.com/photos/h2gurxojhL0](https://unsplash.com/photos/h2gurxojhL0) | Se. Tsuchiya |
+| `images/work-02.jpg` | [unsplash.com/photos/ECsnJcc0Dhs](https://unsplash.com/photos/ECsnJcc0Dhs) | Zane Lee |
+| `images/work-03.jpg` | [unsplash.com/photos/-xeyQj9Izws](https://unsplash.com/photos/-xeyQj9Izws) | Johan Mouchet |
+| `images/about.jpg` | [unsplash.com/photos/s0-rGPpSkQU](https://unsplash.com/photos/s0-rGPpSkQU) | Alexander Mass |
+
+> **お客さんに納品するときの注意**：施工事例・設計実績の欄にフリー素材を載せると、**「この会社が建てた家」だと誤解させてしまいます**。
+> 実績の写真は必ずお客さん自身の写真に差し替えてください。フリー素材を使ってよいのは、イメージ写真（背景や雰囲気づくり）だけです。
+> 写真ページのURL（上の表）を残しておけば、あとで「どこの写真？」と聞かれても答えられます。
+
 ## 確認のしかた
 
 `index.html` をブラウザにドラッグ＆ドロップすれば表示できます。
