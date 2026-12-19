@@ -244,7 +244,8 @@ picture { display: block; }
 
 /* ---------- Section common ---------- */
 .section { padding: 112px 0; }
-.section-alt { background: var(--paper-dark); }
+.section-alt { background: var(--paper); }   /* 2026-12-20 本人の希望で、交互の薄い青をやめて全部白に */
+.section + .section { border-top: 1px solid var(--line); }   /* セクションの区切りは細い線で */
 
 .section-title {
   font-family: var(--font-serif);
