@@ -256,6 +256,8 @@ picture { display: block; }
   margin-bottom: 24px;
 }
 .section-lead { color: var(--ink-soft); max-width: 50em; margin-bottom: 64px; }
+.section-lead.has-note { margin-bottom: 16px; }
+.works-note { font-size: 14px; color: var(--ink-soft); margin-bottom: 56px; padding-left: 12px; border-left: 2px solid var(--accent); word-break: keep-all; overflow-wrap: anywhere; }
 
 /* ---------- 強み ---------- */
 .strengths { border-top: 1px solid var(--line); }
@@ -422,13 +424,8 @@ picture { display: block; }
 .work-sub-link a:hover { color: var(--accent); }
 
 /* ---------- 書き換え例 ---------- */
-.rewrite { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: stretch; }
+.rewrite { display: grid; grid-template-columns: 1fr; gap: 24px; }
 .rewrite-card blockquote p { word-break: keep-all; overflow-wrap: anywhere; }
-/* 左右のカードで「見出し・本文・注記」の高さをそろえる（subgrid）。注記の区切り線が左右で一直線になる */
-@supports (grid-template-rows: subgrid) {
-  .rewrite { grid-template-rows: auto 1fr auto; row-gap: 0; }
-  .rewrite-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
-}
 .rewrite-card { margin: 0; padding: 36px 36px 32px; background: var(--sheet); border: 1px solid var(--line); }
 .rewrite-card--after { border: 2px solid var(--accent); }
 .rewrite-label { font-size: 14px; font-weight: 700; color: var(--ink-soft); margin-bottom: 16px; }
@@ -442,6 +439,13 @@ picture { display: block; }
 .rewrite-notes li + li { margin-top: 6px; }
 .rewrite-notes li::before { content: "×"; position: absolute; left: 0; }
 .rewrite-card--after .rewrite-notes li::before { content: "○"; color: var(--accent); }
+/* PC：左に文章、右にポイント（カードは上下に「前→後」で並べる） */
+@media (min-width: 961px) {
+  .rewrite-card { display: grid; grid-template-columns: minmax(0, 1fr) 20em; column-gap: 48px; align-items: start; }
+  .rewrite-label { grid-column: 1 / -1; }
+  .rewrite-card blockquote { margin: 0; }
+  .rewrite-notes { padding: 4px 0 4px 28px; border-top: 0; border-left: 1px solid var(--line); }
+}
 
 /* 書き換え例の「添削」：よくある書き方に朱の横線が引かれ、続けて右の青い枠が描かれる */
 .strike {
@@ -767,8 +771,7 @@ picture { display: block; }
   .hero-inner { grid-template-columns: 1fr; gap: 56px; }
   .hero-drawing { max-width: 460px; }
   .strengths, .plans, .works-grid { grid-template-columns: 1fr; }
-  .rewrite { grid-template-columns: 1fr; grid-template-rows: none; gap: 20px; }
-  .rewrite-card { grid-row: auto; display: block; }
+  .rewrite { gap: 20px; }
   .rewrite-card { padding: 28px 24px; }
   .work--compact .work-link { grid-template-columns: 1fr; gap: 0; }
   .work--compact .work-thumb { margin-bottom: 20px; }
@@ -833,6 +836,7 @@ picture { display: block; }
   .hero { padding: 56px 0 72px; }
   .hero-title { font-size: 27px; letter-spacing: .04em; }
   .section-lead { margin-bottom: 40px; }
+  .works-note { margin-bottom: 40px; }
 
   .btn { width: 100%; text-align: center; }
   .profile-name span { display: block; margin: 4px 0 0; }
