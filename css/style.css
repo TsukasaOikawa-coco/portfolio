@@ -12,6 +12,7 @@
   --ink-soft: #4a4f57;
   --line: #d5dbe3;        /* 罫線（少し青みのある線） */
   --accent: #1d4f91;      /* 青焼き図面の青 */
+  --correct: #b8452f;     /* 朱書き（添削の線）。書き換え例の横線だけに使う */
 
   --font-sans: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
   --font-serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
@@ -350,6 +351,24 @@ img { max-width: 100%; height: auto; display: block; }
 .rewrite-notes li::before { content: "×"; position: absolute; left: 0; }
 .rewrite-card--after .rewrite-notes li::before { content: "○"; color: var(--accent); }
 
+/* 書き換え例の「添削」：よくある書き方に朱の横線が引かれ、続けて右の青い枠が描かれる */
+.strike {
+  background: linear-gradient(var(--correct), var(--correct)) no-repeat 0 58% / 100% 2px;
+}
+.js .strike { background-size: 0% 2px; transition: background-size 1.2s ease .2s; }
+.js .rewrite.is-visible .strike { background-size: 100% 2px; }
+.js .rewrite-card--after {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--accent), var(--accent)) left top / 0 2px no-repeat border-box,
+    linear-gradient(var(--accent), var(--accent)) right top / 2px 0 no-repeat border-box,
+    linear-gradient(var(--accent), var(--accent)) right bottom / 0 2px no-repeat border-box,
+    linear-gradient(var(--accent), var(--accent)) left bottom / 2px 0 no-repeat border-box,
+    var(--sheet);
+  transition: background-size .9s ease 1.3s;
+}
+.js .rewrite.is-visible .rewrite-card--after { background-size: 100% 2px, 2px 100%, 100% 2px, 2px 100%, auto; }
+
 /* ---------- 制作の流れ（工程表） ---------- */
 .flow {
   display: grid;
@@ -385,6 +404,26 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .flow-step p { font-size: 14px; color: var(--ink-soft); }
 
+/* 制作実績：画像の入れ物。マウスを乗せたときに流れる全体画像を重ねる */
+.work-media { position: relative; margin-bottom: 20px; }
+.work-media .work-thumb { margin-bottom: 0; }
+.work-scroll {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 0%;
+  border: 1px solid var(--ink);
+  opacity: 0;
+  transition: opacity .3s ease, object-position 0s linear .3s;
+}
+@media (hover: hover) {
+  .work-link:hover .work-scroll,
+  .work-link:focus-visible .work-scroll {
+    opacity: 1;
+    object-position: 50% 100%;
+    transition: opacity .3s ease, object-position 7s linear .3s;
+  }
+}
+
 /* 制作実績の画像：画面に入ったら、真ん中から左右に開くように現れる */
 .js .reveal { clip-path: inset(0 48% 0 48%); transition: clip-path 1s cubic-bezier(.2, .7, .2, 1); }
 .js .is-visible .reveal { clip-path: inset(0 0 0 0); }
@@ -413,6 +452,15 @@ img { max-width: 100%; height: auto; display: block; }
 .rc-concrete { fill: var(--paper-dark); stroke: var(--ink); stroke-width: 2; }
 .rc-hoop { fill: none; stroke: var(--accent); stroke-width: 2; }
 .rc-bar circle { fill: var(--ink); }
+
+/* プロフィールの柱断面：画面に入ったら、帯筋が引かれ、主筋が順に入る */
+.js .rc-hoop { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s ease .2s; }
+.js .rc-bar circle {
+  transform-box: fill-box; transform-origin: center; transform: scale(0);
+  transition: transform .35s ease; transition-delay: calc(var(--d) * 60ms + 1.2s);
+}
+.js .profile-figure.is-visible .rc-hoop { stroke-dashoffset: 0; }
+.js .profile-figure.is-visible .rc-bar circle { transform: scale(1); }
 .rc-dim line { stroke: var(--ink-soft); stroke-width: .8; }
 .rc-dim text { font: 11px var(--font-sans); fill: var(--ink-soft); text-anchor: middle; }
 
@@ -502,6 +550,7 @@ img { max-width: 100%; height: auto; display: block; }
   html { scroll-behavior: auto; }
   .hero-drawing *, .hero-drawing .beam path { animation: none !important; stroke-dashoffset: 0; }
   .js .reveal { clip-path: none; transition: none; }
+  .work-scroll { display: none; }
 }
 
 /* =========================================================

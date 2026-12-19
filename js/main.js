@@ -40,4 +40,7 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
     });
   }, { threshold: 0.25 });
   document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el.closest('.work') || el));
+
+  // 書き換え例（添削の線と枠）と、プロフィールの柱断面図も、画面に入ったら一度だけ動かす
+  document.querySelectorAll('.rewrite, .profile-figure').forEach((el) => revealObserver.observe(el));
 }
