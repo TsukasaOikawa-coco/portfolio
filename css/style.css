@@ -455,41 +455,50 @@ picture { display: block; }
 .js .rewrite.is-visible .rewrite-card--after { background-size: 100% 2px, 2px 100%, 100% 2px, 2px 100%, auto; }
 
 /* ---------- 制作の流れ（工程表） ---------- */
-.flow {
+.flow { border-top: 1px solid var(--ink); }
+/* 工程表：1工程＝1行。左から「工程名」「内容」「お客様にお願いすること」。左端の縦線と丸が工程をつなぐ */
+.flow-step {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  row-gap: 56px;
+  grid-template-columns: minmax(0, 15em) minmax(0, 1fr) minmax(0, 20em);
+  gap: 8px 48px;
+  align-items: baseline;
+  padding: 26px 0 26px 48px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  isolation: isolate;
 }
-.flow-step { padding: 36px 28px 0 0; position: relative; isolation: isolate; }
-.flow-step::after {           /* 工程表の横線。1行に4工程ずつ並ぶ */
+.flow-step::after {           /* 縦線 */
   content: "";
   position: absolute;
-  top: 7px; left: 0; right: 0;
-  height: 1px;
+  top: 0; bottom: 0; left: 7px;
+  width: 1px;
   background: var(--ink);
   z-index: -1;
 }
+.flow-step:first-child::after { top: 34px; }
+.flow-step:last-child::after { bottom: auto; height: 34px; }
 .flow-step::before {
   content: "";
   position: absolute;
-  top: 0; left: 0;
+  top: 34px; left: 0;
   width: 15px; height: 15px;
   border-radius: 50%;
-  background: var(--paper-dark);
+  background: var(--paper);
   border: 1.5px solid var(--ink);
 }
 .flow-step:last-child::before { background: var(--accent); border-color: var(--accent); }
-.flow-phase { font-family: var(--font-serif); font-weight: 600; font-size: 18px; margin-bottom: 8px; }
+.flow-phase { font-family: var(--font-serif); font-weight: 600; font-size: 18px; line-height: 1.6; }
 .flow-phase span {
   font-family: var(--font-sans);
   font-weight: 500;
   font-size: 13px;
   color: var(--accent);
-  margin-right: 10px;
+  margin-right: 12px;
   font-variant-numeric: tabular-nums;
 }
-.flow-step p { font-size: 14px; color: var(--ink-soft); }
-.flow-step .flow-you { margin-top: 10px; font-size: 13px; color: var(--accent); }
+.flow-step p { font-size: 15px; color: var(--ink-soft); word-break: keep-all; overflow-wrap: anywhere; }
+.flow-step .flow-you { font-size: 14px; color: var(--ink); }
+.flow-you span { margin-right: 12px; font-size: 13px; font-weight: 700; color: var(--accent); }
 
 /* 制作実績：画像の入れ物。マウスを乗せたときに流れる全体画像を重ねる */
 .work-media { position: relative; margin-bottom: 20px; }
@@ -757,10 +766,7 @@ picture { display: block; }
   .plan-featured { order: -1; }
   .plan--support { grid-template-columns: 1fr; }
   .plan--support .plan-price { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
-  .flow { grid-template-columns: 1fr; row-gap: 0; }
-  .flow-step::after { top: 0; bottom: 0; left: 7px; right: auto; width: 1px; height: auto; }
-  .flow-step:last-child::after { display: none; }
-  .flow-step { padding: 0 0 32px 44px; }
+  .flow-step { grid-template-columns: 1fr; gap: 6px; padding: 22px 0 22px 44px; }
   .plan-notes { grid-template-columns: 1fr; }
   .cta-inline { flex-direction: column; align-items: stretch; }
   .case-summary div, .case-block { grid-template-columns: 1fr; }
