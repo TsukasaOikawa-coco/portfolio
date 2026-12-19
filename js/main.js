@@ -44,3 +44,18 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
   // 書き換え例（添削の線と枠）と、プロフィールの柱断面図も、画面に入ったら一度だけ動かす
   document.querySelectorAll('.rewrite, .profile-figure').forEach((el) => revealObserver.observe(el));
 }
+
+// ===== スマートフォンの「無料で相談する」固定ボタン =====
+// ヒーローの相談ボタン・お問い合わせ欄・フッターが画面に見えている間は、重ならないように隠す（動きの演出ではないので、常に動かす）
+const spCta = document.querySelector('.sp-cta');
+if (spCta && 'IntersectionObserver' in window) {
+  const visible = new Set();
+  const ctaObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    });
+    spCta.classList.toggle('is-hidden', visible.size > 0);
+  });
+  document.querySelectorAll('.hero-actions, #contact, .site-footer').forEach((el) => ctaObserver.observe(el));
+}

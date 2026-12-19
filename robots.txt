@@ -1,0 +1,7 @@
+# 注意：robots.txt はドメインのいちばん上（https://tsukasaoikawa-coco.github.io/robots.txt）に置かないと読まれません。
+# 今の住所（/portfolio/ の下）では検索エンジンに読まれないため、サイトマップは Google Search Console から直接登録します。
+# 独自ドメインに移ったときに、このファイルがそのまま使えます。
+User-agent: *
+Allow: /
+
+Sitemap: https://tsukasaoikawa-coco.github.io/portfolio/sitemap.xml

@@ -1,14 +1,19 @@
 # Tsukasa Oikawa Portfolio
 
-建築設計事務所・工務店向けWEB制作のポートフォリオサイト（HTML / CSS / JavaScript の静的サイト）。
+建築設計事務所・工務店向けWEB制作の事業サイト（HTML / CSS / JavaScript の静的サイト。GitHub Pages で公開）。
 
 ## 構成
 
 ```
-index.html     … ページ本体（1ページ構成）
-css/style.css  … デザイン
-js/main.js     … スマホメニューの開閉
-images/        … ファビコン・共有用画像・実績サムネイル
+index.html     … トップページ
+cases/         … 制作サンプルの解説ページ
+privacy.html   … プライバシーポリシー
+404.html       … ページが見つからないとき
+sitemap.xml    … 検索エンジン向けのページ一覧
+css/style.css  … デザイン（全ページ共通）
+js/main.js     … スマホメニュー・動き・スマホの固定相談ボタン
+images/        … ファビコン・共有用画像・実績サムネイル（jpg と webp）
+works/         … 制作サンプル（テンプレート）
 ```
 
 ## 確認方法
@@ -17,5 +22,4 @@ images/        … ファビコン・共有用画像・実績サムネイル
 
 ## 仮の内容（要差し替え）
 
-- 制作実績（サンプルサイト完成後に画像とリンクを追加）
-- 料金の最終確定
+- 連絡先メール（contact@example.com は架空。index.html と privacy.html）
