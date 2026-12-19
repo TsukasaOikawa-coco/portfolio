@@ -24,3 +24,23 @@ document.addEventListener('keydown', (e) => {
     toggle.focus();
   }
 });
+
+// ===== スクロールに合わせた動き =====
+// 動きを減らす設定の人や、古いブラウザでは何もしない（最初から全部表示される）
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduceMotion && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('js');
+
+  // 制作実績の画像：カードが画面に入ったら一度だけ開く（画像そのものは隠れているので、カードを見張る）
+  const revealObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.25 });
+  document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el.closest('.work') || el));
+
+  // 書き換え例（添削の線と枠）と、プロフィールの柱断面図も、画面に入ったら一度だけ動かす
+  document.querySelectorAll('.rewrite, .profile-figure').forEach((el) => revealObserver.observe(el));
+}

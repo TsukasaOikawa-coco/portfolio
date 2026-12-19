@@ -51,13 +51,12 @@
     <section class="hero" id="top">
       <div class="container hero-inner">
         <div class="hero-text">
-          <p class="hero-kicker">設計事務所・工務店のためのWEB制作</p>
           <h1 class="hero-title">
             建築の言葉がわかる、<br>
             ホームページづくり。
           </h1>
           <p class="hero-lead">
-            大学院で建築構造（RC造）を研究してきた視点で、<br class="pc-only">建物の性能や家づくりの考え方が、<br class="pc-only">施主にきちんと伝わるサイトをつくります。
+            設計事務所・工務店のホームページを、<br class="pc-only">大学院で建築構造（RC造）を研究してきた視点でつくります。<br class="pc-only">性能や家づくりの考え方が、施主にきちんと伝わるサイトに。
           </p>
           <div class="hero-actions">
             <a href="#contact" class="btn btn-primary">無料で相談する</a>
@@ -163,8 +162,12 @@
           <!-- 制作サンプル：作品を増やすときは <article class="work">〜</article> をコピーする -->
           <article class="work">
             <a href="works/sample-atelier/index.html" class="work-link">
-              <img class="work-thumb" src="images/works-atelier.jpg" width="1600" height="1000" loading="lazy"
+              <div class="work-media reveal">
+                <img class="work-thumb" src="images/works-atelier.jpg" width="1600" height="1000" loading="lazy"
                    alt="設計事務所サンプルサイトのパソコン画面とスマートフォン画面。木の床に光が差す部屋の写真に、明朝体のキャッチコピーが重なる">
+                <!-- マウスを乗せると、サイト全体がゆっくり下へ流れる画像（飾りなので読み上げない） -->
+                <img class="work-scroll" src="images/works-atelier-full.jpg" width="800" height="3891" loading="lazy" alt="" aria-hidden="true">
+              </div>
               <div class="work-body">
                 <p class="work-cat">設計事務所（サンプル）</p>
                 <h3>山並建築設計室（架空）</h3>
@@ -174,8 +177,12 @@
           </article>
           <article class="work">
             <a href="works/sample-komuten/index.html" class="work-link">
-              <img class="work-thumb" src="images/works-komuten.jpg" width="1600" height="1000" loading="lazy"
+              <div class="work-media reveal">
+                <img class="work-thumb" src="images/works-komuten.jpg" width="1600" height="1000" loading="lazy"
                    alt="工務店サンプルサイトのパソコン画面とスマートフォン画面。木の外壁の家の写真に、見学会予約のボタンが並ぶ">
+                <!-- マウスを乗せると、サイト全体がゆっくり下へ流れる画像（飾りなので読み上げない） -->
+                <img class="work-scroll" src="images/works-komuten-full.jpg" width="800" height="4771" loading="lazy" alt="" aria-hidden="true">
+              </div>
               <div class="work-body">
                 <p class="work-cat">工務店（サンプル）</p>
                 <h3>杉野工務店（架空）</h3>
@@ -210,7 +217,7 @@
           <figure class="rewrite-card">
             <figcaption class="rewrite-label">よくある書き方</figcaption>
             <blockquote>
-              <p>当社の住宅は、耐震等級3を標準仕様としています。安心・安全な家づくりをお約束します。</p>
+              <p><span class="strike">当社の住宅は、耐震等級3を標準仕様としています。安心・安全な家づくりをお約束します。</span></p>
             </blockquote>
             <ul class="rewrite-notes">
               <li>「等級3」がどのくらい強いのか、施主にはわからない</li>
@@ -253,8 +260,7 @@
               <li>お問い合わせフォーム</li>
             </ul>
           </article>
-          <article class="plan plan-featured">
-            <p class="plan-badge">工務店におすすめ</p>
+          <article class="plan plan-featured" aria-label="スタンダードプラン（工務店におすすめ）">
             <h3 class="plan-name">スタンダードプラン</h3>
             <p class="plan-target">施工事例を発信したい工務店に</p>
             <p class="plan-price">25<span>万円から（税込）</span></p>
@@ -324,12 +330,12 @@
             <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rc-title">
               <title id="rc-title">鉄筋コンクリート柱の断面図</title>
               <rect class="rc-concrete" x="30" y="20" width="180" height="180"/>
-              <rect class="rc-hoop" x="46" y="36" width="148" height="148" rx="6"/>
+              <rect class="rc-hoop" x="46" y="36" width="148" height="148" rx="6" pathLength="1"/>
               <g class="rc-bar">
-                <circle cx="58" cy="48" r="7"/><circle cx="101" cy="48" r="7"/><circle cx="139" cy="48" r="7"/><circle cx="182" cy="48" r="7"/>
-                <circle cx="58" cy="172" r="7"/><circle cx="101" cy="172" r="7"/><circle cx="139" cy="172" r="7"/><circle cx="182" cy="172" r="7"/>
-                <circle cx="58" cy="91" r="7"/><circle cx="58" cy="129" r="7"/>
-                <circle cx="182" cy="91" r="7"/><circle cx="182" cy="129" r="7"/>
+                <circle cx="58" cy="48" r="7" style="--d:0"/><circle cx="101" cy="48" r="7" style="--d:1"/><circle cx="139" cy="48" r="7" style="--d:2"/><circle cx="182" cy="48" r="7" style="--d:3"/>
+                <circle cx="58" cy="172" r="7" style="--d:4"/><circle cx="101" cy="172" r="7" style="--d:5"/><circle cx="139" cy="172" r="7" style="--d:6"/><circle cx="182" cy="172" r="7" style="--d:7"/>
+                <circle cx="58" cy="91" r="7" style="--d:8"/><circle cx="58" cy="129" r="7" style="--d:9"/>
+                <circle cx="182" cy="91" r="7" style="--d:10"/><circle cx="182" cy="129" r="7" style="--d:11"/>
               </g>
               <g class="rc-dim">
                 <line x1="30" y1="222" x2="210" y2="222"/>

@@ -12,6 +12,7 @@
   --ink-soft: #4a4f57;
   --line: #d5dbe3;        /* 罫線（少し青みのある線） */
   --accent: #1d4f91;      /* 青焼き図面の青 */
+  --correct: #b8452f;     /* 朱書き（添削の線）。書き換え例の横線だけに使う */
 
   --font-sans: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
   --font-serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
@@ -36,6 +37,9 @@ body {
 }
 
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2, h3, summary { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+a, button, summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; height: auto; display: block; }
@@ -151,40 +155,24 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* ---------- Hero ---------- */
 .hero {
-  padding: 88px 0 112px;
-  border-bottom: 1px solid var(--line);
+  padding: 96px 0 120px;
 }
 
 .hero-inner {
   display: grid;
-  grid-template-columns: 1fr 460px;
-  gap: 72px;
+  grid-template-columns: 1fr minmax(0, 440px);
+  gap: 64px;
   align-items: center;
-}
-
-.hero-kicker {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--accent);
-  margin-bottom: 20px;
-  padding-left: 28px;
-  position: relative;
-}
-.hero-kicker::before {        /* 寸法線の端部のような短い線 */
-  content: "";
-  position: absolute;
-  left: 0; top: 50%;
-  width: 18px; height: 1px;
-  background: var(--accent);
 }
 
 .hero-title {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(32px, 4.4vw, 52px);
-  line-height: 1.5;
-  letter-spacing: 0.06em;
-  margin-bottom: 28px;
+  font-size: clamp(30px, 4vw, 56px);
+  text-wrap: wrap;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  margin-bottom: 32px;
 }
 
 .hero-lead { color: var(--ink-soft); margin-bottom: 44px; }
@@ -193,9 +181,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* 図面（床伏図） */
 .hero-drawing {
-  background: var(--sheet);
-  border: 1px solid var(--line);
-  padding: 28px 28px 16px;
+  padding: 0;
 }
 .hero-drawing svg { width: 100%; height: auto; overflow: visible; }
 .hero-drawing figcaption {
@@ -244,34 +230,29 @@ img { max-width: 100%; height: auto; display: block; }
 .section-title {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(24px, 3vw, 32px);
-  letter-spacing: .08em;
+  font-size: clamp(26px, 3.4vw, 38px);
+  letter-spacing: .06em;
   line-height: 1.5;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--ink);
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 }
-.section-lead { color: var(--ink-soft); margin-bottom: 56px; }
+.section-lead { color: var(--ink-soft); max-width: 50em; margin-bottom: 64px; }
 
 /* ---------- 強み ---------- */
-.strengths {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 48px;
-}
+.strengths { border-top: 1px solid var(--line); }
 .strength {
-  border-top: 3px solid var(--ink);
-  padding-top: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 24px 64px;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--line);
 }
-.strength:first-child { border-top-color: var(--accent); }
 .strength h3 {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 20px;
+  font-size: clamp(20px, 2.2vw, 26px);
   line-height: 1.6;
-  margin-bottom: 16px;
 }
-.strength p { font-size: 15px; color: var(--ink-soft); }
+.strength p { font-size: 16px; color: var(--ink-soft); }
 
 /* ---------- 料金 ---------- */
 .plans {
@@ -289,17 +270,6 @@ img { max-width: 100%; height: auto; display: block; }
 .plan-featured {
   background: var(--sheet);
   border: 2px solid var(--accent);
-}
-.plan-badge {
-  position: absolute;
-  top: -14px;
-  left: 30px;
-  background: var(--accent);
-  color: var(--sheet);
-  font-size: 12px;
-  font-weight: 500;
-  padding: 2px 12px;
-  letter-spacing: .08em;
 }
 .plan-name { font-family: var(--font-serif); font-weight: 600; font-size: 21px; margin-bottom: 4px; }
 .plan-target { font-size: 14px; color: var(--ink-soft); }
@@ -381,6 +351,24 @@ img { max-width: 100%; height: auto; display: block; }
 .rewrite-notes li::before { content: "×"; position: absolute; left: 0; }
 .rewrite-card--after .rewrite-notes li::before { content: "○"; color: var(--accent); }
 
+/* 書き換え例の「添削」：よくある書き方に朱の横線が引かれ、続けて右の青い枠が描かれる */
+.strike {
+  background: linear-gradient(var(--correct), var(--correct)) no-repeat 0 58% / 100% 2px;
+}
+.js .strike { background-size: 0% 2px; transition: background-size 1.2s ease .2s; }
+.js .rewrite.is-visible .strike { background-size: 100% 2px; }
+.js .rewrite-card--after {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--accent), var(--accent)) left top / 0 2px no-repeat border-box,
+    linear-gradient(var(--accent), var(--accent)) right top / 2px 0 no-repeat border-box,
+    linear-gradient(var(--accent), var(--accent)) right bottom / 0 2px no-repeat border-box,
+    linear-gradient(var(--accent), var(--accent)) left bottom / 2px 0 no-repeat border-box,
+    var(--sheet);
+  transition: background-size .9s ease 1.3s;
+}
+.js .rewrite.is-visible .rewrite-card--after { background-size: 100% 2px, 2px 100%, 100% 2px, 2px 100%, auto; }
+
 /* ---------- 制作の流れ（工程表） ---------- */
 .flow {
   display: grid;
@@ -416,6 +404,30 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .flow-step p { font-size: 14px; color: var(--ink-soft); }
 
+/* 制作実績：画像の入れ物。マウスを乗せたときに流れる全体画像を重ねる */
+.work-media { position: relative; margin-bottom: 20px; }
+.work-media .work-thumb { margin-bottom: 0; }
+.work-scroll {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 0%;
+  border: 1px solid var(--ink);
+  opacity: 0;
+  transition: opacity .3s ease, object-position 0s linear .3s;
+}
+@media (hover: hover) {
+  .work-link:hover .work-scroll,
+  .work-link:focus-visible .work-scroll {
+    opacity: 1;
+    object-position: 50% 100%;
+    transition: opacity .3s ease, object-position 7s linear .3s;
+  }
+}
+
+/* 制作実績の画像：画面に入ったら、真ん中から左右に開くように現れる */
+.js .reveal { clip-path: inset(0 48% 0 48%); transition: clip-path 1s cubic-bezier(.2, .7, .2, 1); }
+.js .is-visible .reveal { clip-path: inset(0 0 0 0); }
+
 /* ---------- プロフィール ---------- */
 .profile-body {
   display: grid;
@@ -440,6 +452,15 @@ img { max-width: 100%; height: auto; display: block; }
 .rc-concrete { fill: var(--paper-dark); stroke: var(--ink); stroke-width: 2; }
 .rc-hoop { fill: none; stroke: var(--accent); stroke-width: 2; }
 .rc-bar circle { fill: var(--ink); }
+
+/* プロフィールの柱断面：画面に入ったら、帯筋が引かれ、主筋が順に入る */
+.js .rc-hoop { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s ease .2s; }
+.js .rc-bar circle {
+  transform-box: fill-box; transform-origin: center; transform: scale(0);
+  transition: transform .35s ease; transition-delay: calc(var(--d) * 60ms + 1.2s);
+}
+.js .profile-figure.is-visible .rc-hoop { stroke-dashoffset: 0; }
+.js .profile-figure.is-visible .rc-bar circle { transform: scale(1); }
 .rc-dim line { stroke: var(--ink-soft); stroke-width: .8; }
 .rc-dim text { font: 11px var(--font-sans); fill: var(--ink-soft); text-anchor: middle; }
 
@@ -528,6 +549,8 @@ img { max-width: 100%; height: auto; display: block; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero-drawing *, .hero-drawing .beam path { animation: none !important; stroke-dashoffset: 0; }
+  .js .reveal { clip-path: none; transition: none; }
+  .work-scroll { display: none; }
 }
 
 /* =========================================================
@@ -541,7 +564,7 @@ img { max-width: 100%; height: auto; display: block; }
   .rewrite-card { padding: 28px 24px; }
   .work--compact .work-link { grid-template-columns: 1fr; gap: 0; }
   .work--compact .work-thumb { margin-bottom: 20px; }
-  .strengths { gap: 40px; }
+  .strength { grid-template-columns: 1fr; gap: 12px; padding: 32px 0; }
   .plans { gap: 32px; }
   .plan-featured { order: -1; }
   .flow { grid-template-columns: 1fr; }
@@ -549,17 +572,8 @@ img { max-width: 100%; height: auto; display: block; }
   .flow-step { padding: 0 0 32px 44px; }
   .profile-body { grid-template-columns: 1fr; gap: 32px; }
   .profile-figure { max-width: 240px; }
-}
 
-@media (max-width: 768px) {
-  :root { --header-h: 64px; }
-  body { font-size: 15px; }
-  .pc-only { display: none; }
-  .section { padding: 80px 0; }
-  .hero { padding: 56px 0 72px; }
-  .hero-title { font-size: 27px; letter-spacing: .04em; }
-  .section-lead { margin-bottom: 40px; }
-
+  /* メニューは 960px 以下でハンバーガーに切り替える（768〜960px で項目が詰まって崩れるのを防ぐ） */
   .menu-toggle {
     display: block;
     width: 44px; height: 44px;
@@ -594,6 +608,16 @@ img { max-width: 100%; height: auto; display: block; }
   .global-nav ul { flex-direction: column; align-items: stretch; gap: 0; }
   .global-nav li a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
   .global-nav .nav-cta { margin-top: 20px; text-align: center; }
+}
+
+@media (max-width: 768px) {
+  :root { --header-h: 64px; }
+  body { font-size: 15px; }
+  .pc-only { display: none; }
+  .section { padding: 80px 0; }
+  .hero { padding: 56px 0 72px; }
+  .hero-title { font-size: 27px; letter-spacing: .04em; }
+  .section-lead { margin-bottom: 40px; }
 
   .btn { width: 100%; text-align: center; }
   .profile-name span { display: block; margin: 4px 0 0; }
