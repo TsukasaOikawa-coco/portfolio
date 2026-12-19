@@ -422,16 +422,22 @@ picture { display: block; }
 .work-sub-link a:hover { color: var(--accent); }
 
 /* ---------- 書き換え例 ---------- */
-.rewrite { display: grid; grid-template-columns: 1fr 1.25fr; gap: 32px; align-items: stretch; }
+.rewrite { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: stretch; }
+.rewrite-card blockquote p { word-break: keep-all; overflow-wrap: anywhere; }
+/* 左右のカードで「見出し・本文・注記」の高さをそろえる（subgrid）。注記の区切り線が左右で一直線になる */
+@supports (grid-template-rows: subgrid) {
+  .rewrite { grid-template-rows: auto 1fr auto; row-gap: 0; }
+  .rewrite-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+}
 .rewrite-card { margin: 0; padding: 36px 36px 32px; background: var(--sheet); border: 1px solid var(--line); }
 .rewrite-card--after { border: 2px solid var(--accent); }
 .rewrite-label { font-size: 14px; font-weight: 700; color: var(--ink-soft); margin-bottom: 16px; }
 .rewrite-card--after .rewrite-label { color: var(--accent); }
-.rewrite-card blockquote { margin: 0; font-family: var(--font-serif); font-weight: 600; font-size: 17px; line-height: 1.9; }
+.rewrite-card blockquote { margin: 0 0 28px; font-family: var(--font-serif); font-weight: 600; font-size: 17px; line-height: 1.9; }
 .rewrite-card blockquote p + p { margin-top: 12px; }
 .rewrite-card blockquote strong { color: var(--accent); font-weight: 600; }
 .rewrite-card:not(.rewrite-card--after) blockquote { color: var(--ink-soft); }
-.rewrite-notes { list-style: none; margin: 24px 0 0; padding: 20px 0 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
+.rewrite-notes { list-style: none; margin: 0; padding: 20px 0 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
 .rewrite-notes li { position: relative; padding-left: 1.4em; }
 .rewrite-notes li + li { margin-top: 6px; }
 .rewrite-notes li::before { content: "×"; position: absolute; left: 0; }
@@ -576,7 +582,7 @@ picture { display: block; }
   color: var(--ink-soft);
   margin-left: 16px;
 }
-.profile-text > p { margin-bottom: 16px; max-width: 40em; }
+.profile-text > p { margin-bottom: 16px; }
 .profile-data { margin-top: 32px; border-top: 1px solid var(--line); }
 .profile-data div {
   display: grid;
@@ -588,7 +594,10 @@ picture { display: block; }
 .profile-data dt { color: var(--accent); font-weight: 500; }
 
 /* ---------- よくある質問 ---------- */
-.faq { max-width: 820px; }
+/* よくある質問：PCでは左に見出し、右に質問の一覧（右側が空かないように） */
+.faq-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 12fr); gap: 0 64px; align-items: start; }
+.faq-layout .section-title { margin-bottom: 0; }
+.faq { border-top: 1px solid var(--line); }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary {
   list-style: none;
@@ -641,7 +650,7 @@ picture { display: block; }
 }
 .contact-steps span { display: block; font-size: 13px; color: #9a9fa4; margin-bottom: 4px; }
 .contact-steps small { display: block; font-size: 13px; font-weight: 400; color: #c8cbce; margin-top: 4px; }
-.contact-fields, .contact-privacy { max-width: 40em; margin: 24px auto 0; font-size: 13px; color: #c8cbce; line-height: 1.8; }
+.contact-fields, .contact-privacy { max-width: 44em; word-break: keep-all; overflow-wrap: anywhere; margin: 24px auto 0; font-size: 13px; color: #c8cbce; line-height: 1.8; }
 .contact-privacy { margin-top: 8px; }
 .contact-privacy a { white-space: nowrap; color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
 .contact-mail { margin-top: 20px; font-size: 14px; color: #c8cbce; }
@@ -758,7 +767,8 @@ picture { display: block; }
   .hero-inner { grid-template-columns: 1fr; gap: 56px; }
   .hero-drawing { max-width: 460px; }
   .strengths, .plans, .works-grid { grid-template-columns: 1fr; }
-  .rewrite { grid-template-columns: 1fr; gap: 20px; }
+  .rewrite { grid-template-columns: 1fr; grid-template-rows: none; gap: 20px; }
+  .rewrite-card { grid-row: auto; display: block; }
   .rewrite-card { padding: 28px 24px; }
   .work--compact .work-link { grid-template-columns: 1fr; gap: 0; }
   .work--compact .work-thumb { margin-bottom: 20px; }
@@ -773,6 +783,8 @@ picture { display: block; }
   .case-summary div, .case-block { grid-template-columns: 1fr; }
   .case-block { padding: 40px 0; }
   .profile-body { grid-template-columns: 1fr; gap: 32px; }
+  .faq-layout { grid-template-columns: 1fr; }
+  .faq-layout .section-title { margin-bottom: 24px; }
   .profile-figure { max-width: 240px; }
 
   /* メニューは 960px 以下でハンバーガーに切り替える（768〜960px で項目が詰まって崩れるのを防ぐ） */
@@ -826,6 +838,8 @@ picture { display: block; }
   .profile-name span { display: block; margin: 4px 0 0; }
   .footer-inner { flex-direction: column; gap: 10px; }
   .contact-steps { grid-template-columns: 1fr; gap: 12px; }
+  .contact { text-align: left; }   /* スマホでは長い文の中央ぞろえが読みにくいので、ほかのセクションと同じ左ぞろえに */
+  .contact-fields, .contact-privacy { margin-inline: 0; }
 
   .sp-cta {
     display: block;
