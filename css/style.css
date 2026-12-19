@@ -407,6 +407,7 @@ img { max-width: 100%; height: auto; display: block; }
 .fl-found { fill: var(--paper-dark); stroke: var(--ink); stroke-width: 1.2; }
 .fl-member { fill: none; stroke: var(--ink); stroke-width: 5; }
 .fl-slab { fill: var(--ink); }
+.fl-room { fill: var(--accent); opacity: .08; }
 .fl-roof { fill: none; stroke: var(--ink); stroke-width: 1.2; }
 
 /* JSが動くときだけ、段階に応じて表示する（JSなし・動きを減らす設定では最初から完成図） */
