@@ -34,8 +34,8 @@
       <nav id="global-nav" class="global-nav" aria-label="メインメニュー">
         <ul>
           <li><a href="#about">強み</a></li>
-          <li><a href="#service">料金</a></li>
           <li><a href="#works">制作実績</a></li>
+          <li><a href="#service">料金</a></li>
           <li><a href="#flow">制作の流れ</a></li>
           <li><a href="#profile">プロフィール</a></li>
           <li><a href="#faq">よくある質問</a></li>
@@ -151,6 +151,88 @@
       </div>
     </section>
 
+    <!-- ===== 制作実績 ===== -->
+    <section id="works" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">制作実績</h2>
+        <p class="section-lead">
+          架空の設計事務所・工務店を想定して制作したサンプルサイトです。クリックすると実際のページをご覧いただけます。
+        </p>
+
+        <div class="works-grid">
+          <!-- 制作サンプル：作品を増やすときは <article class="work">〜</article> をコピーする -->
+          <article class="work">
+            <a href="works/sample-atelier/index.html" class="work-link">
+              <img class="work-thumb" src="images/works-atelier.jpg" width="1600" height="1000" loading="lazy"
+                   alt="設計事務所サンプルサイトのパソコン画面とスマートフォン画面。木の床に光が差す部屋の写真に、明朝体のキャッチコピーが重なる">
+              <div class="work-body">
+                <p class="work-cat">設計事務所（サンプル）</p>
+                <h3>山並建築設計室（架空）</h3>
+                <p>作品写真を大きく見せ、設計の考え方・家づくりの流れ・設計料を落ち着いた明朝体で伝える構成です。作品ごとの詳細ページ付き。</p>
+              </div>
+            </a>
+          </article>
+          <article class="work">
+            <a href="works/sample-komuten/index.html" class="work-link">
+              <img class="work-thumb" src="images/works-komuten.jpg" width="1600" height="1000" loading="lazy"
+                   alt="工務店サンプルサイトのパソコン画面とスマートフォン画面。木の外壁の家の写真に、見学会予約のボタンが並ぶ">
+              <div class="work-body">
+                <p class="work-cat">工務店（サンプル）</p>
+                <h3>杉野工務店（架空）</h3>
+                <p>耐震等級などの性能・価格の目安・お客様の声を見せ、見学会の予約につなげる構成です。スマホでは電話・予約ボタンを常に表示します。</p>
+              </div>
+            </a>
+          </article>
+          <article class="work work--compact">
+            <a href="#top" class="work-link">
+              <img class="work-thumb" src="images/works-portfolio.jpg" width="1200" height="900" loading="lazy"
+                   alt="このポートフォリオサイトのトップ画面。床伏図をモチーフにした図と見出しが並ぶ">
+              <div class="work-body">
+                <p class="work-cat">ポートフォリオ（本サイト）</p>
+                <h3>及川 司 WEB制作</h3>
+                <p>HTML/CSSで制作。構造図の表現をモチーフに、建築の言葉で語るデザインにしました。</p>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 書き換え例 ===== -->
+    <section id="example" class="section">
+      <div class="container">
+        <h2 class="section-title">たとえば「耐震等級3」の伝え方</h2>
+        <p class="section-lead">
+          工務店のサイトでよく見かける一文を、施主に価値が伝わるように書き換えてみました。<br class="pc-only">構造を学んできたからこそ書ける、根拠のある言葉にします。
+        </p>
+
+        <div class="rewrite">
+          <figure class="rewrite-card">
+            <figcaption class="rewrite-label">よくある書き方</figcaption>
+            <blockquote>
+              <p>当社の住宅は、耐震等級3を標準仕様としています。安心・安全な家づくりをお約束します。</p>
+            </blockquote>
+            <ul class="rewrite-notes">
+              <li>「等級3」がどのくらい強いのか、施主にはわからない</li>
+              <li>「安心・安全」は、どの会社のサイトにも書いてある</li>
+            </ul>
+          </figure>
+          <figure class="rewrite-card rewrite-card--after">
+            <figcaption class="rewrite-label">建築がわかる書き方</figcaption>
+            <blockquote>
+              <p>耐震等級3は、建築基準法が求める最低限の強さ（等級1）の<strong>1.5倍</strong>の地震の力に耐えられることを示す、いちばん上の等級です。</p>
+              <p>当社では、簡易な壁の量の計算ではなく、柱や梁の一本一本にかかる力を確かめる<strong>「許容応力度計算」</strong>で、全棟の等級3を確認しています。</p>
+            </blockquote>
+            <ul class="rewrite-notes">
+              <li>数字の意味を、基準と比べて伝える</li>
+              <li>他社との違い（確かめ方）まで書く</li>
+              <li>専門用語は残し、すぐ横で説明する</li>
+            </ul>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== 料金 ===== -->
     <section id="service" class="section section-alt">
       <div class="container">
@@ -198,55 +280,8 @@
       </div>
     </section>
 
-    <!-- ===== 制作実績 ===== -->
-    <section id="works" class="section">
-      <div class="container">
-        <h2 class="section-title">制作実績</h2>
-        <p class="section-lead">
-          架空の設計事務所・工務店を想定して制作したサンプルサイトです。クリックすると実際のページをご覧いただけます。
-        </p>
-
-        <div class="works-grid">
-          <article class="work">
-            <a href="#top" class="work-link">
-              <img class="work-thumb" src="images/works-portfolio.jpg" width="1200" height="900" loading="lazy"
-                   alt="このポートフォリオサイトのトップ画面。床伏図をモチーフにした図と見出しが並ぶ">
-              <div class="work-body">
-                <p class="work-cat">ポートフォリオ（本サイト）</p>
-                <h3>及川 司 WEB制作</h3>
-                <p>HTML/CSSで制作。構造図の表現をモチーフに、建築の言葉で語るデザインにしました。</p>
-              </div>
-            </a>
-          </article>
-          <!-- 制作サンプル：作品を増やすときは <article class="work">〜</article> をコピーする -->
-          <article class="work">
-            <a href="works/sample-atelier/index.html" class="work-link">
-              <img class="work-thumb" src="images/works-atelier.jpg" width="1200" height="900" loading="lazy"
-                   alt="設計事務所サンプルサイトのトップ画面。木の床に光が差すリビングの写真に、明朝体のキャッチコピーが重なる">
-              <div class="work-body">
-                <p class="work-cat">設計事務所（サンプル）</p>
-                <h3>山並建築設計室（架空）</h3>
-                <p>作品写真を大きく見せ、設計の考え方・家づくりの流れ・設計料を落ち着いた明朝体で伝える構成です。作品ごとの詳細ページ付き。</p>
-              </div>
-            </a>
-          </article>
-          <article class="work">
-            <a href="works/sample-komuten/index.html" class="work-link">
-              <img class="work-thumb" src="images/works-komuten.jpg" width="1200" height="900" loading="lazy"
-                   alt="工務店サンプルサイトのトップ画面。木の外壁の2階建ての家の絵に、見学会予約のボタンが並ぶ">
-              <div class="work-body">
-                <p class="work-cat">工務店（サンプル）</p>
-                <h3>杉野工務店（架空）</h3>
-                <p>耐震等級などの性能・価格の目安・お客様の声を見せ、見学会の予約につなげる構成です。スマホでは電話・予約ボタンを常に表示します。</p>
-              </div>
-            </a>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- ===== 制作の流れ ===== -->
-    <section id="flow" class="section section-alt">
+    <section id="flow" class="section">
       <div class="container">
         <h2 class="section-title">制作の流れ</h2>
         <p class="section-lead">
@@ -279,7 +314,7 @@
     </section>
 
     <!-- ===== プロフィール ===== -->
-    <section id="profile" class="section">
+    <section id="profile" class="section section-alt">
       <div class="container">
         <h2 class="section-title">プロフィール</h2>
 
@@ -324,7 +359,7 @@
     </section>
 
     <!-- ===== よくある質問 ===== -->
-        <section id="faq" class="section section-alt">
+    <section id="faq" class="section">
       <div class="container">
         <h2 class="section-title">よくある質問</h2>
         <div class="faq">
@@ -343,6 +378,18 @@
           <details>
             <summary>遠方の事務所でも依頼できますか？</summary>
             <p>打ち合わせはオンラインで行うので、全国どこからでもご依頼いただけます。</p>
+          </details>
+          <details>
+            <summary>依頼してから公開まで、どれくらいかかりますか？</summary>
+            <p>ライトプランで1〜2か月、スタンダードプランで2〜3か月が目安です。写真や原稿のご用意の状況によって前後するため、最初の打ち合わせでスケジュールを一緒に決めます。</p>
+          </details>
+          <details>
+            <summary>制作費のほかに、かかる費用はありますか？</summary>
+            <p>サイトを公開し続けるために、サーバー代（年1〜2万円程度）とドメイン代（年1,500〜3,000円程度）が別にかかります。どちらもお客様の名義で契約していただき、設定はこちらで代行します。</p>
+          </details>
+          <details>
+            <summary>支払いのタイミングはいつですか？</summary>
+            <p>ご契約時に制作費の半分、公開時に残りの半分をお支払いいただく形を基本としています。</p>
           </details>
         </div>
       </div>

@@ -331,9 +331,15 @@ img { max-width: 100%; height: auto; display: block; }
 /* ---------- 制作実績 ---------- */
 .works-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px 32px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 56px 40px;
 }
+.works-grid .work:not(.work--compact) .work-thumb { aspect-ratio: 16 / 10; object-position: center; }
+.works-grid .work:not(.work--compact) h3 { font-size: 20px; }
+/* このサイト自身の実績は、横長の小さなカードにする */
+.work--compact { grid-column: 1 / -1; }
+.work--compact .work-link { display: grid; grid-template-columns: 240px 1fr; gap: 32px; align-items: center; }
+.work--compact .work-thumb { margin-bottom: 0; }
 .work-thumb {
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -356,6 +362,22 @@ img { max-width: 100%; height: auto; display: block; }
 .work-cat { font-size: 13px; color: var(--accent); margin-bottom: 4px; }
 .work h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; line-height: 1.6; }
 .work-body p:last-child { font-size: 14px; color: var(--ink-soft); }
+
+/* ---------- 書き換え例 ---------- */
+.rewrite { display: grid; grid-template-columns: 1fr 1.25fr; gap: 32px; align-items: stretch; }
+.rewrite-card { margin: 0; padding: 36px 36px 32px; background: var(--sheet); border: 1px solid var(--line); }
+.rewrite-card--after { border: 2px solid var(--accent); }
+.rewrite-label { font-size: 14px; font-weight: 700; color: var(--ink-soft); margin-bottom: 16px; }
+.rewrite-card--after .rewrite-label { color: var(--accent); }
+.rewrite-card blockquote { margin: 0; font-family: var(--font-serif); font-weight: 600; font-size: 17px; line-height: 1.9; }
+.rewrite-card blockquote p + p { margin-top: 12px; }
+.rewrite-card blockquote strong { color: var(--accent); font-weight: 600; }
+.rewrite-card:not(.rewrite-card--after) blockquote { color: var(--ink-soft); }
+.rewrite-notes { list-style: none; margin: 24px 0 0; padding: 20px 0 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
+.rewrite-notes li { position: relative; padding-left: 1.4em; }
+.rewrite-notes li + li { margin-top: 6px; }
+.rewrite-notes li::before { content: "×"; position: absolute; left: 0; }
+.rewrite-card--after .rewrite-notes li::before { content: "○"; color: var(--accent); }
 
 /* ---------- 制作の流れ（工程表） ---------- */
 .flow {
@@ -510,6 +532,10 @@ img { max-width: 100%; height: auto; display: block; }
   .hero-inner { grid-template-columns: 1fr; gap: 56px; }
   .hero-drawing { max-width: 460px; }
   .strengths, .plans, .works-grid { grid-template-columns: 1fr; }
+  .rewrite { grid-template-columns: 1fr; gap: 20px; }
+  .rewrite-card { padding: 28px 24px; }
+  .work--compact .work-link { grid-template-columns: 1fr; gap: 0; }
+  .work--compact .work-thumb { margin-bottom: 20px; }
   .strengths { gap: 40px; }
   .plans { gap: 32px; }
   .plan-featured { order: -1; }
