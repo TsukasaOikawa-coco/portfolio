@@ -5,13 +5,13 @@
    ========================================================= */
 
 :root {
-  --paper: #eeeeeb;       /* コンクリートのような明るい灰色 */
-  --paper-dark: #e3e3df;
-  --sheet: #fbfbfa;       /* 図面用紙 */
-  --ink: #1c1f22;
-  --ink-soft: #4b5055;
-  --line: #c4c7c9;
-  --accent: #2b4c7e;      /* 青焼き図面の青 */
+  --paper: #ffffff;       /* 白い紙 */
+  --paper-dark: #f3f6fa;  /* ごく薄い青（交互のセクション用） */
+  --sheet: #ffffff;       /* 図面用紙 */
+  --ink: #111418;         /* 墨 */
+  --ink-soft: #4a4f57;
+  --line: #d5dbe3;        /* 罫線（少し青みのある線） */
+  --accent: #1d4f91;      /* 青焼き図面の青 */
 
   --font-sans: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
   --font-serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
@@ -72,7 +72,7 @@ img { max-width: 100%; height: auto; display: block; }
   top: 0;
   z-index: 100;
   height: var(--header-h);
-  background: rgba(238, 238, 235, 0.94);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
