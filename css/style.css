@@ -351,28 +351,26 @@ img { max-width: 100%; height: auto; display: block; }
 .rewrite-card--after .rewrite-notes li::before { content: "○"; color: var(--accent); }
 
 /* ---------- 制作の流れ（工程表） ---------- */
-.flow-body {
+.flow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 80px;
-  align-items: start;
+  grid-template-columns: repeat(5, 1fr);
+  position: relative;
 }
-.flow { position: relative; }
 .flow::before {
   content: "";
   position: absolute;
-  top: 0; bottom: 0; left: 7px;
-  width: 1px;
+  top: 7px; left: 0; right: 0;
+  height: 1px;
   background: var(--ink);
 }
-.flow-step { padding: 0 0 32px 44px; position: relative; }
+.flow-step { padding: 36px 24px 0 0; position: relative; }
 .flow-step::before {
   content: "";
   position: absolute;
-  top: 6px; left: 0;
+  top: 0; left: 0;
   width: 15px; height: 15px;
   border-radius: 50%;
-  background: var(--paper);
+  background: var(--paper-dark);
   border: 1.5px solid var(--ink);
 }
 .flow-step:last-child::before { background: var(--accent); border-color: var(--accent); }
@@ -385,44 +383,7 @@ img { max-width: 100%; height: auto; display: block; }
   margin-right: 10px;
   font-variant-numeric: tabular-nums;
 }
-.flow-step p { font-size: 15px; color: var(--ink-soft); }
-
-/* 左に固定される軸組図。右の工程までスクロールすると、その段階まで図が描き進む */
-.flow-figure { position: sticky; top: calc(var(--header-h) + 48px); }
-.flow-figure svg { width: 100%; height: auto; overflow: visible; }
-.flow-figure figcaption {
-  font-size: 12px; letter-spacing: .12em; color: var(--ink-soft);
-  border-top: 1px solid var(--line); margin-top: 16px; padding-top: 10px; text-align: right;
-}
-.flow-figure-step { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: 6px; }
-.fl-gl { stroke: var(--ink); stroke-width: 1.2; }
-.fl-hatch path { stroke: var(--ink-soft); stroke-width: .6; fill: none; }
-.fl-axis { stroke: var(--accent); stroke-width: .6; stroke-dasharray: 12 3 2 3; opacity: .7; }
-.fl-mark { fill: var(--paper); stroke: var(--accent); stroke-width: .8; }
-.fl-mark-t { font: 500 8px var(--font-sans); fill: var(--accent); text-anchor: middle; }
-.fl-label { font: 500 9px var(--font-sans); fill: var(--ink-soft); letter-spacing: .05em; }
-.fl-level { stroke: var(--ink-soft); stroke-width: .6; stroke-dasharray: 4 3; }
-.fl-dim { stroke: var(--ink-soft); stroke-width: .6; fill: none; }
-.fl-dim-t { font: 9px var(--font-sans); fill: var(--ink-soft); text-anchor: middle; }
-.fl-found { fill: var(--paper-dark); stroke: var(--ink); stroke-width: 1.2; }
-.fl-member { fill: none; stroke: var(--ink); stroke-width: 5; }
-.fl-slab { fill: var(--ink); }
-.fl-room { fill: var(--accent); opacity: .08; }
-.fl-roof { fill: none; stroke: var(--ink); stroke-width: 1.2; }
-
-/* JSが動くときだけ、段階に応じて表示する（JSなし・動きを減らす設定では最初から完成図） */
-.js .flow-figure :is(.fl-2, .fl-3, .fl-4, .fl-5) { opacity: 0; transition: opacity .5s ease; }
-.js .flow-figure .fl-member { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s ease; }
-.js .flow-figure[data-stage="2"] .fl-2,
-.js .flow-figure[data-stage="3"] :is(.fl-2, .fl-3),
-.js .flow-figure[data-stage="4"] :is(.fl-2, .fl-3, .fl-4),
-.js .flow-figure[data-stage="5"] :is(.fl-2, .fl-3, .fl-4, .fl-5) { opacity: 1; }
-.js .flow-figure:is([data-stage="4"], [data-stage="5"]) .fl-member { stroke-dashoffset: 0; }
-@media (min-width: 961px) {
-  .flow-step { padding-bottom: 0; min-height: 32vh; }
-  .js .flow-step { opacity: .4; transition: opacity .4s ease; }
-  .js .flow-step.is-active { opacity: 1; }
-}
+.flow-step p { font-size: 14px; color: var(--ink-soft); }
 
 /* 制作実績の画像：画面に入ったら、真ん中から左右に開くように現れる */
 .js .reveal { clip-path: inset(0 48% 0 48%); transition: clip-path 1s cubic-bezier(.2, .7, .2, 1); }
@@ -540,8 +501,6 @@ img { max-width: 100%; height: auto; display: block; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero-drawing *, .hero-drawing .beam path { animation: none !important; stroke-dashoffset: 0; }
-  .js .flow-figure :is(.fl-2, .fl-3, .fl-4, .fl-5), .js .flow-step { opacity: 1 !important; transition: none; }
-  .js .flow-figure .fl-member { stroke-dashoffset: 0; transition: none; }
   .js .reveal { clip-path: none; transition: none; }
 }
 
@@ -559,8 +518,9 @@ img { max-width: 100%; height: auto; display: block; }
   .strength { grid-template-columns: 1fr; gap: 12px; padding: 32px 0; }
   .plans { gap: 32px; }
   .plan-featured { order: -1; }
-  .flow-body { grid-template-columns: 1fr; }
-  .flow-figure { display: none; }
+  .flow { grid-template-columns: 1fr; }
+  .flow::before { top: 0; bottom: 0; left: 7px; right: auto; width: 1px; height: auto; }
+  .flow-step { padding: 0 0 32px 44px; }
   .profile-body { grid-template-columns: 1fr; gap: 32px; }
   .profile-figure { max-width: 240px; }
 

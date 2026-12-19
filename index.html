@@ -286,76 +286,28 @@
           家づくりと同じように、ヒアリングから基本設計・実施設計を経て、竣工へと進めます。
         </p>
 
-        <div class="flow-body">
-          <!-- スクロールに合わせて「軸組図」が描き進む図（PCのみ）。左に固定され、右の工程に合わせて切り替わる -->
-          <figure class="flow-figure" aria-hidden="true" data-stage="1">
-            <svg viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg">
-              <!-- 1 ヒアリング：敷地（地盤面）と通り芯 -->
-              <g class="fl-1">
-                <line class="fl-gl" x1="20" y1="300" x2="380" y2="300"/>
-                <g class="fl-hatch"><path d="M30 300 l-10 12 M60 300 l-10 12 M90 300 l-10 12 M120 300 l-10 12 M150 300 l-10 12 M180 300 l-10 12 M210 300 l-10 12 M240 300 l-10 12 M270 300 l-10 12 M300 300 l-10 12 M330 300 l-10 12 M360 300 l-10 12"/></g>
-                <line class="fl-axis" x1="80" y1="40" x2="80" y2="300"/><line class="fl-axis" x1="200" y1="40" x2="200" y2="300"/><line class="fl-axis" x1="320" y1="40" x2="320" y2="300"/>
-                <circle class="fl-mark" cx="80" cy="30" r="10"/><text class="fl-mark-t" x="80" y="34">X1</text>
-                <circle class="fl-mark" cx="200" cy="30" r="10"/><text class="fl-mark-t" x="200" y="34">X2</text>
-                <circle class="fl-mark" cx="320" cy="30" r="10"/><text class="fl-mark-t" x="320" y="34">X3</text>
-                <text class="fl-label" x="372" y="292" text-anchor="end">GL</text>
-              </g>
-              <!-- 2 基本設計：階の高さ（レベル） -->
-              <g class="fl-2">
-                <line class="fl-level" x1="40" y1="285" x2="360" y2="285"/><text class="fl-label" x="40" y="280">1FL</text>
-                <line class="fl-level" x1="40" y1="185" x2="360" y2="185"/><text class="fl-label" x="40" y="180">2FL</text>
-                <line class="fl-level" x1="40" y1="85" x2="360" y2="85"/><text class="fl-label" x="40" y="80">RFL</text>
-              </g>
-              <!-- 3 実施設計：寸法 -->
-              <g class="fl-3">
-                <line class="fl-dim" x1="80" y1="335" x2="320" y2="335"/>
-                <path class="fl-dim" d="M80 329 v12 M200 329 v12 M320 329 v12"/>
-                <text class="fl-dim-t" x="140" y="330">3,640</text><text class="fl-dim-t" x="260" y="330">3,640</text>
-                <line class="fl-dim" x1="370" y1="85" x2="370" y2="285"/>
-                <path class="fl-dim" d="M364 85 h12 M364 185 h12 M364 285 h12"/>
-                <text class="fl-dim-t" x="385" y="139" transform="rotate(90 385 135)">2,900</text>
-                <text class="fl-dim-t" x="385" y="239" transform="rotate(90 385 235)">2,900</text>
-              </g>
-              <!-- 4 施工：基礎・柱・梁 -->
-              <g class="fl-4">
-                <rect class="fl-found" x="64" y="285" width="272" height="15"/>
-                <path class="fl-member" pathLength="1" d="M80 285 V85 M200 285 V85 M320 285 V85"/>
-                <path class="fl-member" pathLength="1" d="M80 185 H320 M80 85 H320"/>
-              </g>
-              <!-- 5 竣工：床と屋根が仕上がる -->
-              <g class="fl-5">
-                <rect class="fl-room" x="83" y="89" width="234" height="92"/>
-                <rect class="fl-room" x="83" y="189" width="234" height="96"/>
-                <rect class="fl-slab" x="80" y="181" width="240" height="8"/>
-                <rect class="fl-slab" x="70" y="79" width="260" height="10"/>
-                <path class="fl-roof" d="M70 79 V68 H330 V79"/>
-              </g>
-            </svg>
-            <figcaption><span class="flow-figure-step">01</span> 軸組図　S=1:100</figcaption>
-          </figure>
-          <ol class="flow">
-            <li class="flow-step" data-stage="1">
-              <h3 class="flow-phase"><span>01</span>ヒアリング</h3>
-              <p>事務所の考え方、得意な建物、来てほしいお客様をうかがいます。</p>
-            </li>
-            <li class="flow-step" data-stage="2">
-              <h3 class="flow-phase"><span>02</span>基本設計</h3>
-              <p>サイトの構成（ページの間取り）と、お見積り・スケジュールをご提案します。</p>
-            </li>
-            <li class="flow-step" data-stage="3">
-              <h3 class="flow-phase"><span>03</span>実施設計</h3>
-              <p>デザインをつくり、写真や文章の見せ方を詰めていきます。</p>
-            </li>
-            <li class="flow-step" data-stage="4">
-              <h3 class="flow-phase"><span>04</span>施工</h3>
-              <p>コーディングとWordPressの構築。確認用のURLで、途中経過をいつでも見られます。</p>
-            </li>
-            <li class="flow-step" data-stage="5">
-              <h3 class="flow-phase"><span>05</span>竣工・引き渡し</h3>
-              <p>サイトを公開し、更新のしかたをお伝えします。公開後の保守もお任せいただけます。</p>
-            </li>
-          </ol>
-        </div>
+        <ol class="flow">
+          <li class="flow-step">
+            <h3 class="flow-phase"><span>01</span>ヒアリング</h3>
+            <p>事務所の考え方、得意な建物、来てほしいお客様をうかがいます。</p>
+          </li>
+          <li class="flow-step">
+            <h3 class="flow-phase"><span>02</span>基本設計</h3>
+            <p>サイトの構成（ページの間取り）と、お見積り・スケジュールをご提案します。</p>
+          </li>
+          <li class="flow-step">
+            <h3 class="flow-phase"><span>03</span>実施設計</h3>
+            <p>デザインをつくり、写真や文章の見せ方を詰めていきます。</p>
+          </li>
+          <li class="flow-step">
+            <h3 class="flow-phase"><span>04</span>施工</h3>
+            <p>コーディングとWordPressの構築。確認用のURLで、途中経過をいつでも見られます。</p>
+          </li>
+          <li class="flow-step">
+            <h3 class="flow-phase"><span>05</span>竣工・引き渡し</h3>
+            <p>サイトを公開し、更新のしかたをお伝えします。公開後の保守もお任せいただけます。</p>
+          </li>
+        </ol>
       </div>
     </section>
 
