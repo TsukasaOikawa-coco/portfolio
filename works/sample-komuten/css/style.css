@@ -15,7 +15,7 @@
   --line: #e2d9ca;        /* 罫線 */
   --accent: #3f6b4f;      /* 会社のテーマ色（杉の葉の緑）。ロゴの色などに変える */
   --accent-soft: #e6eee6; /* テーマ色の薄い版（タグや番号の背景） */
-  --cta: #c8642d;         /* 「予約する」など、いちばん押してほしいボタンの色 */
+  --cta: #b45524;         /* 「予約する」など、いちばん押してほしいボタンの色。白文字が読める濃さ（コントラスト比4.5以上）にする */
   --dark: #2f3a32;        /* お問い合わせ・フッターの濃い背景 */
 
   /* フォント */
@@ -122,7 +122,7 @@ table { border-collapse: collapse; width: 100%; }
 .hero-inner { position: relative; height: 100%; display: flex; align-items: center; }
 .hero-text {
   max-width: 520px; padding: 40px 44px; border-radius: var(--radius);
-  background: rgba(250, 247, 241, 0.93);
+  background: var(--bg); /* 半透明にしない（写真が透けると安っぽく見え、文字も読みにくい） */
 }
 .hero-area {
   display: inline-block; padding: 2px 14px; border-radius: 999px;
@@ -158,18 +158,11 @@ table { border-collapse: collapse; width: 100%; }
   font-family: var(--font-round); font-weight: 700;
   font-size: 32px; letter-spacing: 0.1em; line-height: 1.5;
 }
-.section-title::before {
-  /* 見出しの上の小さな「家」マーク */
-  content: ""; display: block; width: 28px; height: 22px; margin-bottom: 12px;
-  background: var(--accent);
-  clip-path: polygon(50% 0, 100% 45%, 100% 100%, 0 100%, 0 45%);
-}
-.center .section-title::before, .section-head.center .section-title::before { margin-inline: auto; }
 .section-lead { margin-top: 16px; color: var(--ink-soft); }
 
 /* ---------- 家づくりの特長 ---------- */
 .strength-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-.strength-item { padding: 36px 32px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+.strength-item { padding-top: 28px; border-top: 3px solid var(--accent); } /* 箱で囲まず、上の線で区切る */
 .strength-num {
   display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
   background: var(--accent-soft); color: var(--accent);
@@ -231,7 +224,8 @@ table { border-collapse: collapse; width: 100%; }
 /* ---------- お客様の声 ---------- */
 .voice { background: var(--bg-sub); }
 .voice-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.voice-card { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 32px; border-radius: var(--radius); background: var(--card); }
+.voice-card { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 8px 0 8px 32px; border-left: 1px solid var(--line); }
+.voice-card:first-child { padding-left: 0; border-left: 0; }
 .voice-text { position: relative; padding-top: 28px; font-size: 15px; }
 .voice-text::before {
   content: "“"; position: absolute; top: -18px; left: -4px;
@@ -240,13 +234,13 @@ table { border-collapse: collapse; width: 100%; }
 .voice-name { font-size: 13px; font-weight: 500; color: var(--accent); }
 
 /* ---------- 家づくりの流れ ---------- */
-.flow-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; counter-reset: step; }
+.flow-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; counter-reset: step; border-bottom: 1px solid var(--line); }
 .flow-list li {
   counter-increment: step; position: relative;
-  padding: 28px 28px 28px 92px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line);
+  padding: 28px 8px 28px 68px; border-top: 1px solid var(--line);
 }
 .flow-list li::before {
-  content: counter(step); position: absolute; left: 24px; top: 26px;
+  content: counter(step); position: absolute; left: 0; top: 26px;
   display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
   background: var(--accent); color: #fff; font-family: var(--font-round); font-weight: 700; font-size: 20px;
 }
@@ -293,7 +287,6 @@ table { border-collapse: collapse; width: 100%; }
 
 /* ---------- お問い合わせ ---------- */
 .contact { background: var(--dark); color: #f4f1ea; text-align: center; }
-.contact .section-title::before { margin-inline: auto; background: #f4f1ea; }
 .contact :focus-visible { outline-color: #fff; }
 .contact-lead { margin-top: 20px; }
 .contact-ways { margin-top: 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); justify-content: center; gap: 24px; }
@@ -360,7 +353,9 @@ table { border-collapse: collapse; width: 100%; }
 
 @media (max-width: 960px) {
   .section { padding-block: 88px; }
-  .strength-list, .voice-list { grid-template-columns: 1fr; gap: 20px; }
+  .strength-list, .voice-list { grid-template-columns: 1fr; gap: 32px; }
+  .voice-card, .voice-card:first-child { padding: 24px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+  .voice-card:first-child { border-top: 0; padding-top: 0; }
   .spec-board { grid-template-columns: repeat(2, 1fr); }
   .spec-board > div + div { border-left: 0; }
   .spec-board > div:nth-child(even) { border-left: 1px solid rgba(255, 255, 255, 0.25); }
@@ -423,11 +418,11 @@ table { border-collapse: collapse; width: 100%; }
   .event-text { flex-basis: 100%; order: 2; }
   .event-link { order: 1; margin-left: auto; padding: 4px 18px; }
 
-  .strength-item { padding: 28px 24px; }
+  .strength-item { padding-top: 24px; }
   .spec-board > div { padding: 20px 12px; }
   .spec-value { font-size: 20px; }
   .works-grid { grid-template-columns: 1fr; }
-  .flow-list { grid-template-columns: 1fr; gap: 12px; }
+  .flow-list { grid-template-columns: 1fr; gap: 0; }
   .after-inner { padding: 32px 24px; }
   .after-list li { flex-direction: column; gap: 0; }
   .company-table th { width: 6em; }

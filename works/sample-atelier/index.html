@@ -44,10 +44,10 @@
   <a href="#main" class="skip-link">本文へ移動</a>
 
   <!-- ▼制作サンプルであることを示す帯。お客さんに納品するときは この <div>〜</div> を丸ごと削除 -->
-  <div class="sample-bar">
+  <aside class="sample-bar" aria-label="サンプルサイトのお知らせ">
     <p>このサイトは、及川 司が制作した<strong>サンプル</strong>です<span class="sample-bar-note">（名前・作品はすべて架空）</span>。</p>
     <a href="../../cases/atelier.html">← 制作の解説・ご相談はこちら</a>
-  </div>
+  </aside>
 
   <!-- ===================== ヘッダー ===================== -->
   <header class="site-header">
@@ -76,7 +76,7 @@
     <!-- ===================== ヒーロー（最初に見える大きな写真） ===================== -->
     <section class="hero" aria-label="トップ">
       <!-- ▼差し替え：いちばん見せたい建築写真（横長 1800×1200px 程度） -->
-      <img class="hero-img" src="images/hero.jpg" width="1800" height="1200" alt="大きな窓から木の床に光が差し込む、白い壁の部屋">
+      <img class="hero-img" src="images/hero.jpg" fetchpriority="high" width="1800" height="1200" alt="大きな窓から木の床に光が差し込む、白い壁の部屋">
       <div class="hero-text">
         <h1 class="hero-copy">光と<wbr>風を<wbr>読み、<br>長く<wbr>住み継がれる<wbr>家を。</h1>
         <p class="hero-sub">住宅・店舗の<wbr>設計監理｜一級建築士事務所</p>
@@ -276,7 +276,7 @@
   </footer>
 
   <!-- スマートフォンだけ、画面の下に相談ボタンを出す（お問い合わせ欄・フッターが見えている間は隠れる） -->
-  <a href="#contact" class="sp-cta">設計の相談をする</a>
+  <nav aria-label="相談ボタン"><a href="#contact" class="sp-cta">設計の相談をする</a></nav>
 
   <script src="js/main.js"></script>
 </body>

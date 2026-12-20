@@ -111,9 +111,6 @@ table { border-collapse: collapse; width: 100%; }
   font-family: var(--font-serif); font-weight: 600;
   font-size: 26px; letter-spacing: 0.16em; line-height: 1.5;
 }
-.section-title::after {
-  content: ""; display: block; width: 32px; height: 1px; margin-top: 18px; background: var(--accent);
-}
 .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 56px; }
 .section-note { color: var(--ink-soft); font-size: 14px; }
 
@@ -188,7 +185,6 @@ table { border-collapse: collapse; width: 100%; }
 
 /* ---------- お問い合わせ ---------- */
 .contact { background: var(--dark); color: #f1eee8; text-align: center; }
-.contact .section-title::after { margin-inline: auto; background: #f1eee8; }
 .contact-inner > p { margin-top: 32px; }
 .contact-ways { margin-top: 44px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
 .contact-btn {
