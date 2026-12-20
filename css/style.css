@@ -43,12 +43,15 @@ h1, h2, h3, summary { text-wrap: balance; }
 /* 日本語の改行：見出しや短い文は、HTML に入れた <wbr>（文節の切れ目）でだけ改行する。
    「設計しま／す」のように言葉の途中で折れるのを防ぐ。入りきらない長い語だけは途中で折る */
 h1, h2, h3, summary, dt, dd, li,
-.flow-you, .plan-target, .hero-target, .hero-note, .case-cat, .work-cat, .work-more, .footer-logo, .cta-inline p {
+.hero-target, .case-cat, .work-cat, .work-more, .footer-logo {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-/* 長い文章は、対応ブラウザ（Chrome・Edge）だけ文節で改行する。ほかのブラウザでは普通に折り返す */
-p { word-break: auto-phrase; }
+/* 説明文（段落 p）は文字ごとに改行し、両端そろえで右端をそろえる（2026-12-20 本人が選択）。
+   行頭に「、」「。」などが来ないよう line-break: strict。見出し・表・リストは上の文節改行のまま */
+figcaption, td, th { word-break: keep-all; overflow-wrap: anywhere; }
+p { word-break: normal; line-break: strict; overflow-wrap: anywhere; text-align: justify; }
+.contact p, .sample-bar p, .center p { text-align: inherit; } /* 中央ぞろえの欄はそのまま */
 p, li, dd { text-wrap: pretty; }
 a, button, summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 ul, ol { padding: 0; list-style: none; }
@@ -260,7 +263,7 @@ picture { display: block; }
 }
 .section-lead { color: var(--ink-soft); max-width: 50em; margin-bottom: 64px; }
 .section-lead.has-note { margin-bottom: 16px; }
-.works-note { font-size: 14px; color: var(--ink-soft); margin-bottom: 56px; padding-left: 12px; border-left: 2px solid var(--accent); word-break: keep-all; overflow-wrap: anywhere; }
+.works-note { font-size: 14px; color: var(--ink-soft); margin-bottom: 56px; padding-left: 12px; border-left: 2px solid var(--accent); }
 
 /* ---------- 強み ---------- */
 .strengths { border-top: 1px solid var(--line); }
@@ -428,7 +431,6 @@ picture { display: block; }
 
 /* ---------- 書き換え例 ---------- */
 .rewrite { display: grid; grid-template-columns: 1fr; gap: 24px; }
-.rewrite-card blockquote p { word-break: keep-all; overflow-wrap: anywhere; }
 .rewrite-card { margin: 0; padding: 36px 36px 32px; background: var(--sheet); border: 1px solid var(--line); }
 .rewrite-card--after { border: 2px solid var(--accent); }
 .rewrite-label { font-size: 14px; font-weight: 700; color: var(--ink-soft); margin-bottom: 16px; }
@@ -510,7 +512,7 @@ picture { display: block; }
   margin-right: 12px;
   font-variant-numeric: tabular-nums;
 }
-.flow-step p { font-size: 15px; color: var(--ink-soft); word-break: keep-all; overflow-wrap: anywhere; }
+.flow-step p { font-size: 15px; color: var(--ink-soft); }
 .flow-step .flow-you { font-size: 14px; color: var(--ink); }
 .flow-you span { margin-right: 12px; font-size: 13px; font-weight: 700; color: var(--accent); }
 
@@ -657,7 +659,7 @@ picture { display: block; }
 }
 .contact-steps span { display: block; font-size: 13px; color: #9a9fa4; margin-bottom: 4px; }
 .contact-steps small { display: block; font-size: 13px; font-weight: 400; color: #c8cbce; margin-top: 4px; }
-.contact-fields, .contact-privacy { max-width: 44em; word-break: keep-all; overflow-wrap: anywhere; margin: 24px auto 0; font-size: 13px; color: #c8cbce; line-height: 1.8; }
+.contact-fields, .contact-privacy { max-width: 44em; margin: 24px auto 0; font-size: 13px; color: #c8cbce; line-height: 1.8; }
 .contact-privacy { margin-top: 8px; }
 .contact-privacy a { white-space: nowrap; color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
 .contact-mail { margin-top: 20px; font-size: 14px; color: #c8cbce; }
@@ -791,7 +793,7 @@ picture { display: block; }
   .profile-body { grid-template-columns: 1fr; gap: 32px; }
   .faq-layout { grid-template-columns: 1fr; }
   .faq-layout .section-title { margin-bottom: 24px; }
-  .profile-figure { max-width: 240px; }
+  .profile-figure { max-width: 240px; margin-inline: auto; } /* スマホでは中央に（左に寄ると右側だけ空いて見える） */
 
   /* メニューは 960px 以下でハンバーガーに切り替える（768〜960px で項目が詰まって崩れるのを防ぐ） */
   .menu-toggle {
@@ -865,3 +867,4 @@ picture { display: block; }
   .sp-cta.is-hidden { opacity: 0; visibility: hidden; }
   .site-footer { padding-bottom: 76px; }   /* 固定ボタンでフッターが隠れないように */
 }
+
