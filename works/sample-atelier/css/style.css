@@ -45,12 +45,15 @@ img { max-width: 100%; height: auto; display: block; }
 /* 日本語の改行：見出し・表・リストなどは、HTML に入れた <wbr>（文節の切れ目）でだけ改行する。
    文章を差し替えたら <wbr> も入れ直す（入れなくても崩れはしないが、改行の位置が不自然になることがある） */
 h1, h2, h3, summary, dt, dd, th, td, li,
-.hero-sub, .hero-area, .lead, .work-sub, .work-data, .price-desc, .price-note, .section-note, .fee-note, .event-text, .profile-role, .message-role, .voice-name {
+.hero-area, .work-data, .profile-role, .message-role, .voice-name {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-/* 長い文章は、対応ブラウザ（Chrome・Edge）だけ文節で改行する */
-p { word-break: auto-phrase; }
+/* 説明文（段落 p）は文字ごとに改行し、両端そろえで右端をそろえる（2026-12-20 本人が選択）。
+   行頭に「、」「。」などが来ないよう line-break: strict。見出し・表・リストは上の文節改行のまま */
+figcaption, td, th { word-break: keep-all; overflow-wrap: anywhere; }
+p { word-break: normal; line-break: strict; overflow-wrap: anywhere; text-align: justify; }
+.contact p, .sample-bar p, .center p { text-align: inherit; } /* 中央ぞろえの欄はそのまま */
 
 table { border-collapse: collapse; width: 100%; }
 
@@ -320,3 +323,4 @@ table { border-collapse: collapse; width: 100%; }
 
 /* メニューの項目は途中で折り返さない */
 @media (min-width: 961px) { .global-nav a { white-space: nowrap; } }
+
