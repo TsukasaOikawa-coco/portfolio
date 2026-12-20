@@ -50,6 +50,8 @@ h1, h2, h3, summary, dt, dd, li,
 /* 説明文（段落 p）は文字ごとに改行し、両端そろえで右端をそろえる（2026-12-20 本人が選択）。
    行頭に「、」「。」などが来ないよう line-break: strict。見出し・表・リストは上の文節改行のまま */
 figcaption, td, th { word-break: keep-all; overflow-wrap: anywhere; }
+/* かっこ（）「」で囲んだ語句は、途中で改行しない（2026-12-20 本人の依頼）。行に入りきらないほど長いときだけ中で折る */
+.nb { display: inline-block; max-width: 100%; }
 p { word-break: normal; line-break: strict; overflow-wrap: anywhere; text-align: justify; }
 .contact p, .sample-bar p, .center p { text-align: inherit; } /* 中央ぞろえの欄はそのまま */
 p, li, dd { text-wrap: pretty; }
