@@ -165,7 +165,7 @@ table { border-collapse: collapse; width: 100%; }
 .flow .section-note { margin-bottom: 48px; }
 .flow-list { display: grid; gap: 36px; counter-reset: step; }
 .flow-list li {
-  display: grid; grid-template-columns: 2em 11em minmax(0, 1fr) 4.5em; gap: 20px; align-items: baseline;
+  display: grid; grid-template-columns: 2em 13em minmax(0, 1fr) 4.5em; gap: 20px; align-items: baseline;
   counter-increment: step;
 }
 .flow-list li::before { content: counter(step); font-family: var(--font-serif); font-size: 22px; line-height: 1; color: var(--accent); }
