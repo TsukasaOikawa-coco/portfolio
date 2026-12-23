@@ -56,12 +56,10 @@ p { word-break: normal; line-break: strict; overflow-wrap: anywhere; text-align:
 /* 両端そろえは、文字の間を均等に広げられるブラウザ（Chrome など）だけにする。
    iPhone の Safari は「空白」だけを広げるので、「〒000-0000　　　　〇〇県」のように文字がずれて見えるため */
 @supports (text-justify: inter-character) { p { text-align: justify; } }
-.contact p { text-align: inherit; } /* 中央ぞろえの欄はそのまま */
 li, dd { text-wrap: pretty; }
 p { text-wrap: wrap; }   /* p には pretty を付けない（Safari で行が短く折れて、右の余白が広がるため） */
 /* （）「」を含む段落は左ぞろえにする。両端そろえのままだと、かっこの手前の行の文字の間が大きく広がるため */
 p:has(.nb) { text-align: start; text-wrap: wrap; }
-.contact p:has(.nb) { text-align: inherit; }
 a, button, summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: none; }
@@ -407,19 +405,19 @@ picture { display: block; }
 .rewrite-card blockquote p + p { margin-top: 20px; }
 .rewrite-card blockquote strong { white-space: nowrap; color: var(--accent); font-weight: 600; }
 .rewrite-card:not(.rewrite-card--after) { border: 0; padding-block: 0 8px; }
-.rewrite-card:not(.rewrite-card--after) blockquote { color: var(--ink-soft); }
-.rewrite-card--after blockquote { font-size: clamp(18px, 1.9vw, 24px); }
+.rewrite-card:not(.rewrite-card--after) blockquote { color: var(--ink-soft); font-size: clamp(17px, 1.5vw, 20px); }
+.rewrite-card--after blockquote { font-size: clamp(18px, 1.9vw, 25px); }
 .rewrite-notes { list-style: none; margin: 0; padding: 20px 0 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
 .rewrite-notes li { position: relative; padding-left: 1.4em; }
 .rewrite-notes li + li { margin-top: 6px; }
 .rewrite-notes li::before { content: "×"; position: absolute; left: 0; }
 .rewrite-card--after .rewrite-notes li::before { content: "○"; color: var(--accent); }
-/* PC：左に文章、右にポイント（カードは上下に「前→後」で並べる） */
+/* PC：文章を幅いっぱいに、ポイントはその下に横に並べる */
 @media (min-width: 961px) {
-  .rewrite-card { display: grid; grid-template-columns: minmax(0, 1fr) 18em; column-gap: 48px; align-items: start; }
-  .rewrite-label { grid-column: 1 / -1; }
-  .rewrite-card blockquote { margin: 0; }
-  .rewrite-notes { padding: 4px 0 4px 28px; border-top: 0; border-left: 1px solid var(--line); }
+  .rewrite-card { padding: 44px 48px 36px; }
+  .rewrite-card:not(.rewrite-card--after) { padding-inline: 48px; }
+  .rewrite-notes { display: flex; flex-wrap: wrap; gap: 6px 40px; }
+  .rewrite-notes li + li { margin-top: 0; }
 }
 
 /* 書き換え例の「添削」：よくある書き方に朱の横線が引かれ、続けて右の青い枠が描かれる */
@@ -445,8 +443,8 @@ picture { display: block; }
 /* 工程表：1工程＝1行。左から「工程名」「内容」「お客様にお願いすること」。左端の縦線と丸が工程をつなぐ */
 .flow-step {
   display: grid;
-  grid-template-columns: minmax(0, 15em) minmax(0, 1fr) minmax(0, 20em);
-  gap: 8px 48px;
+  grid-template-columns: minmax(0, 13em) minmax(0, 1fr) minmax(0, 21.5em);
+  gap: 8px 32px;
   align-items: baseline;
   padding: 26px 0 26px 48px;
   border-bottom: 1px solid var(--line);
@@ -602,7 +600,9 @@ picture { display: block; }
 .faq details p { padding: 0 48px 24px 0; color: var(--ink-soft); font-size: 15px; }
 
 /* ---------- お問い合わせ ---------- */
-.contact { background: var(--ink); color: var(--sheet); text-align: center; }
+/* 左に呼びかけとボタン、右に申し込んだあとの3ステップ */
+.contact { background: var(--ink); color: var(--sheet); }
+.contact-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 88px; align-items: start; }
 .contact-title {
   font-family: var(--font-serif);
   font-weight: 600;
@@ -611,31 +611,22 @@ picture { display: block; }
   margin-bottom: 24px;
 }
 .contact-lead { color: #c8cbce; margin-bottom: 44px; }
-.contact-steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  max-width: 760px;
-  margin: 0 auto 44px;
-  text-align: left;
-}
+.contact-steps { border-top: 1px solid #5a5f64; }
 .contact-steps li {
-  border-top: 1px solid #5a5f64;
-  padding-top: 14px;
-  font-weight: 500;
-  font-size: 15px;
+  display: grid; grid-template-columns: 1.5em minmax(0, 1fr) auto; gap: 0 12px; align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid #5a5f64;
   line-height: 1.6;
 }
-.contact-steps span { display: block; font-size: 13px; color: #9a9fa4; margin-bottom: 4px; }
-.contact-steps small { display: block; font-size: 13px; font-weight: 400; color: #c8cbce; margin-top: 4px; }
-.contact-fields, .contact-privacy { max-width: 44em; margin: 24px auto 0; font-size: 13px; color: #c8cbce; line-height: 1.8; }
+.contact-steps span { font-size: 14px; color: #c8cbce; }
+.contact-steps strong { font-weight: 500; }
+.contact-steps small { font-size: 14px; color: #c8cbce; }
+.contact-fields, .contact-privacy { margin-top: 24px; font-size: 14px; color: #c8cbce; line-height: 1.8; }
 .contact-privacy { margin-top: 8px; }
 .contact-privacy a { white-space: nowrap; color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
 .contact-mail { margin-top: 20px; font-size: 14px; color: #c8cbce; }
 .contact-mail a { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
 .contact-mail a:hover { text-decoration: none; }
-.contact-address { margin-top: 20px; font-size: 15px; letter-spacing: .06em; color: #c8cbce; }
-.contact-note { font-size: 13px; color: #9a9fa4; margin-top: 4px; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--ink); color: #9a9fa4; border-top: 1px solid #383c40; }
@@ -742,6 +733,9 @@ picture { display: block; }
    Responsive
    ========================================================= */
 @media (max-width: 960px) {
+  .contact-inner { grid-template-columns: minmax(0, 1fr); }
+  .contact-steps li { grid-template-columns: 1.5em minmax(0, 1fr); }
+  .contact-steps small { grid-column: 2; }
   .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; }
   .hero-text { padding: 56px 0 32px; }
   .hero-drawing { padding: 0 0 32px; }
@@ -831,9 +825,6 @@ picture { display: block; }
   .btn { width: 100%; text-align: center; }
   .profile-name span { display: block; margin: 4px 0 0; }
   .footer-inner { flex-direction: column; gap: 10px; }
-  .contact-steps { grid-template-columns: 1fr; gap: 12px; }
-  .contact { text-align: left; }   /* スマホでは長い文の中央ぞろえが読みにくいので、ほかのセクションと同じ左ぞろえに */
-  .contact-fields, .contact-privacy { margin-inline: 0; }
 
   .sp-cta {
     display: block;
