@@ -625,9 +625,6 @@ picture { display: block; }
 .contact-fields, .contact-privacy { margin-top: 24px; font-size: 14px; color: #c8cbce; line-height: 1.8; }
 .contact-privacy { margin-top: 8px; }
 .contact-privacy a { white-space: nowrap; color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
-.contact-mail { margin-top: 20px; font-size: 14px; color: #c8cbce; }
-.contact-mail a { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
-.contact-mail a:hover { text-decoration: none; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--ink); color: #9a9fa4; border-top: 1px solid #383c40; }
