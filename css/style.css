@@ -291,10 +291,10 @@ picture { display: block; }
 
 /* ---------- 料金（比較表） ---------- */
 .plan-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.plan-table thead td { width: 9em; }
+.plan-table .plan-corner { width: 9em; padding: 0; }
 .plan-table th, .plan-table td { text-align: left; vertical-align: top; font-weight: 400; }
 .plan-table thead th { padding: 0 32px 32px 0; }
-.plan-table thead th + th { padding-left: 32px; padding-right: 0; }
+.plan-table thead th:last-child { padding-left: 32px; padding-right: 0; }
 .plan-table thead tr { border-bottom: 2px solid var(--ink); }
 .plan-table tbody tr { border-bottom: 1px solid var(--line); }
 .plan-table tbody th, .plan-table tbody td { padding: 15px 0; font-size: 15px; line-height: 1.7; }
@@ -790,6 +790,7 @@ picture { display: block; }
     background: var(--paper);
     border-bottom: 1px solid var(--line);
     padding: 8px 24px 28px;
+    max-height: calc(100vh - var(--header-h)); overflow-y: auto; /* 横向きのスマホなど、画面が低いときはメニューの中をスクロール */
     transform: translateY(-110%);
     visibility: hidden;
     transition: transform .3s ease, visibility .3s;
@@ -811,8 +812,8 @@ picture { display: block; }
   /* 料金の比較表：項目名を1行に広げ、その下に2つのプランを並べる */
   .plan-table, .plan-table thead, .plan-table tbody { display: block; }
   .plan-table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
-  .plan-table thead td { display: none; }
-  .plan-table thead th, .plan-table thead th + th { padding: 0 0 20px; }
+  .plan-table .plan-corner { position: absolute; width: 1px; height: 1px; overflow: hidden; }
+  .plan-table thead th:not(.plan-corner) { padding: 0 0 20px; }
   .plan-table tbody tr { padding: 12px 0; }
   .plan-table tbody th { grid-column: 1 / -1; padding: 0; font-size: 13px; }
   .plan-table tbody td, .plan-table tbody td + td { padding: 0; font-size: 14px; }

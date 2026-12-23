@@ -31,6 +31,7 @@ sample-atelier/
    - `hero.jpg`（横長 1800×1200px 程度）… トップの大きな写真
    - `work-01.jpg`〜 … 作品の写真（横長 3:2）
    - `about.jpg`（縦長 1200×1500px 程度）… 代表者や事務所の写真
+   - 差し替えたら、**軽い形式の写真（`hero-800.webp` など）も作り直す**。ほとんどのブラウザはこちらを表示するので、作り直さないと前の写真のまま見える。リポジトリのいちばん上で `python tools/make-webp.py works/sample-atelier/images` を実行するか、VS Code の Claude Code に「WebPを作り直して」と頼む
    - 1枚 300KB 以下が目安（重いと表示が遅くなる）。[squoosh.app](https://squoosh.app/) で軽くできる
 4. **文章を差し替える**：`index.html` で `▼差し替え` と書かれたコメントの近くを中心に書き換える
    - 事務所名は「山並建築設計室」で検索するとまとめて見つかる（VS Code なら `Ctrl + Shift + H` で一括置換）

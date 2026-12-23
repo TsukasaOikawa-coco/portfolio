@@ -25,6 +25,16 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+// Tabキーでメニューの外へ進んだら閉じる（開いたメニューの裏に、今いる場所が隠れるのを防ぐ）
+nav.addEventListener('focusout', (e) => {
+  if (e.relatedTarget && e.relatedTarget !== toggle && !nav.contains(e.relatedTarget)) setMenu(false);
+});
+
+// メニューを開いたまま画面を横に広げて、パソコン用の並びに変わったら、開いた状態を戻す
+window.matchMedia('(min-width: 961px)').addEventListener('change', (e) => {
+  if (e.matches) setMenu(false);
+});
+
 // ===== スクロールに合わせた動き =====
 // 動きを減らす設定の人や、古いブラウザでは何もしない（最初から全部表示される）
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
