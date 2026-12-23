@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>仕口建築設計室｜骨組みから、家をつくる</title>
+  <meta name="claude:search" content="架空の設計事務所「仕口建築設計室」のサイト。夕焼けの中で木造の骨組みが組み上がるドット絵、作品の写真、階数・屋根・窓を選んで家の形と考えどころを見る画面、工程表、設計料、相談欄がある。黄色から赤への配色の制作サンプル。">
+  <meta name="description" content="仕口建築設計室は、木造住宅を骨組みから考える設計事務所です（架空の事務所を題材にした制作サンプル）。">
+  <!-- 制作サンプルなので検索エンジンに載せない設定 -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fffaeb">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">本文へ移動</a>
+
+  <!-- 制作サンプルであることを示す帯。納品するときは丸ごと削除 -->
+  <aside class="sample-bar" aria-label="サンプルサイトのお知らせ">
+    <p>このサイトは、<wbr>及川 司が制作した<wbr>サンプルです。<wbr>事務所・作品・人物は<wbr>すべて架空です。</p>
+  </aside>
+
+  <header class="site-header wrap">
+    <a href="#top" class="logo"><img src="images/favicon.svg" alt="" width="28" height="28">仕口建築設計室</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">メニュー</button>
+    <nav id="nav" aria-label="メインメニュー">
+      <a href="#works">作品</a>
+      <a href="#ideas">考え方</a>
+      <a href="#schedule">進め方</a>
+      <a href="#fee">設計料</a>
+      <a href="#office">事務所</a>
+      <a href="#contact" class="btn btn-dark">家づくりを相談する</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ヒーロー：背景のドット絵は js/scene.js が描く -->
+    <section class="hero" id="top">
+      <canvas id="scene" role="img" aria-label="夕焼けの丘で、3人の作り手とクレーンが木の家の骨組みを組み立てているドット絵"></canvas>
+      <div class="wrap hero-text">
+        <h1>骨組みから、<wbr>家をつくる。</h1>
+        <p>仕口建築設計室は、木造住宅の設計事務所です。柱と梁の組み方を間取りと同時に考え、地震に備えながら、光の入る広い部屋をつくります。</p>
+        <div class="actions">
+          <a href="#contact" class="btn btn-dark">家づくりを相談する</a>
+          <a href="#works" class="btn btn-yellow">作品を見る</a>
+        </div>
+      </div>
+      <button type="button" class="replay" id="replay" hidden>もう一度建てる</button>
+    </section>
+
+    <!-- 作品。写真は、画面に入ると大きなドットから本物の写真に変わる（js/main.js） -->
+    <section class="works" id="works">
+      <div class="wrap">
+        <h2>作品</h2>
+        <div class="works-grid">
+        <article class="work w1">
+          <div class="photo"><picture>
+            <source type="image/webp" srcset="images/work-01-800.webp 800w, images/work-01-1200.webp 1200w, images/work-01-1800.webp 1800w" sizes="(max-width: 768px) 100vw, 66vw">
+            <img src="images/work-01.jpg" width="1800" height="1200" loading="lazy" alt="夕日を背にした丘の上に建つ、切妻屋根の木の家">
+          </picture></div>
+          <h3>丘の<wbr>切妻</h3>
+          <p class="meta">新築、長野県、木造平屋</p>
+          <p>風の強い丘なので、屋根を低くかけました。壁を四隅に寄せ、西側に夕日の入る窓をひとつ開けています。</p>
+        </article>
+        <article class="work w2">
+          <div class="photo"><picture>
+            <source type="image/webp" srcset="images/work-02-800.webp 800w, images/work-02-1200.webp 1200w, images/work-02-1800.webp 1800w" sizes="(max-width: 768px) 100vw, 33vw">
+            <img src="images/work-02.jpg" width="1800" height="1200" loading="lazy" alt="木の板を張った外壁と、張り出した屋根のある住宅">
+          </picture></div>
+          <h3>板壁の<wbr>コートハウス</h3>
+          <p class="meta">新築、神奈川県、木造2階建て</p>
+          <p>通りには板壁を向け、中庭に大きく開きました。</p>
+        </article>
+        <article class="work w3">
+          <div class="photo"><picture>
+            <source type="image/webp" srcset="images/work-03-800.webp 800w, images/work-03-1200.webp 1200w, images/work-03-1800.webp 1800w" sizes="(max-width: 768px) 100vw, 42vw">
+            <img src="images/work-03.jpg" width="1800" height="1200" loading="lazy" alt="天井に木のトラスが見える、明るい居間">
+          </picture></div>
+          <h3>小屋組みの<wbr>居間</h3>
+          <p class="meta">改修、東京都、木造平屋</p>
+          <p>天井を外すと、しっかりした小屋組みが出てきました。補強して、そのまま見せています。</p>
+        </article>
+        <article class="work w4">
+          <div class="photo"><picture>
+            <source type="image/webp" srcset="images/work-04-800.webp 800w, images/work-04-1200.webp 1200w, images/work-04-1800.webp 1800w" sizes="(max-width: 768px) 100vw, 58vw">
+            <img src="images/work-04.jpg" width="1800" height="1200" loading="lazy" alt="白い壁の吹き抜けにかかる、木の段板の階段">
+          </picture></div>
+          <h3>階段の<wbr>ある<wbr>書庫</h3>
+          <p class="meta">新築、京都府、木造2階建て</p>
+          <p>階段のまわりを本棚の壁で囲みました。この壁が、地震のときに家を支える要にもなっています。</p>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ideas" id="ideas">
+      <div class="wrap two">
+        <h2>「仕口」は、<wbr>木と木を<wbr>つなぐところ。</h2>
+        <p>柱と梁が出会う場所を、大工は仕口と呼びます。完成すると隠れることの多い部分ですが、家の強さはここで決まります。見えないところから順に考えるのが、私たちの設計です。</p>
+      </div>
+      <div class="steps">
+        <article class="step s1">
+          <div class="px" data-icon="frame"></div>
+          <h3>間取りと<wbr>骨組みを<wbr>一緒に描く</h3>
+          <p>間取りが決まってから柱を足すと、部屋の真ん中に柱が残ることがあります。最初の案から、骨組みの図を並べてお見せします。</p>
+        </article>
+        <article class="step s2">
+          <div class="px" data-icon="model"></div>
+          <h3>模型で<wbr>光を<wbr>確かめる</h3>
+          <p>屋根の外れる模型をつくり、朝と夕方の光を当てます。窓の大きさは、図面の上だけで決めません。</p>
+        </article>
+        <article class="step s3">
+          <div class="px" data-icon="joint"></div>
+          <h3>隠れる前に<wbr>見に行く</h3>
+          <p>基礎の鉄筋、柱と梁の接合部、壁の中の筋かい。仕上げで見えなくなる前に現場で確かめ、写真に残してお渡しします。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 家の形を選ぶ：js/main.js -->
+    <section class="try wrap" id="try">
+      <div class="two">
+        <h2>形を変えると、<wbr>考えることも変わる。</h2>
+        <p>階数、屋根、窓を選んでみてください。それぞれの形で、設計者が何を気にしているかがわかります。</p>
+      </div>
+      <div class="maker">
+        <canvas id="house" width="72" height="66" role="img"></canvas>
+        <div class="maker-side">
+          <div id="controls"></div>
+          <div id="notes" aria-live="polite"></div>
+        </div>
+      </div>
+      <p class="note">考え方を伝えるための絵です。実際の柱や壁の量は、敷地と間取りに合わせて計算します。</p>
+    </section>
+
+    <section class="schedule" id="schedule">
+      <div class="wrap">
+      <div class="two">
+        <h2>相談から<wbr>引き渡しまで、<wbr>およそ14か月。</h2>
+        <p>新築の木造2階建てを例にした工程表です。黒い印は、お施主さまに見ていただきたい日。決めることが重ならないように、間をあけて並べています。</p>
+      </div>
+      <div class="gantt" role="img" aria-label="14か月の工程表の例。1か月目から2か月目に敷地と要望の整理、3か月目から5か月目に基本設計、6か月目から8か月目に実施設計、8か月目から9か月目に見積もりと申請、10か月目から14か月目に工事。">
+        <div class="hours"><span>相談</span><span>5か月</span><span>10か月</span><span>14か月</span></div>
+        <div class="row"><b>敷地と要望の整理</b><div><i class="c0" style="left:0;width:14.3%">2か月</i></div></div>
+        <div class="row"><b>基本設計</b><div><i class="c1" style="left:14.3%;width:21.4%">3か月</i></div></div>
+        <div class="row"><b>実施設計</b><div><i class="c2" style="left:35.7%;width:21.4%">3か月</i></div></div>
+        <div class="row"><b>見積もりと申請</b><div><i class="c3" style="left:50%;width:14.3%">2か月</i></div></div>
+        <div class="row"><b>工事</b><div><i class="c4" style="left:64.3%;width:35.7%">5か月</i></div></div>
+        <div class="row you"><b>お施主さま</b><div><i style="left:0"></i><i style="left:14.3%"></i><i style="left:33.9%"></i><i style="left:46%"></i><i style="left:62.5%"></i><i style="left:76%"></i><i style="left:98.2%"></i></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="price" id="fee">
+      <div class="wrap">
+        <h2>設計料</h2>
+        <div class="plans">
+          <div class="plan">
+            <h3>改修</h3>
+            <p class="yen">工事費の<wbr>15%〜</p>
+            <ul><li>いまの骨組みの調査を含む</li><li>補強の計画と現場の確認</li><li>最低設計料は165万円</li></ul>
+          </div>
+          <div class="plan main">
+            <h3>新築</h3>
+            <p class="yen">工事費の<wbr>12%〜</p>
+            <p class="eg">工事費3,000万円の家なら、360万円からです。</p>
+            <ul><li>設計、構造の検討、現場の確認を含む</li><li>模型は案ごとに1つ</li><li>契約時、設計完了時、上棟時、引き渡し時の4回払い</li></ul>
+          </div>
+          <div class="plan">
+            <h3>土地・建物の相談</h3>
+            <p class="yen">3.3万円</p>
+            <ul><li>現地で90分、報告書つき</li><li>買う前の土地や中古住宅に</li><li>設計契約になれば設計料に充当</li></ul>
+          </div>
+        </div>
+        <p class="note">金額はすべて税込です。事務所での最初の相談（60分）は無料です。</p>
+      </div>
+    </section>
+
+    <section class="office wrap" id="office">
+      <h2>3人の<wbr>事務所です。</h2>
+      <div class="people">
+        <article><div class="px" data-icon="p1"></div><h3>真壁 航</h3><p class="meta">代表、一級建築士</p><p>間取りと全体の設計を担当。実家は製材所。</p></article>
+        <article><div class="px" data-icon="p2"></div><h3>梁川 まお</h3><p class="meta">構造担当、一級建築士</p><p>骨組みの計画と計算を担当。古い家の調査が得意。</p></article>
+        <article><div class="px" data-icon="p3"></div><h3>棟田 健</h3><p class="meta">現場担当</p><p>工事中の確認を担当。もとは大工。</p></article>
+      </div>
+      <dl>
+        <div><dt>所在地</dt><dd>東京都〇〇市〇〇町1-2-3</dd></div>
+        <div><dt>登録</dt><dd>一級建築士事務所 東京都知事登録 第00000号</dd></div>
+        <div><dt>対応地域</dt><dd>関東、長野、山梨。ほかの地域はご相談ください</dd></div>
+        <div><dt>営業時間</dt><dd>10時〜18時、日曜・祝日休み</dd></div>
+      </dl>
+    </section>
+
+    <section class="faq wrap" id="faq">
+      <h2>よくある質問</h2>
+      <div>
+        <details open><summary>土地が決まっていなくても<wbr>相談できますか。</summary><p>できます。候補の土地があれば、日当たりや地盤、道路の条件を一緒に見て、どんな家が建てられそうかをお伝えします。</p></details>
+        <details><summary>柱のない広い部屋は<wbr>つくれますか。</summary><p>つくれます。ただし梁が太くなり、費用も上がります。広さの違う案を並べて、費用と一緒に比べていただきます。</p></details>
+        <details><summary>工務店は<wbr>選べますか。</summary><p>選べます。お付き合いのある会社があれば加わっていただき、なければ2〜3社から見積もりを取って比べます。</p></details>
+        <details><summary>古い家を<wbr>残すか、<wbr>建て替えるか<wbr>迷っています。</summary><p>まず骨組みと基礎を調べます。残せる部分と補強の費用がわかってから、建て替えの案と比べて決めるのがおすすめです。</p></details>
+      </div>
+    </section>
+
+    <section class="start" id="contact">
+      <div class="wrap">
+        <div>
+          <h2>どんな家に<wbr>住みたいか、<wbr>聞かせてください。</h2>
+          <p>まだ何も決まっていない段階で大丈夫です。最初の相談は無料です。</p>
+          <p class="tel">電話 03-0000-0000</p>
+        </div>
+        <form id="form">
+          <label for="name">お名前</label><input id="name" autocomplete="off" required>
+          <label for="email">メールアドレス</label><input id="email" type="email" autocomplete="off" required>
+          <label for="body">相談したいこと</label><textarea id="body" rows="4" required></textarea>
+          <button class="btn btn-dark" type="submit">相談を送る</button>
+          <p id="form-msg" role="status">制作サンプルのため、入力した内容は送信も保存もされません。</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="sunset" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="wrap foot">
+      <a href="#top" class="logo">仕口建築設計室</a>
+      <nav aria-label="フッターメニュー"><a href="#works">作品</a><a href="#ideas">考え方</a><a href="#schedule">進め方</a><a href="#fee">設計料</a><a href="#office">事務所</a></nav>
+      <p>このサイトは制作サンプルです。事務所・作品・人物・金額はすべて架空のものです。</p>
+    </div>
+  </footer>
+  <script src="js/scene.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
