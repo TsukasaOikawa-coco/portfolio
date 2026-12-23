@@ -323,7 +323,7 @@ table { border-collapse: collapse; width: 100%; }
 /* =========================================================
    施工事例の詳細ページ（work-01.html など）
    ========================================================= */
-.work-hero img { width: 100%; max-height: min(62vh, 640px); object-fit: cover; object-position: 50% var(--focus, 50%); } /* 写真の下に家の名前まで見える高さ */
+.work-hero img { width: 100%; max-height: clamp(240px, calc(100svh - 340px), 640px); object-fit: cover; object-position: 50% var(--focus, 50%); } /* 画面の高さから、ヘッダーと家の名前の分（340px）を引いた高さ。小さいノートPCでも家の名前まで見える */
 .work-detail { padding-block: 56px 112px; }
 .breadcrumb { font-size: 13px; color: var(--ink-soft); margin-bottom: 32px; }
 .breadcrumb a { text-decoration: underline; text-underline-offset: 3px; }

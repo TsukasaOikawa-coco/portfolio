@@ -234,7 +234,7 @@ table { border-collapse: collapse; width: 100%; }
 /* =========================================================
    作品の詳細ページ（work-01.html など）
    ========================================================= */
-.work-hero img { width: 100%; max-height: min(66vh, 680px); object-fit: cover; object-position: 50% var(--focus, 50%); } /* 写真の下に作品名まで見える高さ */
+.work-hero img { width: 100%; max-height: clamp(240px, calc(100svh - 325px), 680px); object-fit: cover; object-position: 50% var(--focus, 50%); } /* 画面の高さから、ヘッダーと作品名の分（325px）を引いた高さ。小さいノートPCでも作品名まで見える */
 .work-detail { padding-block: 64px 120px; }
 .breadcrumb { font-size: 13px; color: var(--ink-soft); margin-bottom: 40px; }
 .breadcrumb a { text-decoration: underline; text-underline-offset: 3px; }
