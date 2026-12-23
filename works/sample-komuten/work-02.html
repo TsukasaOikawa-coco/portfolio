@@ -31,9 +31,9 @@
 
   <a href="#main" class="skip-link">本文へ移動</a>
 
-  <!-- ▼制作サンプルであることを示す帯。お客さんに納品するときは この <div>〜</div> を丸ごと削除 -->
+  <!-- ▼制作サンプルであることを示す帯。お客さんに納品するときは この <aside>〜</aside> を丸ごと削除 -->
   <aside class="sample-bar" aria-label="サンプルサイトのお知らせ">
-    <p>この<wbr>サイトは、<wbr>及川 司が<wbr>制作した<strong>サンプル</strong>です<span class="sample-bar-note"><span class="nb">（名前・作品はすべて架空）</span></span>。</p>
+    <p><span class="sample-bar-lead">この<wbr>サイトは、<wbr>及川 司が<wbr>制作した</span><strong>サンプル</strong>です<wbr><span class="nb">（会社・事例・数字はすべて架空）。</span></p>
     <a href="../../cases/komuten.html">← 制作の解説・ご相談はこちら</a>
   </aside>
 
@@ -67,7 +67,8 @@
 
   <main id="main">
     <!-- ▼事例ページの作り方：このファイルをコピーして work-02.html などに名前を変え、文章と写真を差し替える -->
-    <div class="work-hero">
+    <!-- 下の focus は、写真を横長に切り取るときに見せたい高さ（0%＝上、100%＝下） -->
+    <div class="work-hero" style="--focus: 18%">
       <picture>
         <source type="image/webp" srcset="images/work-02-800.webp 800w, images/work-02-1200.webp 1200w, images/work-02-1800.webp 1800w" sizes="100vw">
         <img src="images/work-02.jpg" fetchpriority="high" width="1800" height="1200" alt="木の外壁と広いバルコニーのある2階建ての家">
@@ -108,7 +109,7 @@
         <figure>
           <picture>
             <source type="image/webp" srcset="images/about-800.webp 800w, images/about-1200.webp 1200w" sizes="(max-width: 768px) 100vw, 80vw">
-            <img src="images/about.jpg" width="1200" height="1500" loading="lazy" alt="木の小屋組が見える作業場と作業台">
+            <img src="images/about.jpg" width="1200" height="1286" loading="lazy" alt="木の小屋組が見える作業場。壁に鋸と前掛けが掛かっている">
           </picture>
           <figcaption>柱や<wbr>梁は、<wbr>自社の<wbr>作業場で<wbr>大工が<wbr>加工しています</figcaption>
         </figure>
@@ -131,7 +132,7 @@
     <div class="container footer-inner">
       <div>
         <p class="footer-logo">杉野工務店</p>
-        <p>〒000-0000 〇〇県〇〇市〇〇町1-2-3<br>電話 0000-00-0000</p>
+        <p><span class="nb">〒000-0000</span> 〇〇県〇〇市<wbr><span class="nb">〇〇町1-2-3</span><br>電話 0000-00-0000</p>
       </div>
       <p class="footer-sample">※ この<wbr>サイトは<wbr>制作サンプルです。<wbr>会社名・<wbr>施工事例・<wbr>人物・<wbr>お客様の<wbr>声は<wbr>すべて<wbr>架空の<wbr>ものです。</p>
       <p class="copyright"><small>&copy; 2026 Sugino Komuten</small></p>

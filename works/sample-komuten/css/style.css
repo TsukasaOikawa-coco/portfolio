@@ -54,6 +54,7 @@ h1, h2, h3, summary, dt, dd, th, td, li,
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
+h1, h2, h3 { text-wrap: balance; } /* 2行になる見出しは、行の長さをそろえる（最後の行に1文字だけ残るのを防ぐ） */
 /* 説明文（段落 p）は文字ごとに改行し、両端そろえで右端をそろえる（2026-12-20 本人が選択）。
    行頭に「、」「。」などが来ないよう line-break: strict。見出し・表・リストは上の文節改行のまま */
 figcaption, td, th { word-break: keep-all; overflow-wrap: anywhere; }
@@ -127,22 +128,23 @@ table { border-collapse: collapse; width: 100%; }
 .menu-toggle { display: none; }
 
 /* ---------- ヒーロー ---------- */
-.hero { position: relative; height: min(86vh, 760px); min-height: 520px; overflow: hidden; }
+/* 高さは、下の見学会のお知らせまで最初の画面に入る大きさ（144px＝お知らせの帯＋いちばん上の帯） */
+.hero { position: relative; height: min(calc(100svh - var(--header-h) - 144px), 720px); min-height: 500px; overflow: hidden; }
 .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; } /* 写真のどこを中心に見せるか */
 .hero-inner { position: relative; height: 100%; display: flex; align-items: flex-end; }
 /* 文字の板は、画面の左下の角から続く白い面にする（写真の上に浮いたカードにしない） */
 .hero-text {
   --edge: max(24px, calc((100vw - var(--container)) / 2));
-  margin-left: calc(var(--edge) * -1); padding: 44px 56px 40px var(--edge);
+  margin-left: calc(var(--edge) * -1); padding: 32px 44px 32px var(--edge);
   border-top-right-radius: var(--radius); background: var(--bg);
 }
 .hero-area { font-weight: 700; color: var(--accent); }
 .hero-copy {
-  margin-top: 8px; font-family: var(--font-round); font-weight: 700;
-  font-size: clamp(34px, 4.4vw, 60px); line-height: 1.4; letter-spacing: 0.04em;
+  margin-top: 4px; font-family: var(--font-round); font-weight: 700;
+  font-size: clamp(34px, 3.7vw, 52px); line-height: 1.4; letter-spacing: 0.04em;
 }
-.hero-sub { margin-top: 16px; }
-.hero-btns { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-sub { margin-top: 10px; font-size: 15px; }
+.hero-btns { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* ---------- イベント告知 ---------- */
 .event { background: var(--accent); color: #fff; }
@@ -167,6 +169,7 @@ table { border-collapse: collapse; width: 100%; }
   font-size: 34px; letter-spacing: 0.06em; line-height: 1.5;
 }
 .section-lead { margin-top: 12px; color: var(--ink-soft); }
+.sample-note { margin-top: 4px; font-size: 13px; color: var(--ink-soft); }
 
 /* ---------- 家づくりの特長（断面図と、性能の3項目） ---------- */
 .strength-inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; }
@@ -174,7 +177,7 @@ table { border-collapse: collapse; width: 100%; }
 .section-drawing figcaption { margin-top: 12px; font-size: 13px; color: var(--ink-soft); }
 .sd-ground { fill: var(--bg-sub); }
 .sd-line { stroke: var(--ink); stroke-width: 2; fill: none; }
-.sd-base { fill: #b9c4bb; }
+.sd-base { fill: #a3b1a7; }
 .sd-insul { fill: none; stroke: var(--wood); stroke-width: 15; stroke-linejoin: miter; }
 .sd-frame { fill: none; stroke: var(--accent); stroke-width: 9; stroke-linejoin: miter; }
 .sd-brace { fill: none; stroke: var(--accent); stroke-width: 5; }
@@ -184,8 +187,18 @@ table { border-collapse: collapse; width: 100%; }
 .sd-leaf { fill: #b5cfae; }
 .sd-lead { stroke: var(--ink); stroke-width: 1.5; fill: none; }
 .sd-dot { fill: var(--ink); }
-.sd-label { font-family: var(--font-round); font-weight: 700; font-size: 25px; fill: var(--ink); }
+.sd-label { font-family: var(--font-round); font-weight: 700; font-size: 21px; fill: var(--ink); }
+.sd-no circle { fill: var(--accent); }
+.sd-no text { font-family: var(--font-round); font-weight: 700; font-size: 21px; fill: #fff; text-anchor: middle; }
 .strength-list { display: grid; gap: 40px; }
+.strength-item { position: relative; padding-left: 46px; }
+/* 断面図の中の番号と、説明をつなぐ番号 */
+.strength-no {
+  position: absolute; left: 0; top: 10px;
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--accent); color: #fff; font-family: var(--font-round); font-weight: 700; font-size: 16px; line-height: 1;
+}
+.strength .sample-note { margin-top: 40px; }
 .strength-item h3 { font-family: var(--font-round); font-weight: 700; line-height: 1.5; font-size: 17px; }
 .strength-value { display: block; font-size: 34px; line-height: 1.4; color: var(--accent); letter-spacing: 0.02em; }
 .strength-item p { margin-top: 8px; font-size: 15px; color: var(--ink-soft); }
@@ -203,22 +216,25 @@ table { border-collapse: collapse; width: 100%; }
 .tags li + li::before { content: "・"; }
 .work-body h3 { font-family: var(--font-round); font-weight: 700; font-size: 18px; line-height: 1.6; }
 .work-card:first-child h3 { font-size: 26px; }
-.work-card a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+/* 事例名の下の線は「押せる」しるし（スマホにはマウスを乗せる動きがないため、いつも見せておく） */
+.work-body h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: #c3d6c0; transition: text-decoration-color .2s; }
+.work-card a:hover h3 { text-decoration-color: var(--accent); }
 .work-data { margin-top: 2px; font-size: 14px; color: var(--ink-soft); }
 
 /* ---------- 価格の目安（1プラン＝1行。左に名前、中に内容、右に金額） ---------- */
 .price-list { border-top: 2px solid var(--accent); }
 .price-card {
-  display: grid; grid-template-columns: 12em minmax(0, 1fr) auto; gap: 8px 24px; align-items: center;
+  display: grid; grid-template-columns: 184px minmax(0, 1fr) 170px; gap: 8px 24px; align-items: center;
   padding: 32px 24px; border-bottom: 1px solid var(--line);
 }
 .price-card.is-main { background: var(--bg-sub); }
 .price-card h3 { font-family: var(--font-round); font-weight: 700; font-size: 21px; line-height: 1.5; }
 .price-card h3 small { display: block; font-size: 14px; color: var(--accent); }
-.price-value { grid-column: 3; grid-row: 1; min-width: 6em; text-align: right; font-family: var(--font-round); font-weight: 700; font-size: 44px; color: var(--accent); line-height: 1.2; white-space: nowrap; }
+.price-value { grid-column: 3; grid-row: 1; text-align: right; font-family: var(--font-round); font-weight: 700; font-size: 44px; color: var(--accent); line-height: 1.2; white-space: nowrap; }
 .price-value span { margin-left: 4px; font-size: 17px; color: var(--ink); }
 .price-desc { font-size: 15px; }
-.check-list { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 2px 20px; font-size: 14px; color: var(--ink-soft); }
+/* 含まれるもの：3つのプランで縦の位置をそろえる（幅が足りないときは自動で1列になる） */
+.check-list { margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(178px, 1fr)); gap: 2px 14px; font-size: 14px; line-height: 1.7; color: var(--ink-soft); }
 .check-list li { position: relative; padding-left: 20px; }
 .check-list li::before {
   content: ""; position: absolute; left: 1px; top: 0.6em; width: 11px; height: 6px;
@@ -235,12 +251,15 @@ table { border-collapse: collapse; width: 100%; }
 
 /* ---------- 家づくりの流れ ---------- */
 .flow-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 40px; counter-reset: step; }
-.flow-list li { counter-increment: step; position: relative; padding-left: 56px; }
+.flow-list li { counter-increment: step; position: relative; padding-top: 54px; }
 .flow-list li::before {
-  content: counter(step); position: absolute; left: 0; top: -2px;
+  content: counter(step); position: absolute; left: 0; top: 0;
   display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
   background: var(--accent); color: #fff; font-family: var(--font-round); font-weight: 700; font-size: 18px;
 }
+/* 次の段階へつながる線（行の終わりでは引かない） */
+.flow-list li::after { content: ""; position: absolute; left: 50px; right: -28px; top: 18px; height: 2px; background: var(--line); }
+.flow-list li:nth-child(3n)::after { display: none; }
 .flow-list h3 { font-family: var(--font-round); font-weight: 700; font-size: 18px; }
 .flow-list p { margin-top: 6px; font-size: 15px; color: var(--ink-soft); }
 
@@ -254,7 +273,7 @@ table { border-collapse: collapse; width: 100%; }
 
 /* ---------- 会社案内 ---------- */
 .company-inner { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: start; }
-.company-photo img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
+.company-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 20% 100%; border-radius: var(--radius); }
 .message { margin-block: 28px 40px; }
 .message > p:last-child { font-size: 17px; line-height: 2; }
 .message-role { font-size: 14px; color: var(--ink-soft); }
@@ -304,8 +323,8 @@ table { border-collapse: collapse; width: 100%; }
 /* =========================================================
    施工事例の詳細ページ（work-01.html など）
    ========================================================= */
-.work-hero img { width: 100%; max-height: 78vh; object-fit: cover; }
-.work-detail { padding-block: 72px 112px; }
+.work-hero img { width: 100%; max-height: min(62vh, 640px); object-fit: cover; object-position: 50% var(--focus, 50%); } /* 写真の下に家の名前まで見える高さ */
+.work-detail { padding-block: 56px 112px; }
 .breadcrumb { font-size: 13px; color: var(--ink-soft); margin-bottom: 32px; }
 .breadcrumb a { text-decoration: underline; text-underline-offset: 3px; }
 .work-title { margin-top: 12px; font-family: var(--font-round); font-weight: 700; font-size: 34px; letter-spacing: 0.08em; line-height: 1.5; }
@@ -325,7 +344,7 @@ table { border-collapse: collapse; width: 100%; }
 .work-gallery figcaption { font-size: 13px; color: var(--ink-soft); margin-top: 8px; }
 /* 写真が1枚だけのときは横幅いっぱいに、横長に切り取って見せる */
 .work-gallery figure:only-child { grid-column: 1 / -1; }
-.work-gallery figure:only-child img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.work-gallery figure:only-child img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 100%; }
 .work-voice { margin-top: 72px; padding: 40px; border-radius: var(--radius); background: var(--bg-sub); }
 .work-voice h2 { font-family: var(--font-round); font-weight: 700; font-size: 20px; color: var(--accent); margin-bottom: 12px; }
 .work-links { margin-top: 64px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
@@ -342,21 +361,30 @@ table { border-collapse: collapse; width: 100%; }
 .sample-bar a { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .sample-bar a:hover { text-decoration: none; }
 .sample-bar a:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
-@media (max-width: 768px) { .sample-bar { font-size: 12px; gap: 2px 12px; } .sample-bar-note { display: none; } }
+@media (max-width: 768px) { .sample-bar { font-size: 12px; gap: 2px 12px; } .sample-bar-lead { display: none; } } /* スマホでは「サンプル（すべて架空）」だけを残す */
 
 @media (max-width: 960px) {
   .section { padding-block: 88px; }
-  .strength-inner { grid-template-columns: 1fr; gap: 48px; }
+  .strength-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+  .strength-value { font-size: 28px; }
+  .strength-no { top: 6px; }
+  .sd-label { font-size: 25px; }
+  .works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 32px; }
+  .work-card:first-child { grid-column: 1 / -1; grid-row: auto; }
+  .work-card:first-child img { aspect-ratio: 16 / 9; }
   .voice-list { grid-template-columns: 1fr; gap: 40px; }
   .voice-card:first-child .voice-text { font-size: 20px; }
   .price-card { grid-template-columns: minmax(0, 1fr) auto; }
   .price-value { grid-column: 2; }
   .price-body { grid-column: 1 / -1; }
   .flow-list { grid-template-columns: repeat(2, 1fr); }
+  .flow-list li:nth-child(3n)::after { display: block; }
+  .flow-list li:nth-child(2n)::after { display: none; }
   .after-inner { grid-template-columns: 1fr; gap: 32px; }
   .company-inner { grid-template-columns: 1fr; gap: 40px; }
-  .company-photo img { aspect-ratio: 3 / 2; }
+  .company-photo img { aspect-ratio: 3 / 2; object-position: 50% 100%; }
   .faq-inner { grid-template-columns: 1fr; gap: 32px; }
+  .contact-box + .contact-box { padding-left: 40px; }
   .work-detail-inner { grid-template-columns: 1fr; gap: 40px; }
 
   /* スマホ・タブレット用メニュー */
@@ -403,30 +431,19 @@ table { border-collapse: collapse; width: 100%; }
   .hero-inner { display: block; }
   .hero-text { margin-left: 0; padding: 28px 0 36px; }
   .hero-copy { font-size: 32px; }
-  .hero-btns .btn { flex: 1 1 100%; }
 
-  .event-inner { flex-direction: column; align-items: stretch; }
+  .event-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 40px; } /* 日付と内容を左、ボタンを右 */
   .event-date { font-size: 28px; }
-  .event-link { text-align: center; }
+  .event-link { grid-column: 2; grid-row: 1 / span 2; text-align: center; }
 
-  .strength-value { font-size: 30px; }
-  .works-grid { grid-template-columns: minmax(0, 1fr); }
-  .work-card:first-child { grid-column: auto; grid-row: auto; }
-  .work-card:first-child h3 { font-size: 21px; }
-  .price-card { padding: 28px 0; grid-template-columns: minmax(0, 1fr); }
-  .price-card.is-main { margin-inline: -24px; padding-inline: 24px; }
-  .price-value { grid-column: 1; grid-row: auto; text-align: left; font-size: 40px; }
-  .flow-list { grid-template-columns: 1fr; gap: 32px; }
-  .after-list li { grid-template-columns: 1fr; gap: 0; }
   .company-table th { width: 6em; }
-  .contact-ways { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; }
-  .contact-box + .contact-box { padding: 40px 0 0; border-left: 0; border-top: 1px solid #4b7460; }
+  .contact-ways { margin-top: 40px; }
   .contact-btns .btn { width: 100%; }
   .contact-tel { font-size: 38px; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
 
   .work-title { font-size: 26px; }
-  .work-gallery { grid-template-columns: 1fr; margin-top: 48px; }
+  .work-gallery { margin-top: 48px; }
   .work-voice { padding: 28px 24px; margin-top: 48px; }
 
   /* 画面下に固定の「電話する」「予約」ボタン */
@@ -442,14 +459,37 @@ table { border-collapse: collapse; width: 100%; }
   .sp-fixed-cta a.is-main { background: var(--cta); color: #fff; }
 }
 
+/* =========================================================
+   700px以下：1列にする（それより広いタブレットは、2列のまま）
+   ========================================================= */
+@media (max-width: 700px) {
+  .hero-btns .btn { flex: 1 1 100%; }
+  .event-inner { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .event-link { grid-column: 1; grid-row: auto; }
+  .strength-inner { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .strength-value { font-size: 30px; }
+  .strength-no { top: 8px; }
+  .works-grid { grid-template-columns: minmax(0, 1fr); }
+  .work-card:first-child h3 { font-size: 21px; }
+  .work-card:first-child img { aspect-ratio: 4 / 3; }
+  /* 流れ：番号を左に置き、縦の線でつなぐ */
+  .flow-list { grid-template-columns: 1fr; gap: 32px; }
+  .flow-list li { padding: 2px 0 0 56px; }
+  .flow-list li:nth-child(n)::after { display: block; left: 18px; right: auto; top: 46px; bottom: -24px; width: 2px; height: auto; }
+  .flow-list li:last-child::after { display: none; }
+  .price-card { padding: 28px 0; grid-template-columns: minmax(0, 1fr); }
+  .price-card.is-main { margin-inline: -24px; padding-inline: 24px; }
+  .price-value { grid-column: 1; grid-row: auto; text-align: left; font-size: 40px; }
+  .after-list li { grid-template-columns: 1fr; gap: 0; }
+  .contact-ways { grid-template-columns: 1fr; gap: 40px; }
+  .contact-box + .contact-box { padding: 40px 0 0; border-left: 0; border-top: 1px solid #4b7460; }
+  .work-gallery { grid-template-columns: 1fr; }
+  .work-links { flex-direction: column; align-items: stretch; } /* 詳細ページのボタンを横いっぱいに */
+  .work-links .btn { width: 100%; text-align: center; }
+}
+
 /* メニューの項目は途中で折り返さない */
 @media (min-width: 961px) { .global-nav a { white-space: nowrap; } }
 /* 961〜1180px（小さめのパソコン・横向きタブレット）はメニューが詰まるので、ヘッダーの電話番号を隠す（電話番号はお問い合わせ欄にもある） */
 @media (min-width: 961px) and (max-width: 1180px) { .header-tel { display: none; } .global-nav ul { gap: 18px; } }
 
-
-/* 施工事例の詳細ページ：スマホではボタンを横いっぱいに */
-@media (max-width: 768px) {
-  .work-links { flex-direction: column; align-items: stretch; }
-  .work-links .btn { width: 100%; text-align: center; }
-}
