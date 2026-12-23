@@ -31,9 +31,9 @@
 
   <a href="#main" class="skip-link">本文へ移動</a>
 
-  <!-- ▼制作サンプルであることを示す帯。お客さんに納品するときは この <div>〜</div> を丸ごと削除 -->
+  <!-- ▼制作サンプルであることを示す帯。お客さんに納品するときは この <aside>〜</aside> を丸ごと削除 -->
   <aside class="sample-bar" aria-label="サンプルサイトのお知らせ">
-    <p>この<wbr>サイトは、<wbr>及川 司が<wbr>制作した<strong>サンプル</strong>です<span class="sample-bar-note"><span class="nb">（名前・作品はすべて架空）</span></span>。</p>
+    <p><span class="sample-bar-lead">この<wbr>サイトは、<wbr>及川 司が<wbr>制作した</span><strong>サンプル</strong>です<wbr><span class="nb">（会社・事例・数字はすべて架空）。</span></p>
     <a href="../../cases/komuten.html">← 制作の解説・ご相談はこちら</a>
   </aside>
 
@@ -67,7 +67,8 @@
 
   <main id="main">
     <!-- ▼事例ページの作り方：このファイルをコピーして work-02.html などに名前を変え、文章と写真を差し替える -->
-    <div class="work-hero">
+    <!-- 下の focus は、写真を横長に切り取るときに見せたい高さ（0%＝上、100%＝下） -->
+    <div class="work-hero" style="--focus: 22%">
       <picture>
         <source type="image/webp" srcset="images/work-03-800.webp 800w, images/work-03-1200.webp 1200w, images/work-03-1800.webp 1800w" sizes="100vw">
         <img src="images/work-03.jpg" fetchpriority="high" width="1800" height="1200" alt="木の梁と柱が見える勾配天井のリビング">
@@ -75,17 +76,17 @@
     </div>
 
     <article class="container work-detail">
-      <p class="breadcrumb"><a href="index.html">トップ</a> ／ <a href="index.html#works">施工事例</a> ／ 梁を<wbr>見せた、<wbr>明る<wbr>い<wbr>LDKへ</p>
+      <p class="breadcrumb"><a href="index.html">トップ</a> ／ <a href="index.html#works">施工事例</a> ／ 梁を<wbr>見せた、<wbr>明るい<wbr>LDKへ</p>
       <ul class="tags"><li>リノベーション</li><li>築40年</li><li>耐震補強</li></ul>
-      <h1 class="work-title">梁を<wbr>見せた、<wbr>明る<wbr>い<wbr>LDKへ</h1>
+      <h1 class="work-title">梁を<wbr>見せた、<wbr>明るい<wbr>LDKへ</h1>
 
       <div class="work-detail-inner">
         <div class="work-text">
           <h2>ご要望</h2>
           <p>親御さんから<wbr>受け継いだ築40年の<wbr>家。<wbr>「思い出のある家を残したいけれど、地震が心配で、冬も寒い」と<wbr>いう<wbr>ご相談でした。</p>
           <h2>工夫した<wbr>ところ</h2>
-          <p>まず<wbr>耐震診断を<wbr>行い、<wbr>弱い<wbr>ところを<wbr>確かめました。<wbr>壁の<wbr>補強と<wbr>金物の<wbr>追加で、<wbr>評点を<wbr>0.6から<wbr>1.5<wbr>（<wbr><span class="nb">「倒壊しない」</span>の<wbr>基準）まで<wbr>高めています。</p>
-          <p>細かく<wbr>分かれていた<wbr>台所と<wbr>居間を<wbr>ひとつに<wbr>まとめ、<wbr>天井を<wbr>はが<wbr>して<wbr>既存の<wbr>梁を<wbr>見せました。<wbr>屋根の<wbr>断熱も<wbr>やり直したので、<wbr>勾配天井でも<wbr>冬あたたかく<wbr>過ごせます。</p>
+          <p>まず<wbr>耐震診断を<wbr>行い、<wbr>弱い<wbr>ところを<wbr>確かめました。<wbr>壁の<wbr>補強と<wbr>金物の<wbr>追加で、<wbr>評点を<wbr>0.6から<wbr>1.5<wbr><span class="nb">（「倒壊しない」の基準）</span>まで<wbr>高めています。</p>
+          <p>細かく<wbr>分かれていた<wbr>台所と<wbr>居間を<wbr>ひとつに<wbr>まとめ、<wbr>天井を<wbr>はがして<wbr>既存の<wbr>梁を<wbr>見せました。<wbr>屋根の<wbr>断熱も<wbr>やり直したので、<wbr>勾配天井でも<wbr>冬あたたかく<wbr>過ごせます。</p>
           <h2>使った<wbr>素材</h2>
           <p>既存の<wbr>梁は<wbr>磨いて<wbr>そのまま<wbr>活かし、<wbr>新しい<wbr>床には<wbr>〇〇県産の<wbr>ひのきを<wbr>使いました。<wbr>窓は<wbr>すべて<wbr>樹脂サッシの<wbr>ペアガラスに<wbr>交換しています。</p>
         </div>
@@ -121,7 +122,7 @@
     <div class="container footer-inner">
       <div>
         <p class="footer-logo">杉野工務店</p>
-        <p>〒000-0000 〇〇県〇〇市〇〇町1-2-3<br>電話 0000-00-0000</p>
+        <p><span class="nb">〒000-0000</span> 〇〇県〇〇市<wbr><span class="nb">〇〇町1-2-3</span><br>電話 0000-00-0000</p>
       </div>
       <p class="footer-sample">※ この<wbr>サイトは<wbr>制作サンプルです。<wbr>会社名・<wbr>施工事例・<wbr>人物・<wbr>お客様の<wbr>声は<wbr>すべて<wbr>架空の<wbr>ものです。</p>
       <p class="copyright"><small>&copy; 2026 Sugino Komuten</small></p>

@@ -31,9 +31,9 @@
 
   <a href="#main" class="skip-link">本文へ移動</a>
 
-  <!-- ▼制作サンプルであることを示す帯。お客さんに納品するときは この <div>〜</div> を丸ごと削除 -->
+  <!-- ▼制作サンプルであることを示す帯。お客さんに納品するときは この <aside>〜</aside> を丸ごと削除 -->
   <aside class="sample-bar" aria-label="サンプルサイトのお知らせ">
-    <p>この<wbr>サイトは、<wbr>及川 司が<wbr>制作した<strong>サンプル</strong>です<span class="sample-bar-note"><span class="nb">（名前・作品はすべて架空）</span></span>。</p>
+    <p><span class="sample-bar-lead">この<wbr>サイトは、<wbr>及川 司が<wbr>制作した</span><strong>サンプル</strong>です<wbr><span class="nb">（名前・作品はすべて架空）。</span></p>
     <a href="../../cases/atelier.html">← 制作の解説・ご相談はこちら</a>
   </aside>
 
@@ -61,7 +61,8 @@
 
   <main id="main">
     <!-- ▼作品ページの作り方：このファイルをコピーして work-02.html などに名前を変え、文章と写真を差し替える -->
-    <div class="work-hero">
+    <!-- 下の focus は、写真を横長に切り取るときに見せたい高さ（0%＝上、100%＝下） -->
+    <div class="work-hero" style="--focus: 42%">
       <picture>
         <source type="image/webp" srcset="images/work-04-800.webp 800w, images/work-04-1200.webp 1200w, images/work-04-1800.webp 1800w" sizes="100vw">
         <img src="images/work-04.jpg" fetchpriority="high" width="1800" height="1200" alt="ペンダント照明が並ぶ飲食店のカウンター">
@@ -76,7 +77,7 @@
       <div class="work-detail-inner">
         <div class="work-text">
           <p>京都の<wbr>路地に<wbr>面した、<wbr>カウンター8席の<wbr>小さな<wbr>料理店です。<wbr>店主おひとりで<wbr>切り盛りできるよう、<wbr>厨房と<wbr>カウンターの<wbr>距離を<wbr>最小限に<wbr>し、<wbr>どの<wbr>席からも<wbr>手元の<wbr>調理が<wbr>見える<wbr>配置と<wbr>しました。</p>
-          <p>照明は、<wbr>席ごとに<wbr>吊るした<wbr>ペンダントライトだけに<wbr>絞っています。<wbr>手元と<wbr>料理だけを<wbr>照らし、<wbr>店全体は<wbr>ほの<wbr>暗く<wbr>保つ<wbr>ことで、<wbr>町家の<wbr>奥に<wbr>いるような<wbr>落ち着いた<wbr>空気を<wbr>つくりました。</p>
+          <p>照明は、<wbr>席ごとに<wbr>吊るした<wbr>ペンダントライトだけに<wbr>絞っています。<wbr>手元と<wbr>料理だけを<wbr>照らし、<wbr>店全体は<wbr>ほの暗く<wbr>保つ<wbr>ことで、<wbr>町家の<wbr>奥に<wbr>いるような<wbr>落ち着いた<wbr>空気を<wbr>つくりました。</p>
           <p>カウンターは<wbr>一枚の<wbr>栗材から<wbr>削り出し、<wbr>使い込む<wbr>ほどに<wbr>色が<wbr>深まる<wbr>仕上げと<wbr>しています。<wbr>開店前には<wbr>模型で<wbr>席からの<wbr>見え方を<wbr>何度も<wbr>確かめ、<wbr>照明の<wbr>高さを<wbr>決めました。</p>
         </div>
         <table class="work-spec">
@@ -90,16 +91,64 @@
         </table>
       </div>
 
-      <div class="work-gallery">
-        <figure>
-          <picture>
-            <source type="image/webp" srcset="images/about-800.webp 800w, images/about-1200.webp 1200w" sizes="(max-width: 768px) 100vw, 80vw">
-            <img src="images/about.jpg" width="1200" height="1500" loading="lazy" alt="白い建築模型が並ぶ展示スペース">
-          </picture>
-          <figcaption>照明の<wbr>高さを<wbr>決める<wbr>ために<wbr>使った<wbr>検討模型</figcaption>
-        </figure>
-      </div>
+      <!-- ▼断面図：黒＝切った面、細い線＝奥に見えるもの、青緑＝目に見えないもの（空気・光・風・視線）。
+           お客さん用では、CAD から書き出した図面に差し替えるか、この <figure>〜</figure> を丸ごと削除 -->
+      <figure class="work-section">
+        <div class="work-section-pair">
+          <svg viewBox="0 8 198 177.7" role="img" aria-label="カウンターの断面図。ペンダントライトの灯りがカウンターと調理台だけを照らし、席に座った客の視線が店主の手元に届いている">
+            <defs><marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="sec-arrow" d="M0 0L10 5L0 10z"/></marker></defs>
+            <!-- 店内（ほの暗い） -->
+            <path class="sec-room" d="M4 13H194V180.7H4z"/>
+            <!-- 灯りが届く範囲 -->
+            <path class="sec-pool" d="M91 64.2H105L127 111.7H90V120.7H62z"/>
+            <!-- 調理台・棚・椅子 -->
+            <path class="sec-line sec-on" d="M91 116.2V177.7M95 116.2V177.7M62 120.7h29M62 124.7h29M66 124.7V177.7M8 120.7h28V177.7M8 64.2h18M8 84h18M141 131.5h20M151 131.5V177.7M143 163.2h16"/>
+            <!-- カウンター（栗の一枚板） -->
+            <path class="sec-board" d="M89 111.7h38v4.5h-38z"/>
+            <!-- ペンダントライト -->
+            <path class="sec-line sec-on" d="M98 16V55.2"/><path class="sec-shade" d="M91 64.2l5 -9h4l5 9z"/>
+            <!-- 人（店主と客） -->
+            <g class="sec-person"><g transform="translate(42 177.7) scale(1.68)"><circle cx="2" cy="-61" r="4.7"/><path d="M-1 -55C4 -55 6.4 -52 6 -46L4.6 -28L4 0H-2.6L-4.4 -28L-6 -44C-6.6 -51 -4.6 -55 -1 -55z"/><path class="sec-limb" d="M.5 -49L5 -39L16 -38"/></g><g transform="translate(151 131.5) scale(-1.6 1.6)"><circle cx="1.5" cy="-32" r="4.7"/><path d="M-3.6 -4C-5 -12 -4.6 -20 -2.6 -24.6C-1.4 -26.8 3 -26.8 4 -24C5 -20.5 4.6 -13 4.4 -8.6L15 -8C17.2 -7.8 18.4 -6.4 18.2 -4.4L16.8 16H12.8L12.6 -2.2L0 -1C-2 -.8 -3.2 -2 -3.6 -4z"/><path class="sec-limb" d="M1 -21L6 -12.5L15 -13.5"/></g></g>
+            <!-- 切った面（床・天井・壁） -->
+            <path class="sec-cut" fill-rule="evenodd" d="M0 8H198V185.7H0zM8 16V177.7H190V16z"/>
+            <!-- 席からの視線 -->
+            <path class="sec-gaze sec-on" d="M139.6 80.7L118.2 92.7"/><g class="sec-flow"><path class="sec-dash" d="M118.2 92.7L74 117.7" marker-end="url(#arrow)"/></g>
+            <!-- 文字 -->
+            <g class="sec-text sec-text-on"><text x="16" y="32">厨房</text><text class="sec-end" x="182" y="32">客席</text></g>
+          </svg>
+          <svg viewBox="0 8 360 177.7" role="img" aria-label="客席の側から見た図。カウンターの8つの席の上に、ペンダントライトが1つずつ下がっている">
+            <!-- 店内（ほの暗い） -->
+            <path class="sec-room" d="M4 13H356V180.7H4z"/>
+            <!-- 席ごとに灯りが届く範囲 -->
+            <path class="sec-pool" d="M27.9 64.2h12L52.4 111.7h-37zM69.6 64.2h12L94.1 111.7h-37zM111.4 64.2h12L135.9 111.7h-37zM153.1 64.2h12L177.6 111.7h-37zM194.9 64.2h12L219.4 111.7h-37zM236.6 64.2h12L261.1 111.7h-37zM278.4 64.2h12L302.9 111.7h-37zM320.1 64.2h12L344.6 111.7h-37z"/>
+            <!-- 人（店主） -->
+            <svg class="sec-person" x="8" y="16" width="344" height="95.7" viewBox="8 16 344 95.7"><g transform="translate(180 177.7)"><circle cy="-102.5" r="7.9"/><path d="M0 -92.4c7.6 0 12.4 4.4 12.4 12.8l-2.4 32.6h-2l-2 47h-5v-42h-2v42h-5l-2 -47h-2l-2.4 -32.6c0 -8.4 4.9 -12.8 12.4 -12.8z"/></g></svg>
+            <!-- カウンター（栗の一枚板） -->
+            <path class="sec-board" d="M8 111.7H352v4.5H8z"/>
+            <!-- 8席ぶんのペンダントライトと椅子 -->
+            <path class="sec-line sec-on" d="M33.9 16V55.2M75.6 16V55.2M117.4 16V55.2M159.1 16V55.2M200.9 16V55.2M242.6 16V55.2M284.4 16V55.2M326.1 16V55.2M24.9 131.5h18M27.9 131.5L25.9 177.7M39.9 131.5L41.9 177.7M66.6 131.5h18M69.6 131.5L67.6 177.7M81.6 131.5L83.6 177.7M108.4 131.5h18M111.4 131.5L109.4 177.7M123.4 131.5L125.4 177.7M150.1 131.5h18M153.1 131.5L151.1 177.7M165.1 131.5L167.1 177.7M191.9 131.5h18M194.9 131.5L192.9 177.7M206.9 131.5L208.9 177.7M233.6 131.5h18M236.6 131.5L234.6 177.7M248.6 131.5L250.6 177.7M275.4 131.5h18M278.4 131.5L276.4 177.7M290.4 131.5L292.4 177.7M317.1 131.5h18M320.1 131.5L318.1 177.7M332.1 131.5L334.1 177.7"/><path class="sec-shade" d="M27.9 64.2l4 -9h4l4 9zM69.6 64.2l4 -9h4l4 9zM111.4 64.2l4 -9h4l4 9zM153.1 64.2l4 -9h4l4 9zM194.9 64.2l4 -9h4l4 9zM236.6 64.2l4 -9h4l4 9zM278.4 64.2l4 -9h4l4 9zM320.1 64.2l4 -9h4l4 9z"/>
+            <!-- 切った面（床・天井・壁） -->
+            <path class="sec-cut" fill-rule="evenodd" d="M0 8H360V185.7H0zM8 16V177.7H352V16z"/>
+          </svg>
+        </div>
+        <figcaption>
+          <h2>灯りと視線の断面</h2>
+          <p>灯りが届くのは、手元と料理だけ。点線は、席に座った人の視線です。どの席からも、調理の手元が見えます。</p>
+          <p class="work-section-note">※ 考え方を示した図です（縮尺なし）。</p>
+        </figcaption>
+      </figure>
 
+      <!-- ▼前後の作品：作品を足したら、リンク先・写真・名前を直す -->
+      <nav class="work-nav" aria-label="ほかの作品">
+        <a href="work-03.html">
+          <picture><source type="image/webp" srcset="images/work-03-800.webp"><img src="images/work-03.jpg" width="1800" height="1200" loading="lazy" alt=""></picture>
+          <span><span class="work-nav-label">前の作品</span><span class="work-nav-name">段々の<wbr>家</span></span>
+        </a>
+        <a href="work-01.html">
+          <picture><source type="image/webp" srcset="images/work-01-800.webp"><img src="images/work-01.jpg" width="1800" height="1200" loading="lazy" alt=""></picture>
+          <span><span class="work-nav-label">次の作品</span><span class="work-nav-name">森の<wbr>端の<wbr>家</span></span>
+        </a>
+      </nav>
       <a class="back-link" href="index.html#works">設計実績の一覧へ戻る</a>
     </article>
   </main>

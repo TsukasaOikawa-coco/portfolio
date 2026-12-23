@@ -51,7 +51,7 @@ h1, h2, h3, summary, dt, dd, li,
    行頭に「、」「。」などが来ないよう line-break: strict。見出し・表・リストは上の文節改行のまま */
 figcaption, td, th { word-break: keep-all; overflow-wrap: anywhere; }
 /* かっこ（）「」で囲んだ語句は、途中で改行しない（2026-12-20 本人の依頼）。行に入りきらないほど長いときだけ中で折る */
-.nb { display: inline-block; max-width: 100%; }
+.nb { display: inline-block; max-width: 100%; word-break: keep-all; overflow-wrap: anywhere; } /* 1行に入りきらないほど画面が細いときは、中の <wbr> で改行 */
 p { word-break: normal; line-break: strict; overflow-wrap: anywhere; text-align: start; }
 /* 両端そろえは、文字の間を均等に広げられるブラウザ（Chrome など）だけにする。
    iPhone の Safari は「空白」だけを広げるので、「〒000-0000　　　　〇〇県」のように文字がずれて見えるため */
@@ -215,25 +215,39 @@ picture { display: block; }
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; }
 
-/* 図面（床伏図） */
+/* 図面（床伏図）。画面の低いノートパソコンでも、図の名前まで最初の画面に入る大きさにする。
+   線の太さは、柱（塗りつぶし）→ 梁 → 寸法 → 通り芯 → 床の順に細く・薄くする */
 .hero-drawing { padding-block: 40px; }
-.hero-drawing svg { display: block; width: 100%; max-width: 640px; height: auto; margin-inline: auto; }
+.hero-drawing svg, .hero-drawing figcaption {
+  display: block;
+  width: min(100%, 600px, max(360px, 100svh - var(--header-h) - 140px));
+  height: auto;
+  margin-inline: auto;
+}
 .hero-drawing figcaption {
-  max-width: 640px; margin: 12px auto 0; text-align: right;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 24px;
+  margin-top: 20px;
   font-size: 13px;
   letter-spacing: 0.08em;
-  color: var(--ink-soft);
 }
+.hero-drawing .drawing-note { color: var(--ink-soft); }
 
-.hero-drawing .grid line { stroke: var(--accent); stroke-width: .6; stroke-dasharray: 12 3 2 3; opacity: .6; }
+.hero-drawing .slab path { fill: none; stroke: var(--accent); stroke-width: .5; opacity: .35; }
+.hero-drawing .grid path { fill: none; stroke: var(--accent); stroke-width: .6; stroke-dasharray: 14 3 2 3; opacity: .7; }
 .hero-drawing .grid-label circle { fill: var(--sheet); stroke: var(--accent); stroke-width: .8; }
-.hero-drawing .grid-label text { font: 500 8px var(--font-sans); fill: var(--accent); text-anchor: middle; }
-.hero-drawing .slab rect { fill: none; stroke: var(--line); stroke-width: .8; }
+.hero-drawing .grid-label text { font: 500 9px var(--font-sans); fill: var(--accent); text-anchor: middle; }
 .hero-drawing .beam path { fill: none; stroke: var(--ink); stroke-width: 1.4; }
 .hero-drawing .column rect { fill: var(--ink); }
-.hero-drawing .member-label text { font: 500 9px var(--font-sans); fill: var(--ink-soft); text-anchor: middle; letter-spacing: .05em; }
-.hero-drawing .dim line { stroke: var(--ink-soft); stroke-width: .6; }
-.hero-drawing .dim text { font: 9px var(--font-sans); fill: var(--ink-soft); text-anchor: middle; }
+.hero-drawing .member-label text,
+.hero-drawing .slab-label text { font: 500 10px var(--font-sans); fill: var(--ink); text-anchor: middle; letter-spacing: .05em; }
+.hero-drawing .slab-label text { fill: var(--accent); }
+.hero-drawing .slab-label rect { fill: var(--sheet); }
+.hero-drawing .dim path { fill: none; stroke: var(--ink-soft); stroke-width: .6; }
+.hero-drawing .dim circle { fill: var(--ink-soft); }
+.hero-drawing .dim text { font: 10px var(--font-sans); fill: var(--ink-soft); text-anchor: middle; }
 
 /* ページを開いたときだけの演出：柱が立ち、梁が架かる */
 .hero-drawing .column rect {
@@ -243,10 +257,12 @@ picture { display: block; }
   animation-delay: calc(var(--d) * 70ms + 200ms);
 }
 .hero-drawing .beam path {
-  stroke-dasharray: 600;
-  stroke-dashoffset: 600;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
   animation: beam-in 1.4s ease forwards 1s;
 }
+.hero-drawing .slab,
+.hero-drawing .slab-label,
 .hero-drawing .member-label,
 .hero-drawing .dim { animation: fade-in .6s ease both 2.2s; }
 
@@ -277,6 +293,7 @@ picture { display: block; }
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 24px 64px;
+  align-items: baseline;   /* 見出しと説明の1行目をそろえる */
   padding: 40px 0;
   border-bottom: 1px solid var(--line);
 }
@@ -301,6 +318,9 @@ picture { display: block; }
 .plan-table tbody th { color: var(--accent); font-weight: 500; }
 .plan-table tbody td { padding-right: 32px; }
 .plan-table tbody td + td { padding-left: 32px; padding-right: 0; }
+/* どちらのプランも同じ内容の行：1つのセルにまとめて、違いが出る行より静かに見せる */
+.plan-table .is-both td { padding-right: 0; color: var(--ink-soft); }
+.plan-table .is-both td > span:first-child { margin-right: 1em; font-weight: 700; }
 .plan-name { display: block; font-family: var(--font-serif); font-weight: 600; font-size: 22px; }
 .plan-target { display: block; font-size: 14px; color: var(--ink-soft); }
 .plan-price {
@@ -313,6 +333,7 @@ picture { display: block; }
   font-variant-numeric: tabular-nums;
 }
 .plan-price > span { font-size: 16px; margin-left: 6px; letter-spacing: .04em; }
+.plan-price > .plan-per { margin: 0 6px 0 0; }
 
 /* 保守：比較表の下に。左に名前と金額、右に内容 */
 .support {
@@ -322,7 +343,7 @@ picture { display: block; }
   align-items: start;
   margin-top: 72px;
 }
-.support .plan-price { font-size: 44px; margin-bottom: 0; }
+.support .plan-price { font-size: 44px; }
 .plan-spec { border-top: 1px solid var(--line); }
 .plan-spec div {
   display: grid;
@@ -391,8 +412,10 @@ picture { display: block; }
 .work-facts div { display: grid; grid-template-columns: 3.5em 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .work-facts dt { color: var(--accent); font-weight: 500; }
 .work-facts dd { color: var(--ink-soft); }
-.work-body .work-more { display: inline-block; font-size: 15px; color: var(--ink); font-weight: 700; border-bottom: 1px solid var(--ink); }
-.work-sub-link { margin-top: 12px; font-size: 14px; }
+/* 解説ページへは「枠のボタン」、サンプルサイトへは「下線の文字」。行き先の違いを形で見分けられるようにする */
+.work-body .work-more { display: inline-block; padding: 11px 28px; font-size: 15px; text-align: center; border: 1px solid var(--ink); transition: background .2s, color .2s; }
+.work-link:hover .work-more { background: var(--ink); color: var(--sheet); }
+.work-sub-link { margin-top: 16px; font-size: 14px; }
 .work-sub-link a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
 .work-sub-link a:hover { color: var(--accent); }
 
@@ -407,15 +430,49 @@ picture { display: block; }
 .rewrite-card blockquote strong { white-space: nowrap; color: var(--accent); font-weight: 600; }
 .rewrite-card:not(.rewrite-card--after) { border: 0; padding-block: 0 8px; }
 .rewrite-card:not(.rewrite-card--after) blockquote { color: var(--ink-soft); font-size: clamp(17px, 1.5vw, 20px); }
-.rewrite-card--after blockquote { font-size: clamp(18px, 1.9vw, 25px); }
+.rewrite-card--after blockquote { font-size: clamp(18px, 1.7vw, 22px); }
 .rewrite-notes { list-style: none; margin: 0; padding: 20px 0 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
 .rewrite-notes li { position: relative; padding-left: 1.4em; }
 .rewrite-notes li + li { margin-top: 6px; }
 .rewrite-notes li::before { content: "×"; position: absolute; left: 0; }
 .rewrite-card--after .rewrite-notes li::before { content: "○"; color: var(--accent); }
-/* PC：文章を幅いっぱいに、ポイントはその下に横に並べる */
+/* 等級ごとの強さを、棒の長さで比べる図。0から描いた長さが、そのまま倍率になる */
+.grade { --value: 76px; font-size: 14px; }   /* --value＝棒の右に置く倍率の文字の幅。行ごとに文字の大きさが違うので em ではなく px で */
+.grade figcaption { margin-bottom: 14px; font-weight: 700; }
+.grade-bars div { display: grid; grid-template-columns: 4em minmax(0, 1fr); align-items: center; }
+.grade-bars dd {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  font-variant-numeric: tabular-nums;
+}
+.grade-bars dd::before {      /* 棒 */
+  content: "";
+  flex: none;
+  width: calc((100% - var(--value)) * var(--v) / 1.5);
+  height: 12px;
+  border: 1px solid var(--ink-soft);
+}
+.grade-bars dd::after {       /* 等級1（法律の最低限）の位置を示す点線 */
+  content: "";
+  position: absolute;
+  left: calc((100% - var(--value)) / 1.5);
+  top: 0; bottom: 0;
+  border-left: 1px dashed var(--ink-soft);
+}
+.grade-bars .is-top { font-weight: 700; }
+.grade-bars .is-top dd { font-size: 22px; letter-spacing: 0; }
+.grade-bars .is-top dd::before { height: 20px; background: var(--accent); border-color: var(--accent); }
+.grade-bars .is-top dd::after { border-color: var(--sheet); }
+.grade p.grade-note { margin: 10px 0 28px; font-size: 13px; color: var(--ink-soft); }
+
+/* PC：左に文章、右に図。ポイントはその下に横に並べる */
 @media (min-width: 961px) {
   .rewrite-card { padding: 44px 48px 36px; }
+  .rewrite-card--after { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 0 64px; }
+  .rewrite-card--after .rewrite-label, .rewrite-card--after .rewrite-notes { grid-column: 1 / -1; }
   .rewrite-card:not(.rewrite-card--after) { padding-inline: 48px; }
   .rewrite-notes { display: flex; flex-wrap: wrap; gap: 6px 40px; }
   .rewrite-notes li + li { margin-top: 0; }
@@ -483,8 +540,8 @@ picture { display: block; }
 }
 .flow-step p { font-size: 15px; color: var(--ink-soft); }
 .flow-step .flow-you { font-size: 14px; color: var(--ink); }
-.flow-step p.flow-you { text-align: start; }
-.flow-you > span:first-child { margin-right: 12px; font-size: 13px; font-weight: 700; color: var(--accent); }
+.flow-step p.flow-you { position: relative; padding-left: 4em; text-align: start; word-break: keep-all; }
+.flow-you > span:first-child { position: absolute; left: 0; font-weight: 700; color: var(--accent); }
 
 /* 制作実績：画像の入れ物。マウスを乗せたときに流れる全体画像を重ねる */
 .work-media { position: relative; }
@@ -608,6 +665,7 @@ picture { display: block; }
   font-family: var(--font-serif);
   font-weight: 600;
   font-size: clamp(24px, 3.4vw, 36px);
+  line-height: 1.6;
   letter-spacing: .08em;
   margin-bottom: 24px;
 }
@@ -623,7 +681,9 @@ picture { display: block; }
 .contact-steps strong { font-weight: 500; }
 .contact-steps small { font-size: 14px; color: #c8cbce; }
 .contact-fields, .contact-privacy { margin-top: 24px; font-size: 14px; color: #c8cbce; line-height: 1.8; }
-.contact-privacy { margin-top: 8px; }
+.contact-fields div { display: grid; grid-template-columns: 12em minmax(0, 1fr); gap: 0 12px; }
+.contact-fields div + div { margin-top: 6px; }
+.contact-fields dt { color: var(--sheet); }
 .contact-privacy a { white-space: nowrap; color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Footer ---------- */
@@ -645,6 +705,7 @@ picture { display: block; }
 .sp-cta { display: none; }
 
 /* ---------- 制作解説ページ・プライバシーポリシー ---------- */
+.case { padding-top: 48px; }
 .breadcrumb { font-size: 13px; color: var(--ink-soft); margin-bottom: 40px; }
 .breadcrumb a { text-decoration: underline; text-underline-offset: 3px; }
 .breadcrumb a:hover { color: var(--accent); }
@@ -655,18 +716,19 @@ picture { display: block; }
   font-size: clamp(26px, 3.6vw, 40px);
   line-height: 1.5;
   letter-spacing: .06em;
-  margin-bottom: 28px;
 }
+/* ページの冒頭：左にタイトル、右にサンプルへの入り口と注意書き。その下に大きな画像 */
+.case-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 64px; align-items: end; }
+.case-side { grid-column: 2; grid-row: 1; display: flex; flex-direction: column-reverse; gap: 20px; }   /* PCでは注意書きの下にボタン */
+.case-visual { grid-column: 1 / -1; grid-row: 2; }
 .case-notice {
-  max-width: 50em;
-  padding: 16px 20px;
+  padding: 14px 20px;
   border: 1px solid var(--accent);
   font-size: 14px;
+  line-height: 1.8;
   color: var(--ink-soft);
-  margin-bottom: 48px;
 }
 .case-visual img { border: 1px solid var(--line); width: 100%; }
-.case-open { margin: 28px 0 0; }
 .case-summary { margin-top: 64px; border-top: 1px solid var(--ink); }
 .case-summary div {
   display: grid;
@@ -687,17 +749,28 @@ picture { display: block; }
 .case-block h2 { font-family: var(--font-serif); font-weight: 600; font-size: clamp(20px, 2.2vw, 24px); line-height: 1.6; }
 .case-block p { color: var(--ink-soft); }
 .case-structure { counter-reset: st; margin-top: 24px; border-top: 1px solid var(--line); }
+/* 左に意図の説明、右にサンプルの該当する部分の画像 */
 .case-structure li {
   counter-increment: st;
   position: relative;
-  padding: 14px 0 14px 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+  gap: 16px 32px;
+  padding: 24px 0 24px 40px;
   border-bottom: 1px solid var(--line);
   font-size: 15px;
   color: var(--ink-soft);
 }
+.case-shot img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 0 var(--y);
+  border: 1px solid var(--line);
+}
 .case-structure li::before {
   content: counter(st, decimal-leading-zero);
-  position: absolute; left: 0; top: 15px;
+  position: absolute; left: 0; top: 25px;
   font-size: 13px; font-weight: 500; color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
@@ -705,8 +778,20 @@ picture { display: block; }
 .case-block:last-of-type { border-bottom: none; }
 .case-points li + li { margin-top: 28px; }
 .case-points h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; line-height: 1.6; }
-.case-next { margin-top: 40px; font-size: 15px; }
-.case-next a { text-decoration: underline; text-underline-offset: 3px; }
+/* 使った色の見本と書体 */
+.case-colors { display: flex; flex-wrap: wrap; gap: 20px 32px; margin-top: 28px; }
+.case-colors li { display: grid; grid-template-columns: 48px auto; gap: 0 12px; font-size: 14px; line-height: 1.6; }
+.case-chip { grid-row: 1 / span 2; width: 48px; height: 48px; border: 1px solid var(--line); }
+.case-colors small { font-size: 13px; color: var(--ink-soft); }
+.case-block p.case-fonts { display: flex; flex-wrap: wrap; gap: 4px 32px; margin-top: 20px; font-size: 14px; }
+/* ページの最後：もう1つのサンプルと、一覧への道 */
+.case-next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px 48px; margin-top: 48px; font-size: 15px; }
+.case-next-work { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: center; }
+.case-next-work img { border: 1px solid var(--line); }
+.case-next-work > span { word-break: keep-all; overflow-wrap: anywhere; line-height: 1.7; }
+.case-next small { display: block; font-size: 13px; color: var(--accent); }
+.case-next-name, .case-next-list { text-decoration: underline; text-underline-offset: 4px; }
+.case-next-name .nb { text-decoration: underline; text-underline-offset: 4px; }
 .case-next a:hover { color: var(--accent); }
 
 .legal .container { max-width: 820px; }
@@ -734,13 +819,14 @@ picture { display: block; }
   .contact-inner { grid-template-columns: minmax(0, 1fr); }
   .contact-steps li { grid-template-columns: 1.5em minmax(0, 1fr); }
   .contact-steps small { grid-column: 2; }
-  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; }
-  .hero-text { padding: 56px 0 32px; }
-  .hero-drawing { padding: 0 0 32px; }
+  /* タブレットでも、左に言葉・右に図面の2列のまま */
+  .hero-inner { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: 32px; min-height: 0; }
+  .hero-text { padding-block: 56px; }
+  .hero-lead .pc-only { display: none; }
+  .hero-actions .btn { padding-inline: 24px; }
   /* 図が小さくなるぶん、図の中の文字を大きくして読めるようにする */
   .hero-drawing .grid-label text { font-size: 11px; }
-  .hero-drawing .member-label text, .hero-drawing .dim text { font-size: 13px; }
-  .hero-drawing svg, .hero-drawing figcaption { max-width: 460px; margin-left: 0; }
+  .hero-drawing .member-label text, .hero-drawing .slab-label text, .hero-drawing .dim text { font-size: 13px; }
   .work { display: block; }
   .work-link { display: block; }
   .work-body { margin-top: 20px; }
@@ -748,11 +834,11 @@ picture { display: block; }
   .rewrite { gap: 20px; }
   .rewrite-card { padding: 28px 24px; }
   .rewrite-card:not(.rewrite-card--after) { padding-inline: 0; }
-  .strength { grid-template-columns: 1fr; gap: 12px; padding: 32px 0; }
+  .strength { gap: 12px 32px; padding: 32px 0; }
   .support { grid-template-columns: 1fr; }
   .flow-step { grid-template-columns: 1fr; gap: 6px; padding: 22px 0 22px 44px; }
   .plan-notes { grid-template-columns: 1fr; }
-  .cta-inline { flex-direction: column; align-items: stretch; }
+  .case-head { gap: 32px; }
   .case-summary div, .case-block { grid-template-columns: 1fr; }
   .case-block { padding: 40px 0; }
   .profile-body { grid-template-columns: 1fr; gap: 32px; }
@@ -804,7 +890,8 @@ picture { display: block; }
   .pc-only { display: none; }
   .sp-only { display: inline; }
   .section { padding: 80px 0; }
-  .hero-title { font-size: clamp(24px, 7.9vw, 34px); }
+  .case { padding-top: 40px; }
+  .hero-title { font-size: 34px; }
 
   /* 料金の比較表：項目名を1行に広げ、その下に2つのプランを並べる */
   .plan-table, .plan-table thead, .plan-table tbody { display: block; }
@@ -814,14 +901,15 @@ picture { display: block; }
   .plan-table tbody tr { padding: 12px 0; }
   .plan-table tbody th { grid-column: 1 / -1; padding: 0; font-size: 13px; }
   .plan-table tbody td, .plan-table tbody td + td { padding: 0; font-size: 14px; }
-  .plan-name { font-size: 17px; letter-spacing: 0; }
+  .plan-table .is-both td { grid-column: 1 / -1; }
+  .contact-fields div { grid-template-columns: minmax(0, 1fr); }
+  .plan-name { font-size: clamp(14px, 4.4vw, 17px); letter-spacing: 0; white-space: nowrap; } /* 細い画面でも「スタンダードプラン」を1行に */
   .plan-table .plan-price { font-size: 40px; white-space: nowrap; }
   .plan-table .plan-price > span { font-size: 12px; margin-left: 4px; letter-spacing: 0; }
   .plan-target { font-size: 13px; line-height: 1.7; }
   .section-lead { margin-bottom: 40px; }
   .works-note { margin-bottom: 40px; }
 
-  .btn { width: 100%; text-align: center; }
   .profile-name span { display: block; margin: 4px 0 0; }
   .footer-inner { flex-direction: column; gap: 10px; }
 
@@ -843,3 +931,29 @@ picture { display: block; }
   .site-footer { padding-bottom: 76px; }   /* 固定ボタンでフッターが隠れないように */
 }
 
+/* スマートフォン：ここから1列にする（タブレットは上の2列のまま） */
+@media (max-width: 700px) {
+  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .hero-text { padding: 56px 0 32px; }
+  .hero-title { font-size: clamp(24px, 7.9vw, 34px); }
+  .hero-drawing { padding: 0 0 32px; }
+  .hero-drawing svg, .hero-drawing figcaption { width: min(100%, 460px); }
+  .strength { grid-template-columns: minmax(0, 1fr); }
+  .cta-inline { flex-direction: column; align-items: stretch; }
+  .btn, .work-body .work-more { width: 100%; text-align: center; }
+  .work-sub-link { text-align: center; }
+  /* 解説ページ：タイトル → 画像（画面の幅いっぱい）→ ボタン → 注意書き の順に */
+  .case { padding-top: 28px; }
+  .breadcrumb { margin-bottom: 28px; }
+  .case-head { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .case-side { grid-column: 1; grid-row: 3; flex-direction: column; }
+  .case-visual { margin-inline: -24px; }
+  .case-visual img { border-inline: 0; }
+  .case-colors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+  .case-structure li { grid-template-columns: minmax(0, 1fr); padding: 20px 0 24px; }
+  .case-structure li > div { padding-left: 32px; }
+  .case-structure li::before { top: 21px; }
+  .case-next-work { grid-template-columns: 120px minmax(0, 1fr); gap: 16px; }
+  /* 制作サンプルの画像：横長のまま縮めると中身が読めないので、スマホの画面が写っている右側を大きく切り出す */
+  .work-thumb { aspect-ratio: 4 / 5; object-position: 100% 50%; }
+}

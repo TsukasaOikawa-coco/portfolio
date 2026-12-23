@@ -35,11 +35,17 @@ window.matchMedia('(min-width: 961px)').addEventListener('change', (e) => {
   if (e.matches) setMenu(false);
 });
 
-// スマートフォンの固定ボタン（電話・見学会を予約）：いちばん上の予約ボタンが見えている間は隠す（同じボタンが重なって、下の文字が隠れるのを防ぐ）
+// スマートフォンの固定ボタン（電話・見学会を予約）：同じボタンが画面の中に見えている間（いちばん上と、お問い合わせ欄）は隠す
 const fixedCta = document.querySelector('.sp-fixed-cta');
-const heroBtns = document.querySelector('.hero-btns');
-if (fixedCta && heroBtns && 'IntersectionObserver' in window) {
-  new IntersectionObserver(([entry]) => {
-    fixedCta.classList.toggle('is-hidden', entry.isIntersecting);
-  }).observe(heroBtns);
+const sameBtns = document.querySelectorAll('.hero-btns, .contact-ways');
+if (fixedCta && sameBtns.length && 'IntersectionObserver' in window) {
+  const visible = new Set();
+  const ctaObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    });
+    fixedCta.classList.toggle('is-hidden', visible.size > 0);
+  });
+  sameBtns.forEach((el) => ctaObserver.observe(el));
 }

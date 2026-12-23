@@ -85,57 +85,71 @@
           <p class="hero-note">ご相談・<wbr>お見積りは<wbr>無料です。<wbr>まだ<wbr>何も<wbr>決まっていなくても<wbr>大丈夫です。</p>
         </div>
 
-        <!-- 構造図（床伏図）をモチーフにしたSVG。柱・梁が順に描かれる -->
+        <!-- 構造図（床伏図）をモチーフにしたSVG。柱・梁が順に描かれる。
+             縮尺をそろえて描いている（168目盛り＝6,000mm）。柱C1は600角で、プロフィールの柱断面図と同じ。
+             斜めの線1本は床（スラブ）の範囲、×は床のない吹き抜けを表す、図面の決まりごと -->
         <figure class="hero-drawing" aria-hidden="true">
-          <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 450 450" xmlns="http://www.w3.org/2000/svg">
+            <g class="slab">
+              <path d="M67 225L225 67M67 393L225 235M235 393L393 235"/>
+              <path d="M235 67L393 225M235 225L393 67"/>
+            </g>
             <g class="grid">
-              <line x1="60" y1="20" x2="60" y2="370"/><line x1="200" y1="20" x2="200" y2="370"/><line x1="340" y1="20" x2="340" y2="370"/>
-              <line x1="20" y1="60" x2="370" y2="60"/><line x1="20" y1="200" x2="370" y2="200"/><line x1="20" y1="340" x2="370" y2="340"/>
+              <path d="M62 26V446M230 26V430M398 26V446"/>
+              <path d="M26 62H446M26 230H430M26 398H446"/>
             </g>
             <g class="grid-label">
-              <circle cx="60" cy="14" r="11"/><text x="60" y="18">X1</text>
-              <circle cx="200" cy="14" r="11"/><text x="200" y="18">X2</text>
-              <circle cx="340" cy="14" r="11"/><text x="340" y="18">X3</text>
-              <circle cx="14" cy="60" r="11"/><text x="14" y="64">Y1</text>
-              <circle cx="14" cy="200" r="11"/><text x="14" y="204">Y2</text>
-              <circle cx="14" cy="340" r="11"/><text x="14" y="344">Y3</text>
-            </g>
-            <g class="slab">
-              <rect x="210" y="210" width="120" height="120"/>
+              <circle cx="62" cy="15" r="11"/><text x="62" y="19">X1</text>
+              <circle cx="230" cy="15" r="11"/><text x="230" y="19">X2</text>
+              <circle cx="398" cy="15" r="11"/><text x="398" y="19">X3</text>
+              <circle cx="15" cy="62" r="11"/><text x="15" y="66">Y1</text>
+              <circle cx="15" cy="230" r="11"/><text x="15" y="234">Y2</text>
+              <circle cx="15" cy="398" r="11"/><text x="15" y="402">Y3</text>
             </g>
             <g class="beam">
-              <path d="M60 55 H340 M60 65 H340"/>
-              <path d="M60 195 H340 M60 205 H340"/>
-              <path d="M60 335 H340 M60 345 H340"/>
-              <path d="M55 60 V340 M65 60 V340"/>
-              <path d="M195 60 V340 M205 60 V340"/>
-              <path d="M335 60 V340 M345 60 V340"/>
+              <path pathLength="1" d="M62 57H398M62 67H398"/>
+              <path pathLength="1" d="M62 225H398M62 235H398"/>
+              <path pathLength="1" d="M62 393H398M62 403H398"/>
+              <path pathLength="1" d="M57 62V398M67 62V398"/>
+              <path pathLength="1" d="M225 62V398M235 62V398"/>
+              <path pathLength="1" d="M393 62V398M403 62V398"/>
             </g>
             <g class="column">
-              <rect x="49" y="49" width="22" height="22" style="--d:0"/>
-              <rect x="189" y="49" width="22" height="22" style="--d:1"/>
-              <rect x="329" y="49" width="22" height="22" style="--d:2"/>
-              <rect x="49" y="189" width="22" height="22" style="--d:3"/>
-              <rect x="189" y="189" width="22" height="22" style="--d:4"/>
-              <rect x="329" y="189" width="22" height="22" style="--d:5"/>
-              <rect x="49" y="329" width="22" height="22" style="--d:6"/>
-              <rect x="189" y="329" width="22" height="22" style="--d:7"/>
-              <rect x="329" y="329" width="22" height="22" style="--d:8"/>
+              <rect x="53.6" y="53.6" width="16.8" height="16.8" style="--d:0"/>
+              <rect x="221.6" y="53.6" width="16.8" height="16.8" style="--d:1"/>
+              <rect x="389.6" y="53.6" width="16.8" height="16.8" style="--d:2"/>
+              <rect x="53.6" y="221.6" width="16.8" height="16.8" style="--d:3"/>
+              <rect x="221.6" y="221.6" width="16.8" height="16.8" style="--d:4"/>
+              <rect x="389.6" y="221.6" width="16.8" height="16.8" style="--d:5"/>
+              <rect x="53.6" y="389.6" width="16.8" height="16.8" style="--d:6"/>
+              <rect x="221.6" y="389.6" width="16.8" height="16.8" style="--d:7"/>
+              <rect x="389.6" y="389.6" width="16.8" height="16.8" style="--d:8"/>
             </g>
             <g class="member-label">
-              <text x="130" y="48">G1</text><text x="270" y="48">G1</text>
-              <text x="130" y="188">G2</text><text x="270" y="188">G2</text>
-              <text x="130" y="328">G1</text>
-              <text x="88" y="88">C1</text>
-              <text x="270" y="274">S1</text>
+              <text x="146" y="50">G1</text><text x="314" y="50">G1</text>
+              <text x="146" y="218">G2</text><text x="314" y="218">G2</text>
+              <text x="146" y="386">G1</text><text x="314" y="386">G1</text>
+              <text transform="translate(50 146) rotate(-90)">G3</text><text transform="translate(50 314) rotate(-90)">G3</text>
+              <text transform="translate(218 146) rotate(-90)">G4</text><text transform="translate(218 314) rotate(-90)">G4</text>
+              <text transform="translate(386 146) rotate(-90)">G3</text><text transform="translate(386 314) rotate(-90)">G3</text>
+            </g>
+            <g class="slab-label">
+              <rect x="132" y="137" width="28" height="18"/><text x="146" y="150">S1</text>
+              <rect x="132" y="305" width="28" height="18"/><text x="146" y="318">S1</text>
+              <rect x="300" y="305" width="28" height="18"/><text x="314" y="318">S1</text>
+              <rect x="292" y="137" width="44" height="18"/><text x="314" y="150">吹抜け</text>
             </g>
             <g class="dim">
-              <line x1="60" y1="385" x2="340" y2="385"/>
-              <line x1="60" y1="379" x2="60" y2="391"/><line x1="200" y1="379" x2="200" y2="391"/><line x1="340" y1="379" x2="340" y2="391"/>
-              <text x="130" y="380">3,640</text><text x="270" y="380">3,640</text>
+              <path d="M62 430H398M62 446H398M430 62V398M446 62V398"/>
+              <circle cx="62" cy="430" r="1.8"/><circle cx="230" cy="430" r="1.8"/><circle cx="398" cy="430" r="1.8"/>
+              <circle cx="62" cy="446" r="1.8"/><circle cx="398" cy="446" r="1.8"/>
+              <circle cx="430" cy="62" r="1.8"/><circle cx="430" cy="230" r="1.8"/><circle cx="430" cy="398" r="1.8"/>
+              <circle cx="446" cy="62" r="1.8"/><circle cx="446" cy="398" r="1.8"/>
+              <text x="146" y="426.500">6,000</text><text x="314" y="426.500">6,000</text><text x="230" y="442.500">12,000</text>
+              <text transform="translate(426.500 146) rotate(-90)">6,000</text><text transform="translate(426.500 314) rotate(-90)">6,000</text><text transform="translate(442.500 230) rotate(-90)">12,000</text>
             </g>
           </svg>
-          <figcaption>2階 床伏図　S=1:100</figcaption>
+          <figcaption><span>2階 床伏図　S=1:100</span><span class="drawing-note">特記なき柱は<wbr>C1とする</span></figcaption>
         </figure>
       </div>
     </section>
@@ -152,7 +166,7 @@
           <article class="strength">
             <h3>専門用語の<wbr>まま、<br>打ち合わせが<wbr>できます</h3>
             <div>
-              <p><span class="nb">「許容応力度計算のことを載せたい」</span><wbr><span class="nb">「矩計図で断面を見せたい」。</span><wbr>そんな<wbr>ご要望も、<wbr>言い換えずに<wbr>そのまま<wbr>伝わります。</p>
+              <p><span class="nb">「許容応力度計算の<wbr>ことを<wbr>載せたい」</span><wbr><span class="nb">「矩計図で断面を見せたい」。</span><wbr>そんな<wbr>ご要望も、<wbr>言い換えずに<wbr>そのまま<wbr>伝わります。</p>
               <p class="strength-merit">説明の<wbr>手間が<wbr>減り、<wbr>構造や<wbr>性能への<wbr>こだわりを、<wbr>誤りの<wbr>ない<wbr>表現で<wbr>掲載できます。</p>
             </div>
           </article>
@@ -199,6 +213,16 @@
               <p>耐震等級3は、<wbr>建築基準法が<wbr>求める<wbr>最低限の<wbr>強さ<wbr><span class="nb">（等級1）</span>の<strong>1.5倍</strong>の<wbr>地震の<wbr>力に<wbr>耐えられる<wbr>ことを<wbr>示す、<wbr>いちばん上の<wbr>等級です。</p>
               <p>当社では、<wbr>簡易な<wbr>壁の<wbr>量の<wbr>計算ではなく、<wbr>柱や<wbr>梁の<wbr>一本一本に<wbr>かかる<wbr>力を<wbr>確かめる<strong><span class="nb">「許容応力度計算」</span></strong>で、<wbr>全棟の<wbr>等級3を<wbr>確認しています。</p>
             </blockquote>
+            <!-- 等級ごとの強さの図。棒の長さは --v の数字（倍率）から自動で決まる -->
+            <figure class="grade">
+              <figcaption>耐えられる<wbr>地震の<wbr>力の<wbr>大きさ</figcaption>
+              <dl class="grade-bars">
+                <div style="--v:1"><dt>等級1</dt><dd>1倍</dd></div>
+                <div style="--v:1.25"><dt>等級2</dt><dd>1.25倍</dd></div>
+                <div style="--v:1.5" class="is-top"><dt>等級3</dt><dd>1.5倍</dd></div>
+              </dl>
+              <p class="grade-note">点線は、<wbr>建築基準法が<wbr>求める<wbr>最低限の<wbr>強さ</p>
+            </figure>
             <ul class="rewrite-notes">
               <li>数字の<wbr>意味を、<wbr>基準と<wbr>比べて<wbr>伝える</li>
               <li>他社との<wbr>違い<wbr><span class="nb">（確かめ方）</span>まで<wbr>書く</li>
@@ -231,7 +255,7 @@
                 <!-- マウスを乗せると、サイト全体がゆっくり下へ流れる画像（飾りなので読み上げない） -->
                 <picture>
                   <source srcset="images/works-atelier-full.webp" type="image/webp">
-                  <img class="work-scroll" src="images/works-atelier-full.jpg" width="800" height="3409" loading="lazy" alt="" aria-hidden="true">
+                  <img class="work-scroll" src="images/works-atelier-full.jpg" width="800" height="3442" loading="lazy" alt="" aria-hidden="true">
                 </picture>
               </div>
               <div class="work-body">
@@ -257,7 +281,7 @@
                 <!-- マウスを乗せると、サイト全体がゆっくり下へ流れる画像（飾りなので読み上げない） -->
                 <picture>
                   <source srcset="images/works-komuten-full.webp" type="image/webp">
-                  <img class="work-scroll" src="images/works-komuten-full.jpg" width="800" height="4246" loading="lazy" alt="" aria-hidden="true">
+                  <img class="work-scroll" src="images/works-komuten-full.jpg" width="800" height="4328" loading="lazy" alt="" aria-hidden="true">
                 </picture>
               </div>
               <div class="work-body">
@@ -310,26 +334,27 @@
                 </th>
             </tr>
           </thead>
+          <!-- プランで違いが出る行を上に、どちらも同じ行（1つのセルにまとめる）を下に置く -->
           <tbody>
               <tr><th scope="row">ページ数</th><td>5ページまで</td><td>10ページまで</td></tr>
-              <tr><th scope="row">スマホ対応</th><td>あり</td><td>あり</td></tr>
-              <tr><th scope="row">お問い合わせ</th><td>フォームを<wbr>設置<wbr><span class="nb">（Googleフォーム）</span></td><td>フォームを<wbr>設置<wbr><span class="nb">（Googleフォーム）</span></td></tr>
-              <tr><th scope="row">基本の<wbr>SEO設定</th><td>ページ名・説明文・SNS共有・サイトマップ</td><td>ライトの<wbr>内容＋Google Search Consoleの<wbr>登録</td></tr>
               <tr><th scope="row">文章</th><td>ご用意いただいた<wbr>原稿を<wbr>整えます</td><td>打ち合わせを<wbr>もとに、<wbr>性能・<wbr>家づくりの<wbr>流れなどの<wbr>文章を<wbr>作成</td></tr>
-              <tr><th scope="row">写真</th><td>ご用意を<wbr>お願いします</td><td>ご用意を<wbr>お願いします<wbr><span class="nb">（撮影は含みません）</span></td></tr>
               <tr><th scope="row">修正</th><td><span class="nb">デザイン2回、</span><wbr><span class="nb">公開前1回まで</span></td><td><span class="nb">デザイン3回、</span><wbr><span class="nb">公開前2回まで</span></td></tr>
               <tr><th scope="row">期間の<wbr>目安</th><td>1〜1.5か<wbr>月</td><td>2〜3か<wbr>月</td></tr>
               <tr><th scope="row">公開後</th><td>1か<wbr>月間、<wbr>表示の<wbr>不具合を<wbr>無料で<wbr>修正</td><td>3か<wbr>月間、<wbr>表示の<wbr>不具合を<wbr>無料で<wbr>修正</td></tr>
+              <tr><th scope="row">基本の<wbr>SEO設定</th><td>ページ名・<wbr>説明文・<wbr>SNS共有・<wbr>サイトマップ</td><td>ライトの<wbr>内容＋<wbr>Google Search Consoleの<wbr>登録</td></tr>
+              <tr><th scope="row">写真</th><td>ご用意を<wbr>お願いします</td><td>ご用意を<wbr>お願いします<wbr><span class="nb">（撮影は<wbr>含みません）</span></td></tr>
+              <tr class="is-both"><th scope="row">お問い合わせ</th><td colspan="2"><span>両プランとも</span>フォームを<wbr>設置<wbr><span class="nb">（Googleフォーム）</span></td></tr>
+              <tr class="is-both"><th scope="row">スマホ対応</th><td colspan="2"><span>両プランとも</span>あり</td></tr>
           </tbody>
         </table>
-        <p class="plan-caption">※1ページは、<wbr>固有の<wbr>URLを<wbr>持つ<wbr>画面1つ分です<wbr><span class="nb">（長さは問いません）。</span>プライバシーポリシーと<wbr><span class="nb">「ページが見つからないとき」</span>の<wbr>画面は、<wbr>ページ数に<wbr>含みません。<br>※基本のSEO設定は、<wbr>検索エンジンに<wbr>ページの<wbr>内容を<wbr>正しく<wbr>伝える<wbr>ための<wbr>設定です。<wbr>検索順位を<wbr>保証する<wbr>ものでは<wbr>ありません。</p>
+        <p class="plan-caption">※1ページは、<wbr>固有の<wbr>URLを<wbr>持つ<wbr>画面1つ分です<wbr><span class="nb">（長さは問いません）。</span>プライバシーポリシーと<wbr><span class="nb">「ページが<wbr>見つからない<wbr>とき」</span>の<wbr>画面は、<wbr>ページ数に<wbr>含みません。<br>※基本のSEO設定は、<wbr>検索エンジンに<wbr>ページの<wbr>内容を<wbr>正しく<wbr>伝える<wbr>ための<wbr>設定です。<wbr>検索順位を<wbr>保証する<wbr>ものでは<wbr>ありません。</p>
 
         <!-- 保守は2つのプランに付け足すものなので、下に分けて置く -->
         <article class="support">
             <div class="support-head">
               <h3 class="plan-name">公開後の<wbr>更新・保守</h3>
-              <p class="plan-target">更新作業を<wbr>任せたい<wbr>方に<br><span class="nb">（どちらのプランにも付けられます）</span></p>
-              <p class="plan-price">月5,000<span>円から<wbr><span class="nb">（税込）</span></span></p>
+              <p class="plan-price"><span class="plan-per">月</span>5,000<span>円から<wbr><span class="nb">（税込）</span></span></p>
+              <p class="plan-target">更新作業を<wbr>任せたい<wbr>方に<br><span class="nb">（どちらの<wbr>プランにも<wbr>付けられます）</span></p>
             </div>
             <dl class="plan-spec">
               <div><dt>更新</dt><dd>月1回まで。<wbr>文章・写真の<wbr>差し替え、<wbr>施工事例・作品1件の<wbr>追加</dd></div>
@@ -384,13 +409,13 @@
           </li>
           <li class="flow-step">
             <h3 class="flow-phase"><span>02</span>ヒアリング</h3>
-            <p>オンラインで、<wbr>事務所の<wbr>強み、<wbr>得意な<wbr>建物、<wbr>来てほしい<wbr>お客様を<wbr>うかが<wbr>います。</p>
+            <p>オンラインで、<wbr>事務所の<wbr>強み、<wbr>得意な<wbr>建物、<wbr>来てほしい<wbr>お客様を<wbr>うかがいます。</p>
             <p class="flow-you"><span>お客様</span>参考サイトが<wbr>あれば<wbr>教えてください</p>
           </li>
           <li class="flow-step">
             <h3 class="flow-phase"><span>03</span>サイト構成・<wbr>見積もり</h3>
             <p>ページの<wbr>構成<wbr><span class="nb">（サイトの間取り）</span>と、<wbr>お見積り・<wbr>スケジュールを<wbr>ご提案します。</p>
-            <p class="flow-you"><span>お客様</span>内容を<wbr>確認して、<wbr>ご契約<wbr><span class="nb">（制作費の半分をお支払い）</span></p>
+            <p class="flow-you"><span>お客様</span>内容を<wbr>確認して、<wbr>ご契約<wbr><span class="nb">（制作費の<wbr>半分を<wbr>お支払い）</span></p>
           </li>
           <li class="flow-step">
             <h3 class="flow-phase"><span>04</span>デザイン制作</h3>
@@ -473,7 +498,7 @@
         <div class="faq">
           <details>
             <summary>パソコンが<wbr>苦手でも<wbr>依頼できますか？</summary>
-            <p>は<wbr>い、<wbr>大丈夫です。<wbr>打ち合わせは<wbr>オンライン通話か<wbr>メールで<wbr>行い、<wbr>操作が<wbr>必要な<wbr>場面は<wbr>画面を<wbr>見ながら<wbr>ご案内します。<wbr>公開後の<wbr>更新も、<wbr>保守プランなら<wbr>写真と<wbr>文章を<wbr>メールで<wbr>送っていただくだけで、<wbr>作業は<wbr>こちらで<wbr>行います。</p>
+            <p>はい、<wbr>大丈夫です。<wbr>打ち合わせは<wbr>オンライン通話か<wbr>メールで<wbr>行い、<wbr>操作が<wbr>必要な<wbr>場面は<wbr>画面を<wbr>見ながら<wbr>ご案内します。<wbr>公開後の<wbr>更新も、<wbr>保守プランなら<wbr>写真と<wbr>文章を<wbr>メールで<wbr>送っていただくだけで、<wbr>作業は<wbr>こちらで<wbr>行います。</p>
           </details>
           <details>
             <summary>写真や<wbr>文章は、<wbr>こちらで<wbr>用意する<wbr>必要が<wbr>ありますか？</summary>
@@ -481,7 +506,7 @@
           </details>
           <details>
             <summary>今ある<wbr>ホームページの<wbr>リニューアルも<wbr>お願いできますか？</summary>
-            <p>は<wbr>い、<wbr>できます。<wbr>今の<wbr>サイトで<wbr>伝わりにくくなっている<wbr>部分を<wbr>一緒に<wbr>確認する<wbr>ところから<wbr>始めます。<wbr>料金は<wbr>新しく<wbr>つくる<wbr>場合と<wbr>同じです。</p>
+            <p>はい、<wbr>できます。<wbr>今の<wbr>サイトで<wbr>伝わりにくくなっている<wbr>部分を<wbr>一緒に<wbr>確認する<wbr>ところから<wbr>始めます。<wbr>料金は<wbr>新しく<wbr>つくる<wbr>場合と<wbr>同じです。</p>
           </details>
           <details>
             <summary>遠方の<wbr>事務所でも<wbr>依頼できますか？</summary>
@@ -513,7 +538,7 @@
         <div class="contact-main">
           <h2 class="contact-title">まずは、<br>相談だけでも<wbr>大丈夫です。</h2>
           <p class="contact-lead">
-          <span class="nb">「今のサイトを見直したい」</span><wbr><span class="nb">「何から始めればいいかわからない」</span>と<wbr>いう<wbr>段階でも<wbr>大丈夫です。ご相談・<wbr>お見積りは<wbr>無料で、<wbr>お見積りを<wbr>見てから<wbr>依頼するかどうかを<wbr>決めていただけます。
+          <span class="nb">「今のサイトを見直したい」</span><wbr><span class="nb">「何から<wbr>始めれば<wbr>いいか<wbr>わからない」</span>と<wbr>いう<wbr>段階でも<wbr>大丈夫です。ご相談・<wbr>お見積りは<wbr>無料で、<wbr>お見積りを<wbr>見てから<wbr>依頼するかどうかを<wbr>決めていただけます。
         </p>
           <!-- 相談フォーム（Googleフォーム）。回答はつかさのGoogleアカウントに届く -->
         <a href="https://forms.gle/bZncS2bgM37NezB47" class="btn btn-cta" target="_blank" rel="noopener">無料で相談する<span class="nb">（フォーム）</span><span class="sr-only"><span class="nb">（新しいタブで開きます）</span></span></a>
@@ -525,7 +550,10 @@
           <li><span>2</span><strong>メールで<wbr>ご返信</strong><small>5営業日以内</small></li>
           <li><span>3</span><strong>お話を<wbr>うかがい、<wbr>お見積り</strong><small>オンラインで<wbr>30分〜1時間ほど</small></li>
         </ol>
-          <p class="contact-fields">フォームで<wbr>うかが<wbr>う<wbr>こと<wbr>：会社名・<wbr>事務所名、<wbr>お名前、<wbr>メールアドレス、<wbr>ご相談内容<br><span class="nb">（任意）</span><wbr>今の<wbr>ホームページの<wbr>URL、<wbr>希望する<wbr>サービス</p>
+          <dl class="contact-fields">
+            <div><dt>フォームで<wbr>うかがうこと</dt><dd>会社名・<wbr>事務所名、<wbr>お名前、<wbr>メールアドレス、<wbr>ご相談内容</dd></div>
+            <div><dt>任意の<wbr>項目</dt><dd>今の<wbr>ホームページの<wbr>URL、<wbr>希望する<wbr>サービス</dd></div>
+          </dl>
           <p class="contact-privacy">お預かりした<wbr>情報は、<wbr>ご相談への<wbr>返信と<wbr>お見積りにだけ<wbr>使います。<br>詳しくは<a href="privacy.html">プライバシーポリシー</a>を<wbr>ご覧ください。</p>
         </div>
       </div>

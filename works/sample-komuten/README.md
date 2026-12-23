@@ -15,7 +15,7 @@
 | 雰囲気 | 静かで上品（明朝体・四角い形） | 親しみやすい（丸ゴシック・家の断面図） |
 | 見せるもの | 作品と考え方 | 性能の数字・価格の目安・お客様の声 |
 | 行動してほしいこと | ご相談 | **見学会の予約**・資料請求・電話 |
-| スマホ | メニューのみ | 画面の下に「電話する」「予約」ボタンを常に表示 |
+| スマホ | メニューのみ | 画面の下に「電話する」「予約」ボタンを固定（同じボタンが画面の中に見えている間だけ隠れる） |
 
 ## ファイルの構成
 
@@ -29,7 +29,7 @@ sample-komuten/
 ```
 
 トップページの並び：
-ヒーロー（大きな写真）→ 見学会のお知らせ → 家づくりの特長（性能の数字）→ 施工事例 → 価格の目安 → お客様の声 → 家づくりの流れ → アフターサービス → 会社案内 → よくある質問 → お問い合わせ
+ヒーロー（大きな写真）→ 見学会のお知らせ → 家づくりの特長（家の断面図と、番号でつながる3つの性能）→ 施工事例 → 価格の目安 → お客様の声 → 家づくりの流れ → アフターサービス → 会社案内 → よくある質問 → お問い合わせ
 
 ## 新しいお客さん用に作るときの手順
 
@@ -43,8 +43,9 @@ sample-komuten/
    - `images/favicon.svg` の中の `#2f6a48`（緑）も同じ色に変えておく
 3. **写真を差し替える**：`images/` の中の写真を、**同じファイル名で上書き**するのがいちばん簡単
    - `hero.jpg`（横長 1800×1200px 程度）… トップの大きな写真。外観で、家族の暮らしが想像できるもの
-   - `work-01.jpg`〜 … 施工事例の写真（横長 3:2）
-   - `about.jpg`（縦長 1200×1500px 程度）… 代表者・大工さん・作業場の写真。**人の顔が出ると安心感が大きく上がる**
+   - `work-01.jpg`〜 … 施工事例の写真（横長 3:2）。詳細ページでは横長に切り取られるので、見せたい高さを `<div class="work-hero" style="--focus: 40%">` の数字で合わせる（0%＝写真の上、100%＝下）
+   - `work-01-2.jpg` … 詳細ページの2枚目の写真（横長 3:2）。**同じ家を写した写真だけ**を使う。別の家の写真で枚数を増やすと「本当にこの会社が建てた家？」と疑われる。1枚しかなければ `<div class="work-gallery">〜</div>` を丸ごと消す
+   - `about.jpg`（縦長か正方形で、横 1200px 程度）… 代表者・大工さん・作業場の写真。**人の顔が出ると安心感が大きく上がる**
    - 差し替えたら、**軽い形式の写真（`hero-800.webp` など）も作り直す**。ほとんどのブラウザはこちらを表示するので、作り直さないと前の写真のまま見える。リポジトリのいちばん上で `python tools/make-webp.py works/sample-komuten/images` を実行するか、VS Code の Claude Code に「WebPを作り直して」と頼む
    - 1枚 300KB 以下が目安（重いと表示が遅くなる）。[squoosh.app](https://squoosh.app/) で軽くできる
 4. **文章を差し替える**：`index.html` で `▼差し替え` と書かれたコメントの近くを中心に書き換える
@@ -57,13 +58,15 @@ sample-komuten/
    - 建設業許可・建築士事務所の登録番号
    - お客様の声 … **ご本人から掲載の許可をもらっているか**
 6. **公開前に必ず**：`<meta name="robots" content="noindex">` の1行を削除する（サンプルを検索に載せないための設定）。フッターの「※ このサイトは制作サンプルです」の行も削除する
-   - 各ページの一番上にある黒い帯（`<div class="sample-bar">`）も削除する。ポートフォリオへ戻るための、サンプル専用の帯です
+   - 各ページの一番上にある黒い帯（`<aside class="sample-bar">〜</aside>`）も削除する。ポートフォリオへ戻るための、サンプル専用の帯です
+   - トップページの「特長」「施工事例」「お客様の声」にある `<p class="sample-note">〜</p>`（架空であることの注意書き、3か所）も削除する
 
 ## よくある追加作業
 
 - **施工事例を増やす**：`work-01.html` をコピーして `work-02.html` にし、中身を書き換える。トップの `index.html` では `<li class="work-card">〜</li>` を1つコピーして、リンク先を `work-02.html` に変える
   - 1件目が大きく、2・3件目が右に並ぶ。4件目からは下に3列で続く
 - **断面図を直す**：`index.html` の `<svg>` の中。文字は `<text>` の間を書き換えるだけ。屋根の形や階数がお客さんの家と違うときは、Claude に「平屋にして」のように頼んで描き直す。**図と標準仕様が食い違っていないか**（筋かいか面材か、断熱材の位置など）をお客さんに必ず確認する
+  - 図の中の番号（`<g class="sd-no">`）と、右の説明の番号（`<span class="strength-no">`）は対応している。説明の順番を変えたら、図の番号も同じに直す
 - **見学会がない時期**：`index.html` の `<aside class="event">〜</aside>` を丸ごと削除する（または `<!--` と `-->` で囲んで一時的に隠す）
 - **よくある質問を増やす**：`<details>〜</details>` を1つコピーして貼る。クリックで開閉する仕組みはHTMLだけで動く
 - **予約フォームを付けたい**：静的なHTMLだけではメールを送れないので、外部のフォームサービス（Googleフォーム、formrun など）を埋め込む。工務店は「見学会予約」「資料請求」でフォームを分けることが多い
@@ -71,6 +74,7 @@ sample-komuten/
 ## 写真の出典（サンプル用）
 
 このサンプルの写真は、無料写真サイト **[Unsplash](https://unsplash.com/)** のものです（2026年12月に取得）。
+実在の有名な建物だと分かる写真は使わないこと（架空の施工事例として載せると、うそになってしまうため）。
 **[Unsplashライセンス](https://unsplash.com/license)** で公開されていて、商用でも無料・許可不要・クレジット表記不要で使えます（表記は「あると喜ばれる」程度の任意）。
 禁止されているのは主に「写真をそのまま（加工せず）売ること」と「Unsplashのような写真配布サービスを作ること」です。
 サイズ調整・切り抜き・圧縮はこちらで行っています。
@@ -78,7 +82,8 @@ sample-komuten/
 | ファイル | 写真 | 撮影者 |
 |---|---|---|
 | `images/hero.jpg` | [unsplash.com/photos/FtUpVRdcBm4](https://unsplash.com/photos/FtUpVRdcBm4) | Anton Borzenkov |
-| `images/work-01.jpg` | [unsplash.com/photos/h2gurxojhL0](https://unsplash.com/photos/h2gurxojhL0) | Se. Tsuchiya |
+| `images/work-01.jpg` | [unsplash.com/photos/zSu5hgaEx2Q](https://unsplash.com/photos/zSu5hgaEx2Q) | Jon Flobrant |
+| `images/work-01-2.jpg`（work-01 と同じ家） | [unsplash.com/photos/cEclpZuiWiM](https://unsplash.com/photos/cEclpZuiWiM) | Jon Flobrant |
 | `images/work-02.jpg` | [unsplash.com/photos/ECsnJcc0Dhs](https://unsplash.com/photos/ECsnJcc0Dhs) | Zane Lee |
 | `images/work-03.jpg` | [unsplash.com/photos/-xeyQj9Izws](https://unsplash.com/photos/-xeyQj9Izws) | Johan Mouchet |
 | `images/about.jpg` | [unsplash.com/photos/s0-rGPpSkQU](https://unsplash.com/photos/s0-rGPpSkQU) | Alexander Mass |
@@ -105,7 +110,7 @@ AIで作ったような「どこかで見たサイト」にしないための決
 ## 確認のしかた
 
 `index.html` をブラウザにドラッグ＆ドロップすれば表示できます。
-スマホでの見え方は、ブラウザで `F12` → 左上のスマホのアイコンで確認できます（幅 768px / 960px で切り替わります）。
+スマホでの見え方は、ブラウザで `F12` → 左上のスマホのアイコンで確認できます（幅 700px / 768px / 960px で切り替わります。700px以下は1列、768px以下で画面下の固定ボタンが出て、960px以下でメニューがボタンになります）。
 
 ## 公開前の設定（検索・SNS・改行）
 

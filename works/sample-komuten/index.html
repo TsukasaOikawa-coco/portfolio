@@ -44,9 +44,9 @@
 
   <a href="#main" class="skip-link">本文へ移動</a>
 
-  <!-- ▼制作サンプルであることを示す帯。お客さんに納品するときは この <div>〜</div> を丸ごと削除 -->
+  <!-- ▼制作サンプルであることを示す帯。お客さんに納品するときは この <aside>〜</aside> を丸ごと削除 -->
   <aside class="sample-bar" aria-label="サンプルサイトのお知らせ">
-    <p>この<wbr>サイトは、<wbr>及川 司が<wbr>制作した<strong>サンプル</strong>です<span class="sample-bar-note"><span class="nb">（名前・作品はすべて架空）</span></span>。</p>
+    <p><span class="sample-bar-lead">この<wbr>サイトは、<wbr>及川 司が<wbr>制作した</span><strong>サンプル</strong>です<wbr><span class="nb">（会社・事例・数字はすべて架空）。</span></p>
     <a href="../../cases/komuten.html">← 制作の解説・ご相談はこちら</a>
   </aside>
 
@@ -104,7 +104,7 @@
     <!-- ▼見学会がない時期は、この <aside>〜</aside> を丸ごと削除してOK -->
     <aside class="event" aria-label="イベントのお知らせ">
       <div class="container event-inner">
-        <p class="event-date"><span>1月23日(土)</span><wbr><span>・24日(日)</span></p>
+        <p class="event-date"><span>1月23日(土)・</span><wbr><span>24日(日)</span></p>
         <p class="event-text"><strong>平屋の完成見学会</strong><span>〇〇市〇〇町。予約制、各日6組まで</span></p>
         <a class="event-link" href="#contact">見学会を予約する</a>
       </div>
@@ -122,43 +122,55 @@
           <figure class="section-drawing">
             <svg viewBox="0 0 680 500" role="img" aria-labelledby="sd-title">
               <title id="sd-title">2階建ての木の家を縦に切った断面図。柱・梁・筋かい、断熱材、基礎の位置を示している</title>
+              <!-- 庭の木 -->
               <path class="sd-leaf" d="M62 412V330M62 340c-34 0-46-30-34-54c-8-34 16-62 36-70c22 10 42 38 32 72c10 26-4 52-34 52z"/>
               <path class="sd-soft" d="M62 412V270"/>
+              <!-- 地面 -->
               <rect class="sd-ground" x="0" y="412" width="680" height="88"/>
               <path class="sd-line" d="M0 412H150M510 412H680"/>
-              <path class="sd-base" d="M150 392h360v42H470v-20H190v20H150z"/>
+              <!-- 基礎：底の板（底盤）から、柱の下に立ち上がりがのびる「ベタ基礎」 -->
+              <path class="sd-base" d="M150 392h20v20h150v-20h20v20h150v-20h20v50h-28l-10-12H188l-10 12h-28z"/>
+              <!-- 断熱材・屋根・柱と梁・筋かい -->
               <path class="sd-insul" d="M173 378V196L330 96L487 196V378Z"/>
               <path class="sd-roof" d="M104 226L330 74L556 226"/>
               <path class="sd-frame" d="M160 392V200M500 392V200M330 392V96M155 388H505M160 292H500M180 196H480"/>
               <path class="sd-brace" d="M334 384L496 298M334 298L496 384"/>
+              <!-- 家具と人 -->
               <path class="sd-soft" d="M196 356h62M204 356v26M250 356v26M400 276h70v10M400 276v10M400 264h16"/>
               <g class="sd-people">
                 <circle cx="284" cy="318" r="9"/><path d="M273 382v-28c-3-24 25-24 22 0v28h-8v-24h-6v24z"/>
                 <circle cx="222" cy="334" r="7"/><path d="M213 354c0-14 18-14 18 0z"/>
                 <circle cx="240" cy="222" r="9"/><path d="M229 286v-28c-3-24 25-24 22 0v28h-8v-24h-6v24z"/>
               </g>
-              <g class="sd-lead"><path d="M462 316L560 330"/><path d="M426 158L540 110"/><path d="M212 196L150 128"/><path d="M200 424L180 462"/></g>
-              <g class="sd-dot"><circle cx="462" cy="316" r="4"/><circle cx="426" cy="158" r="4"/><circle cx="212" cy="196" r="4"/><circle cx="200" cy="424" r="4"/></g>
-              <g class="sd-label"><text x="566" y="338">筋かい</text><text x="546" y="112">断熱材</text><text x="118" y="118" text-anchor="middle">杉の梁</text><text x="190" y="484">鉄筋コンクリートの基礎</text></g>
+              <!-- 引き出し線と文字。番号は、右の説明（1〜3）の番号とそろえる -->
+              <g class="sd-lead"><path d="M462 316L552 330"/><path d="M426 158L534 110"/><path d="M212 196L150 128"/><path d="M226 422L212 456"/></g>
+              <g class="sd-dot"><circle cx="462" cy="316" r="4"/><circle cx="426" cy="158" r="4"/><circle cx="212" cy="196" r="4"/><circle cx="226" cy="422" r="4"/></g>
+              <g class="sd-label"><text x="592" y="339">筋かい</text><text x="574" y="112">断熱材</text><text x="96" y="118">杉の梁</text><text x="190" y="480">鉄筋コンクリートの基礎</text></g>
+              <g class="sd-no"><circle cx="569" cy="331" r="17"/><circle cx="551" cy="104" r="17"/><circle cx="73" cy="110" r="17"/><text x="569" y="338.5">1</text><text x="551" y="111.5">2</text><text x="73" y="117.5">3</text></g>
             </svg>
 
-            <figcaption>緑が<wbr>柱・梁・筋かい、<wbr>黄土色が<wbr>断熱材。<wbr>完成すると<wbr>見えなくなる<wbr>部分です。</figcaption>
+            <figcaption>緑が<wbr>柱・梁・筋かい、<wbr>黄土色が<wbr>断熱材。<wbr>完成すると<wbr>見えなくなる<wbr>部分です。<wbr>番号は<wbr>説明と<wbr>同じです。</figcaption>
           </figure>
           <ul class="strength-list">
             <li class="strength-item">
+              <span class="strength-no">1</span>
               <h3><span class="strength-value">耐震等級3</span>全棟で<wbr>構造計算を<wbr>しています</h3>
               <p>木造2階建てでは省略される<wbr>ことも多い許容応力度計算を、すべての家で行っています。柱や梁の太さ、壁の配置を数字で確かめ、地震に強い家を設計します。</p>
             </li>
             <li class="strength-item">
-              <h3><span class="strength-value">断熱等級6、<wbr>C値 0.5</span>夏涼しく、<wbr>冬<wbr>あたたかい<wbr>家です</h3>
+              <span class="strength-no">2</span>
+              <h3><span class="strength-value">断熱等級6、<wbr>C値 0.5</span>夏涼しく、<wbr>冬あたたかい<wbr>家です</h3>
               <p>断熱の性能はUA値0.46以下が標準です。すき間の少なさを示すC値は、完成前に全棟で測ります。少ない冷暖房で家じゅうの温度差が小さくなり、光熱費も抑えられます。</p>
             </li>
             <li class="strength-item">
+              <span class="strength-no">3</span>
               <h3><span class="strength-value">地元の<wbr>杉と<wbr>ひのき</span>自社の<wbr>大工が<wbr>建てます</h3>
               <p>〇〇県産の木を使い、経験を積んだ自社の大工が施工します。工事中の現場も、いつでも見学できます。</p>
             </li>
           </ul>
         </div>
+        <!-- ▼制作サンプル用の注意書き。お客さんに納品するときは、下の1行を削除 -->
+        <p class="sample-note">※ 性能の数字は、制作サンプルのための例です。</p>
       </div>
     </section>
 
@@ -169,13 +181,15 @@
         <div class="section-head">
           <h2 class="section-title">施工事例</h2>
           <p class="section-lead">これまでに<wbr>建てた家の<wbr>一部を<wbr>ご紹介します。<wbr>広さと<wbr>費用の<wbr>目安も<wbr>あわせて<wbr>載せています。</p>
+          <!-- ▼制作サンプル用の注意書き。お客さんに納品するときは、下の1行を削除 -->
+          <p class="sample-note">※ 事例と金額はすべて架空のものです。写真は無料素材サイト<span class="nb">（Unsplash）</span>の画像を使っています。</p>
         </div>
         <ul class="works-grid">
           <li class="work-card">
             <a href="work-01.html">
               <picture>
-                <source type="image/webp" srcset="images/work-01-800.webp 800w, images/work-01-1200.webp 1200w, images/work-01-1800.webp 1800w" sizes="(max-width: 768px) 100vw, 53vw">
-                <img src="images/work-01.jpg" width="1800" height="1200" loading="lazy" alt="手入れされた植栽の庭に面した、木の外壁の平屋">
+                <source type="image/webp" srcset="images/work-01-800.webp 800w, images/work-01-1200.webp 1200w, images/work-01-1800.webp 1800w" sizes="(max-width: 960px) 100vw, 53vw">
+                <img src="images/work-01.jpg" width="1800" height="1200" loading="lazy" alt="木々に囲まれた庭に建つ、木の外壁の平屋。大きな窓の前にウッドデッキが続く">
               </picture>
               <div class="work-body">
                 <ul class="tags"><li>平屋</li><li>新築</li></ul>
@@ -205,7 +219,7 @@
               </picture>
               <div class="work-body">
                 <ul class="tags"><li>リノベーション</li><li>築40年</li></ul>
-                <h3>梁を<wbr>見せた、<wbr>明る<wbr>い<wbr>LDKへ</h3>
+                <h3>梁を<wbr>見せた、<wbr>明るい<wbr>LDKへ</h3>
                 <p class="work-data">〇〇市｜改修 18坪｜工事 1,200万円台</p>
               </div>
             </a>
@@ -269,7 +283,9 @@
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">お客様の<wbr>声</h2>
-          <p class="section-lead">実際に<wbr>住んでいる<wbr>ご家族に、<wbr>家づくりを<wbr>ふり<wbr>返っていただきました。</p>
+          <p class="section-lead">実際に<wbr>住んでいる<wbr>ご家族に、<wbr>家づくりを<wbr>ふり返っていただきました。</p>
+          <!-- ▼制作サンプル用の注意書き。お客さんに納品するときは、下の1行を削除 -->
+          <p class="sample-note">※ 制作サンプルのために書いた、架空の声です。</p>
         </div>
         <!-- ▼差し替え：お客様の声（掲載の許可をもらってから載せる） -->
         <ul class="voice-list">
@@ -302,7 +318,7 @@
           <li><h3>プランと<wbr>お見積もり</h3><p>間取りの<wbr>提案と、<wbr>構造計算を<wbr>含めた<wbr>詳しい<wbr>見積もりを<wbr>お出しします。</p></li>
           <li><h3>ご契約・詳細の<wbr>打ち合わせ</h3><p>キッチンや<wbr>床材、<wbr>照明などを、<wbr>ショールームも<wbr>回りながら<wbr>決めます。</p></li>
           <li><h3>着工・工事</h3><p>地鎮祭の<wbr>あと<wbr>工事が<wbr>始まります。<wbr>現場は<wbr>いつでも<wbr>見学できます。</p></li>
-          <li><h3>お引き渡し・アフター</h3><p>完成後も<wbr>定期点検に<wbr>うかが<wbr>い、<wbr>住まいを<wbr>長く<wbr>見守ります。</p></li>
+          <li><h3>お引き渡し・アフター</h3><p>完成後も<wbr>定期点検に<wbr>うかがい、<wbr>住まいを<wbr>長く<wbr>見守ります。</p></li>
         </ol>
       </div>
     </section>
@@ -328,10 +344,10 @@
     <section id="company" class="section company">
       <div class="container company-inner">
         <figure class="company-photo">
-          <!-- ▼差し替え：代表者・大工・作業場の写真（縦長 1200×1500px 程度） -->
+          <!-- ▼差し替え：代表者・大工・作業場の写真（縦長か正方形で、横 1200px 程度） -->
           <picture>
             <source type="image/webp" srcset="images/about-800.webp 800w, images/about-1200.webp 1200w" sizes="(max-width: 960px) 100vw, 32vw">
-            <img src="images/about.jpg" width="1200" height="1500" loading="lazy" alt="木の小屋組が見える作業場と作業台">
+            <img src="images/about.jpg" width="1200" height="1286" loading="lazy" alt="木の小屋組が見える作業場。壁に鋸と前掛けが掛かっている">
           </picture>
         </figure>
         <div class="company-body">
@@ -344,10 +360,10 @@
           <table class="company-table">
             <tr><th scope="row">会社名</th><td>株式会社 杉野工務店</td></tr>
             <tr><th scope="row">創業</th><td>1972年</td></tr>
-            <tr><th scope="row">所在地</th><td>〒000-0000 〇〇県〇〇市〇〇町1-2-3</td></tr>
-            <tr><th scope="row">許可・登録</th><td>建設業許可 〇〇県知事許可<wbr><span class="nb">（般-00）</span><wbr>第00000号<br>一級建築士事務所 〇〇県知事登録 第00000号</td></tr>
+            <tr><th scope="row">所在地</th><td><span class="nb">〒000-0000</span> 〇〇県〇〇市<wbr><span class="nb">〇〇町1-2-3</span></td></tr>
+            <tr><th scope="row">許可・登録</th><td>建設業許可 〇〇県知事許可<wbr><span class="nb">（般-00）</span><wbr>第00000号<br>一級建築士事務所 〇〇県知事登録<wbr> 第00000号</td></tr>
             <tr><th scope="row">スタッフ</th><td>12名<wbr><span class="nb">（大工6名、一級建築士2名）</span></td></tr>
-            <tr><th scope="row">施工エリア</th><td>〇〇市・<wbr>〇〇町・<wbr>〇〇村<wbr><span class="nb">（事務所から車で30分圏内）</span></td></tr>
+            <tr><th scope="row">施工エリア</th><td>〇〇市・<wbr>〇〇町・<wbr>〇〇村<wbr><span class="nb">（事務所から<wbr>車で<wbr>30分圏内）</span></td></tr>
           </table>
         </div>
       </div>
@@ -368,7 +384,7 @@
             <p>アフターサービスの<wbr>ため、<wbr>事務所から<wbr>車で<wbr>30分圏内に<wbr>限らせていただいています。<wbr>エリアの<wbr>境目の<wbr>方は<wbr>一度<wbr>ご相談ください。</p>
           </details>
           <details>
-            <summary>見学会に<wbr>行くと、<wbr>しつ<wbr>こく<wbr>営業されませんか？</summary>
+            <summary>見学会に<wbr>行くと、<wbr>しつこく<wbr>営業されませんか？</summary>
             <p>ご安心ください。<wbr>見学会の<wbr>あとに<wbr>こちらから<wbr>何度も<wbr>お電話する<wbr>ことは<wbr>ありません。<wbr>ご質問が<wbr>あれば、<wbr>その<wbr>ときに<wbr>お気軽に<wbr>どうぞ。</p>
           </details>
           <details>
@@ -409,7 +425,7 @@
     <div class="container footer-inner">
       <div>
         <p class="footer-logo">杉野工務店</p>
-        <p>〒000-0000 〇〇県〇〇市〇〇町1-2-3<br>電話 0000-00-0000</p>
+        <p><span class="nb">〒000-0000</span> 〇〇県〇〇市<wbr><span class="nb">〇〇町1-2-3</span><br>電話 0000-00-0000</p>
       </div>
       <p class="footer-sample">※ この<wbr>サイトは<wbr>制作サンプルです。<wbr>会社名・<wbr>施工事例・<wbr>人物・<wbr>お客様の<wbr>声は<wbr>すべて<wbr>架空の<wbr>ものです。</p>
       <p class="copyright"><small>&copy; 2026 Sugino Komuten</small></p>

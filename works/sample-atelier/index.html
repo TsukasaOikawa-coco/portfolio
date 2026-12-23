@@ -43,9 +43,9 @@
 
   <a href="#main" class="skip-link">本文へ移動</a>
 
-  <!-- ▼制作サンプルであることを示す帯。お客さんに納品するときは この <div>〜</div> を丸ごと削除 -->
+  <!-- ▼制作サンプルであることを示す帯。お客さんに納品するときは この <aside>〜</aside> を丸ごと削除 -->
   <aside class="sample-bar" aria-label="サンプルサイトのお知らせ">
-    <p>この<wbr>サイトは、<wbr>及川 司が<wbr>制作した<strong>サンプル</strong>です<span class="sample-bar-note"><span class="nb">（名前・作品はすべて架空）</span></span>。</p>
+    <p><span class="sample-bar-lead">この<wbr>サイトは、<wbr>及川 司が<wbr>制作した</span><strong>サンプル</strong>です<wbr><span class="nb">（名前・作品はすべて架空）。</span></p>
     <a href="../../cases/atelier.html">← 制作の解説・ご相談はこちら</a>
   </aside>
 
@@ -75,10 +75,10 @@
 
     <!-- ===================== ヒーロー（最初に見える大きな写真） ===================== -->
     <section class="hero" aria-label="トップ">
-      <!-- ▼差し替え：いちばん見せたい建築写真（横長 1800×1200px 程度） -->
+      <!-- ▼差し替え：いちばん見せたい建築写真（横 1800px・縦 1200〜1550px 程度） -->
       <picture>
-        <source type="image/webp" srcset="images/hero-800.webp 800w, images/hero-1200.webp 1200w, images/hero-1800.webp 1800w" sizes="(max-width: 960px) 130vw, 90vw">
-        <img class="hero-img" src="images/hero.jpg" fetchpriority="high" width="1800" height="1200" alt="大きな窓から木の床に光が差し込む、白い壁の部屋">
+        <source type="image/webp" srcset="images/hero-800.webp 800w, images/hero-1200.webp 1200w, images/hero-1800.webp 1800w" sizes="(max-width: 768px) 110vw, 72vw">
+        <img class="hero-img" src="images/hero.jpg" fetchpriority="high" width="1800" height="1548" alt="大きな窓から木の床に光が差し込む、白い壁の部屋">
       </picture>
       <div class="hero-text">
         <h1 class="hero-copy">光と<wbr>風を<wbr>読み<br>長く<wbr>住み継がれる<wbr>家を</h1>
@@ -100,11 +100,11 @@
             </li>
             <li>
               <h3>模型で<wbr>確かめる</h3>
-              <p>打ち合わせの<wbr>たびに<wbr>模型を<wbr>つくり、<wbr>図面だけでは<wbr>伝わりに<wbr>くい<wbr>空間を<wbr>共有します。</p>
+              <p>打ち合わせの<wbr>たびに<wbr>模型を<wbr>つくり、<wbr>図面だけでは<wbr>伝わりにくい<wbr>空間を<wbr>共有します。</p>
             </li>
             <li>
               <h3>現場に<wbr>立ち会う</h3>
-              <p>工事が<wbr>図面ど<wbr>おりに<wbr>進んでいるか、<wbr>設計者と<wbr>して<wbr>第三者の<wbr>目で<wbr>確認します。</p>
+              <p>工事が<wbr>図面どおりに<wbr>進んでいるか、<wbr>設計者と<wbr>して<wbr>第三者の<wbr>目で<wbr>確認します。</p>
             </li>
           </ul>
         </div>
@@ -117,7 +117,11 @@
       <div class="container">
         <div class="split works-head">
           <h2 class="section-title">設計実績</h2>
-          <p class="section-note">これまでに<wbr>手が<wbr>けた<wbr>住宅・店舗の<wbr>一部を<wbr>ご紹介します。</p>
+          <div>
+            <p class="section-note">これまでに<wbr>手がけた<wbr>住宅・店舗の<wbr>一部を<wbr>ご紹介します。</p>
+            <!-- ▼制作サンプル用の注意書き。お客さんに納品するときは、下の1行を削除 -->
+            <p class="sample-note">※ 作品はすべて架空のものです。写真は無料素材サイト<span class="nb">（Unsplash）</span>の画像を使っています。</p>
+          </div>
         </div>
         <ul class="works-grid">
           <li class="work-card">
@@ -128,7 +132,7 @@
               </picture>
               <div class="work-meta">
                 <h3>森の<wbr>端の<wbr>家</h3>
-                <p>新築住宅｜長野県｜木造2階建て</p>
+                <p>新築住宅｜<wbr>長野県｜<wbr>木造2階建て</p>
               </div>
             </a>
           </li>
@@ -140,7 +144,7 @@
               </picture>
               <div class="work-meta">
                 <h3>光の<wbr>溝の<wbr>家</h3>
-                <p>新築住宅｜東京都｜RC造3階建て</p>
+                <p>新築住宅｜<wbr>東京都｜<wbr>RC造3階建て</p>
               </div>
             </a>
           </li>
@@ -152,7 +156,7 @@
               </picture>
               <div class="work-meta">
                 <h3>段々の<wbr>家</h3>
-                <p>リノベーション｜神奈川県｜木造2階建て</p>
+                <p>リノベーション｜<wbr>神奈川県｜<wbr>木造2階建て</p>
               </div>
             </a>
           </li>
@@ -164,7 +168,7 @@
               </picture>
               <div class="work-meta">
                 <h3>灯りの<wbr>カウンター</h3>
-                <p>店舗内装｜京都府｜飲食店</p>
+                <p>店舗内装｜<wbr>京都府｜<wbr>飲食店</p>
               </div>
             </a>
           </li>
@@ -219,8 +223,8 @@
         <div class="fee-body">
           <p>設計監理料は、<wbr>建物の<wbr>規模や<wbr>内容に<wbr>応じてお見積もりします。<wbr>目安は<wbr>次の<wbr>とおりで、<wbr>すべて<wbr>税込です。</p>
           <dl class="fee-table">
-            <div><dt>新築住宅</dt><dd>総工事費の<wbr> 10〜12%</dd></div>
-            <div><dt>リノベーション</dt><dd>総工事費の<wbr> 12〜15%</dd></div>
+            <div><dt>新築住宅</dt><dd><small>総工事費の</small><wbr><span class="nb">10〜12%</span></dd></div>
+            <div><dt>リノベーション</dt><dd><small>総工事費の</small><wbr><span class="nb">12〜15%</span></dd></div>
             <div><dt>店舗内装</dt><dd>330万円〜</dd></div>
             <div><dt>初回相談</dt><dd>無料</dd></div>
           </dl>
@@ -248,10 +252,10 @@
           </div>
           <table class="office-table">
             <tr><th scope="row">事務所名</th><td>山並建築設計室</td></tr>
-            <tr><th scope="row">所在地</th><td>〒000-0000 東京都〇〇区〇〇町1-2-3</td></tr>
-            <tr><th scope="row">登録</th><td>一級建築士事務所 東京都知事登録 第00000号</td></tr>
+            <tr><th scope="row">所在地</th><td><span class="nb">〒000-0000</span> 東京都〇〇区<wbr><span class="nb">〇〇町1-2-3</span></td></tr>
+            <tr><th scope="row">登録</th><td>一級建築士事務所 東京都知事登録<wbr> 第00000号</td></tr>
             <tr><th scope="row">業務内容</th><td>住宅・店舗の<wbr>設計監理、<wbr>リノベーション、<wbr>家具デザイン</td></tr>
-            <tr><th scope="row">対応エリア</th><td>関東<wbr>一円<wbr><span class="nb">（その他の地域もご相談ください）</span></td></tr>
+            <tr><th scope="row">対応エリア</th><td>関東<wbr>一円<wbr><span class="nb">（その他の<wbr>地域も<wbr>ご相談ください）</span></td></tr>
           </table>
         </div>
       </div>

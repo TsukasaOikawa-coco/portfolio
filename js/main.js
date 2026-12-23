@@ -56,7 +56,8 @@ if (!reduceMotion && 'IntersectionObserver' in window) {
 }
 
 // ===== スマートフォンの「無料で相談する」固定ボタン =====
-// ヒーローの相談ボタン・お問い合わせ欄・フッターが画面に見えている間は、重ならないように隠す（動きの演出ではないので、常に動かす）
+// ページの中の相談ボタン（ヒーロー・各セクションの後）・お問い合わせ欄・フッターが見えている間は、
+// 同じボタンが2つ並ばないように隠す（動きの演出ではないので、常に動かす）
 const spCta = document.querySelector('.sp-cta');
 if (spCta && 'IntersectionObserver' in window) {
   const visible = new Set();
@@ -67,5 +68,5 @@ if (spCta && 'IntersectionObserver' in window) {
     });
     spCta.classList.toggle('is-hidden', visible.size > 0);
   });
-  document.querySelectorAll('.hero-actions, #contact, .site-footer').forEach((el) => ctaObserver.observe(el));
+  document.querySelectorAll('.hero-actions, .cta-inline .btn, .case-open, #contact, .site-footer').forEach((el) => ctaObserver.observe(el));
 }
