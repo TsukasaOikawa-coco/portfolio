@@ -82,23 +82,17 @@
           <p class="hero-note">ご相談・<wbr>お見積りは<wbr>無料です。<wbr>まだ<wbr>何も<wbr>決まっていなくても<wbr>大丈夫です。</p>
         </div>
 
-        <!-- 構造図（床伏図）をモチーフにしたSVG。柱・梁が順に描かれる。画面の右端の外まで建物が続いて見えるよう、X4〜X6 まで描いてある -->
+        <!-- 構造図（床伏図）をモチーフにしたSVG。柱・梁が順に描かれる -->
         <figure class="hero-drawing" aria-hidden="true">
-          <svg viewBox="0 0 400 400" preserveAspectRatio="xMinYMid meet" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
             <g class="grid">
               <line x1="60" y1="20" x2="60" y2="370"/><line x1="200" y1="20" x2="200" y2="370"/><line x1="340" y1="20" x2="340" y2="370"/>
-              <line x1="20" y1="60" x2="900" y2="60"/><line x1="20" y1="200" x2="900" y2="200"/><line x1="20" y1="340" x2="900" y2="340"/>
-              <line x1="480" y1="20" x2="480" y2="370"/>
-              <line x1="620" y1="20" x2="620" y2="370"/>
-              <line x1="760" y1="20" x2="760" y2="370"/>
+              <line x1="20" y1="60" x2="370" y2="60"/><line x1="20" y1="200" x2="370" y2="200"/><line x1="20" y1="340" x2="370" y2="340"/>
             </g>
             <g class="grid-label">
               <circle cx="60" cy="14" r="11"/><text x="60" y="18">X1</text>
               <circle cx="200" cy="14" r="11"/><text x="200" y="18">X2</text>
               <circle cx="340" cy="14" r="11"/><text x="340" y="18">X3</text>
-              <circle cx="480" cy="14" r="11"/><text x="480" y="18">X4</text>
-              <circle cx="620" cy="14" r="11"/><text x="620" y="18">X5</text>
-              <circle cx="760" cy="14" r="11"/><text x="760" y="18">X6</text>
               <circle cx="14" cy="60" r="11"/><text x="14" y="64">Y1</text>
               <circle cx="14" cy="200" r="11"/><text x="14" y="204">Y2</text>
               <circle cx="14" cy="340" r="11"/><text x="14" y="344">Y3</text>
@@ -107,15 +101,12 @@
               <rect x="210" y="210" width="120" height="120"/>
             </g>
             <g class="beam">
-              <path d="M60 55 H900 M60 65 H900"/>
-              <path d="M60 195 H900 M60 205 H900"/>
-              <path d="M60 335 H900 M60 345 H900"/>
+              <path d="M60 55 H340 M60 65 H340"/>
+              <path d="M60 195 H340 M60 205 H340"/>
+              <path d="M60 335 H340 M60 345 H340"/>
               <path d="M55 60 V340 M65 60 V340"/>
               <path d="M195 60 V340 M205 60 V340"/>
               <path d="M335 60 V340 M345 60 V340"/>
-              <path d="M475 60 V340 M485 60 V340"/>
-              <path d="M615 60 V340 M625 60 V340"/>
-              <path d="M755 60 V340 M765 60 V340"/>
             </g>
             <g class="column">
               <rect x="49" y="49" width="22" height="22" style="--d:0"/>
@@ -127,27 +118,18 @@
               <rect x="49" y="329" width="22" height="22" style="--d:6"/>
               <rect x="189" y="329" width="22" height="22" style="--d:7"/>
               <rect x="329" y="329" width="22" height="22" style="--d:8"/>
-              <rect x="469" y="49" width="22" height="22" style="--d:9"/>
-              <rect x="469" y="189" width="22" height="22" style="--d:10"/>
-              <rect x="469" y="329" width="22" height="22" style="--d:11"/>
-              <rect x="609" y="49" width="22" height="22" style="--d:12"/>
-              <rect x="609" y="189" width="22" height="22" style="--d:13"/>
-              <rect x="609" y="329" width="22" height="22" style="--d:14"/>
-              <rect x="749" y="49" width="22" height="22" style="--d:15"/>
-              <rect x="749" y="189" width="22" height="22" style="--d:16"/>
-              <rect x="749" y="329" width="22" height="22" style="--d:17"/>
             </g>
             <g class="member-label">
-              <text x="130" y="48">G1</text><text x="270" y="48">G1</text><text x="410" y="48">G1</text><text x="550" y="48">G1</text><text x="690" y="48">G1</text>
-              <text x="130" y="188">G2</text><text x="270" y="188">G2</text><text x="410" y="188">G2</text><text x="550" y="188">G2</text><text x="690" y="188">G2</text>
+              <text x="130" y="48">G1</text><text x="270" y="48">G1</text>
+              <text x="130" y="188">G2</text><text x="270" y="188">G2</text>
               <text x="130" y="328">G1</text>
               <text x="88" y="88">C1</text>
               <text x="270" y="274">S1</text>
             </g>
             <g class="dim">
-              <line x1="60" y1="385" x2="900" y2="385"/>
-              <line x1="60" y1="379" x2="60" y2="391"/><line x1="200" y1="379" x2="200" y2="391"/><line x1="340" y1="379" x2="340" y2="391"/><line x1="480" y1="379" x2="480" y2="391"/><line x1="620" y1="379" x2="620" y2="391"/><line x1="760" y1="379" x2="760" y2="391"/>
-              <text x="130" y="380">3,640</text><text x="270" y="380">3,640</text><text x="410" y="380">3,640</text><text x="550" y="380">3,640</text><text x="690" y="380">3,640</text>
+              <line x1="60" y1="385" x2="340" y2="385"/>
+              <line x1="60" y1="379" x2="60" y2="391"/><line x1="200" y1="379" x2="200" y2="391"/><line x1="340" y1="379" x2="340" y2="391"/>
+              <text x="130" y="380">3,640</text><text x="270" y="380">3,640</text>
             </g>
           </svg>
           <figcaption>2階 床伏図　S=1:100</figcaption>
@@ -192,7 +174,7 @@
     <!-- ===== 書き換え例 ===== -->
     <section id="example" class="section section-alt">
       <div class="container">
-        <h2 class="section-title">たとえば<wbr><span class="nb">「耐震等級3」</span>の<wbr>伝え方</h2>
+        <h2 class="section-title">たとえば、<wbr><span class="nb">「耐震等級3」の</span><wbr>伝え方</h2>
         <p class="section-lead">
           工務店の<wbr>サイトで<wbr>よく<wbr>見かける<wbr>一文を、<wbr>施主に<wbr>価値が<wbr>伝わるように<wbr>書き換えてみました。<br class="pc-only">構造を<wbr>学んできたからこそ<wbr>書ける、<wbr>根拠の<wbr>ある<wbr>言葉に<wbr>します。
         </p>
@@ -246,7 +228,7 @@
                 <!-- マウスを乗せると、サイト全体がゆっくり下へ流れる画像（飾りなので読み上げない） -->
                 <picture>
                   <source srcset="images/works-atelier-full.webp" type="image/webp">
-                  <img class="work-scroll" src="images/works-atelier-full.jpg" width="800" height="3496" loading="lazy" alt="" aria-hidden="true">
+                  <img class="work-scroll" src="images/works-atelier-full.jpg" width="800" height="3409" loading="lazy" alt="" aria-hidden="true">
                 </picture>
               </div>
               <div class="work-body">
@@ -272,7 +254,7 @@
                 <!-- マウスを乗せると、サイト全体がゆっくり下へ流れる画像（飾りなので読み上げない） -->
                 <picture>
                   <source srcset="images/works-komuten-full.webp" type="image/webp">
-                  <img class="work-scroll" src="images/works-komuten-full.jpg" width="800" height="4296" loading="lazy" alt="" aria-hidden="true">
+                  <img class="work-scroll" src="images/works-komuten-full.jpg" width="800" height="4246" loading="lazy" alt="" aria-hidden="true">
                 </picture>
               </div>
               <div class="work-body">
@@ -332,7 +314,7 @@
               <tr role="row"><th scope="row" role="rowheader">SEO設定</th><td role="cell">ページ名・説明文・SNS共有・サイトマップ</td><td role="cell">ライトの<wbr>内容＋Google Search Consoleの<wbr>登録</td></tr>
               <tr role="row"><th scope="row" role="rowheader">文章</th><td role="cell">ご用意いただいた<wbr>原稿を<wbr>整えます</td><td role="cell">打ち合わせを<wbr>もとに、<wbr>性能・<wbr>家づくりの<wbr>流れなどの<wbr>文章を<wbr>作成</td></tr>
               <tr role="row"><th scope="row" role="rowheader">写真</th><td role="cell">ご用意を<wbr>お願いします</td><td role="cell">ご用意を<wbr>お願いします<wbr><span class="nb">（撮影は含みません）</span></td></tr>
-              <tr role="row"><th scope="row" role="rowheader">修正</th><td role="cell">デザイン2回・公開前1回まで</td><td role="cell">デザイン3回・公開前2回まで</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">修正</th><td role="cell"><span class="nb">デザイン2回、</span><wbr><span class="nb">公開前1回まで</span></td><td role="cell"><span class="nb">デザイン3回、</span><wbr><span class="nb">公開前2回まで</span></td></tr>
               <tr role="row"><th scope="row" role="rowheader">期間の<wbr>目安</th><td role="cell">1〜1.5か<wbr>月</td><td role="cell">2〜3か<wbr>月</td></tr>
               <tr role="row"><th scope="row" role="rowheader">公開後</th><td role="cell">1か<wbr>月間、<wbr>表示の<wbr>不具合を<wbr>無料で<wbr>修正</td><td role="cell">3か<wbr>月間、<wbr>表示の<wbr>不具合を<wbr>無料で<wbr>修正</td></tr>
           </tbody>
@@ -365,8 +347,8 @@
           <div>
             <h3>制作費の<wbr>ほかに<wbr>かかる<wbr>費用<wbr><span class="nb">（お客様名義でご契約）</span></h3>
             <ul>
-              <li>ドメイン<wbr><span class="nb">（サイトの住所）</span><wbr>：年1,500〜3,000円程度</li>
-              <li>サーバー<wbr><span class="nb">（サイトの置き場所）</span><wbr>：年1〜2万円程度</li>
+              <li>ドメイン<wbr><span class="nb">（サイトの住所）：</span><wbr>年1,500〜3,000円程度</li>
+              <li>サーバー<wbr><span class="nb">（サイトの置き場所）：</span><wbr>年1〜2万円程度</li>
             </ul>
             <p>契約の<wbr>手続きは、<wbr>画面を<wbr>見ながら<wbr>一緒に<wbr>進めます。</p>
           </div>
@@ -390,13 +372,13 @@
         <ol class="flow">
           <li class="flow-step">
             <h3 class="flow-phase"><span>01</span>お問い合わせ</h3>
-            <p>フォームか<wbr>メールで<wbr>ご連絡ください。<wbr>5営業日以内に<wbr>ご返信します。</p>
+            <p>フォームか<wbr>メールで<wbr>どうぞ。<wbr>5営業日以内に<wbr>返信します。</p>
             <p class="flow-you"><span>お客様</span>今の<wbr>困りごとを、<wbr>ひとことで<wbr>大丈夫です</p>
           </li>
           <li class="flow-step">
             <h3 class="flow-phase"><span>02</span>ヒアリング</h3>
             <p>オンラインで、<wbr>事務所の<wbr>強み、<wbr>得意な<wbr>建物、<wbr>来てほしい<wbr>お客様を<wbr>うかが<wbr>います。</p>
-            <p class="flow-you"><span>お客様</span>参考に<wbr>したい<wbr>サイトが<wbr>あれば<wbr>教えてください</p>
+            <p class="flow-you"><span>お客様</span>参考サイトが<wbr>あれば<wbr>教えてください</p>
           </li>
           <li class="flow-step">
             <h3 class="flow-phase"><span>03</span>サイト構成・<wbr>見積もり</h3>
@@ -405,7 +387,7 @@
           </li>
           <li class="flow-step">
             <h3 class="flow-phase"><span>04</span>デザイン制作</h3>
-            <p>トップページの<wbr>デザインを<wbr>つくり、<wbr>写真や<wbr>文章の<wbr>見せ方を<wbr>決めます。</p>
+            <p>トップページを<wbr>デザインし、<wbr>写真や<wbr>文章の<wbr>見せ方を<wbr>決めます。</p>
             <p class="flow-you"><span>お客様</span>写真・原稿の<wbr>ご用意、<wbr>デザインの<wbr>確認</p>
           </li>
           <li class="flow-step">
@@ -521,22 +503,24 @@
     <!-- ===== お問い合わせ ===== -->
     <section id="contact" class="section contact">
       <div class="container contact-inner">
-        <h2 class="contact-title">まずは、<br class="sp-only">相談だけでも<wbr>大丈夫です。</h2>
-        <p class="contact-lead">
-          <span class="nb">「今のサイトを見直したい」</span><wbr><span class="nb">「何から始めればいいかわからない」</span>と<wbr>いう<wbr>段階でも<wbr>大丈夫です。<br class="pc-only">ご相談・<wbr>お見積りは<wbr>無料で、<wbr>お見積りを<wbr>見てから<wbr>依頼するかどうかを<wbr>決めていただけます。
+        <div class="contact-main">
+          <h2 class="contact-title">まずは、<br>相談だけでも<wbr>大丈夫です。</h2>
+          <p class="contact-lead">
+          <span class="nb">「今のサイトを見直したい」</span><wbr><span class="nb">「何から始めればいいかわからない」</span>と<wbr>いう<wbr>段階でも<wbr>大丈夫です。ご相談・<wbr>お見積りは<wbr>無料で、<wbr>お見積りを<wbr>見てから<wbr>依頼するかどうかを<wbr>決めていただけます。
         </p>
-
-        <ol class="contact-steps">
-          <li><span>1</span>フォームを<wbr>送信<small>3分ほどで<wbr>入力できます</small></li>
-          <li><span>2</span>メールで<wbr>ご返信<small>5営業日以内</small></li>
-          <li><span>3</span>お話を<wbr>うかがい、<wbr>お見積り<small>オンラインで<wbr>30分〜1時間ほど</small></li>
-        </ol>
-
-        <!-- 相談フォーム（Googleフォーム）。回答はつかさのGoogleアカウントに届く -->
+          <!-- 相談フォーム（Googleフォーム）。回答はつかさのGoogleアカウントに届く -->
         <a href="https://forms.gle/bZncS2bgM37NezB47" class="btn btn-cta" target="_blank" rel="noopener">無料で相談する<span class="nb">（フォーム）</span><span class="sr-only"><span class="nb">（新しいタブで開きます）</span></span></a>
-        <p class="contact-fields">フォームで<wbr>うかが<wbr>う<wbr>こと<wbr>：会社名・<wbr>事務所名、<wbr>お名前、<wbr>メールアドレス、<wbr>ご相談内容<br><span class="nb">（任意）</span><wbr>今の<wbr>ホームページの<wbr>URL、<wbr>希望する<wbr>サービス</p>
-        <p class="contact-privacy">お預かりした<wbr>情報は、<wbr>ご相談への<wbr>返信と<wbr>お見積りにだけ<wbr>使います。<br>詳しくは<a href="privacy.html">プライバシーポリシー</a>を<wbr>ご覧ください。</p>
-        <p class="contact-mail">メールの<wbr>場合は <a href="mailto:contact@example.com?subject=%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E5%88%B6%E4%BD%9C%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">contact@example.com</a> へ</p><!-- 【仮】架空のアドレス。本番前に差し替える（privacy.html にもあり） -->
+          <p class="contact-mail">メールの<wbr>場合は <a href="mailto:contact@example.com?subject=%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E5%88%B6%E4%BD%9C%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">contact@example.com</a> へ</p><!-- 【仮】架空のアドレス。本番前に差し替える（privacy.html にもあり） -->
+        </div>
+        <div class="contact-side">
+          <ol class="contact-steps">
+          <li><span>1</span><strong>フォームを<wbr>送信</strong><small>3分ほどで<wbr>入力できます</small></li>
+          <li><span>2</span><strong>メールで<wbr>ご返信</strong><small>5営業日以内</small></li>
+          <li><span>3</span><strong>お話を<wbr>うかがい、<wbr>お見積り</strong><small>オンラインで<wbr>30分〜1時間ほど</small></li>
+        </ol>
+          <p class="contact-fields">フォームで<wbr>うかが<wbr>う<wbr>こと<wbr>：会社名・<wbr>事務所名、<wbr>お名前、<wbr>メールアドレス、<wbr>ご相談内容<br><span class="nb">（任意）</span><wbr>今の<wbr>ホームページの<wbr>URL、<wbr>希望する<wbr>サービス</p>
+          <p class="contact-privacy">お預かりした<wbr>情報は、<wbr>ご相談への<wbr>返信と<wbr>お見積りにだけ<wbr>使います。<br>詳しくは<a href="privacy.html">プライバシーポリシー</a>を<wbr>ご覧ください。</p>
+        </div>
       </div>
     </section>
 
