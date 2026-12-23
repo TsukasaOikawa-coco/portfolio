@@ -33,7 +33,7 @@
 
   <!-- ▼制作サンプルであることを示す帯。お客さんに納品するときは この <div>〜</div> を丸ごと削除 -->
   <aside class="sample-bar" aria-label="サンプルサイトのお知らせ">
-    <p>この<wbr>サイトは、<wbr>及川 司が<wbr>制作した<strong>サンプル</strong>です<span class="sample-bar-note"><span class="nb">（名前・作品はすべて架空）</span></span>。</p>
+    <p><span class="sample-bar-lead">この<wbr>サイトは、<wbr>及川 司が<wbr>制作した</span><strong>サンプル</strong>です<wbr><span class="nb">（名前・作品はすべて架空）。</span></p>
     <a href="../../cases/atelier.html">← 制作の解説・ご相談はこちら</a>
   </aside>
 
@@ -61,7 +61,8 @@
 
   <main id="main">
     <!-- ▼作品ページの作り方：このファイルをコピーして work-02.html などに名前を変え、文章と写真を差し替える -->
-    <div class="work-hero">
+    <!-- 下の focus は、写真を横長に切り取るときに見せたい高さ（0%＝上、100%＝下） -->
+    <div class="work-hero" style="--focus: 100%">
       <picture>
         <source type="image/webp" srcset="images/work-02-800.webp 800w, images/work-02-1200.webp 1200w, images/work-02-1800.webp 1800w" sizes="100vw">
         <img src="images/work-02.jpg" fetchpriority="high" width="1800" height="1200" alt="打ち放しコンクリートの壁と床に落ちる光">
@@ -90,16 +91,48 @@
         </table>
       </div>
 
-      <div class="work-gallery">
-        <figure>
-          <picture>
-            <source type="image/webp" srcset="images/hero-800.webp 800w, images/hero-1200.webp 1200w, images/hero-1800.webp 1800w" sizes="(max-width: 768px) 100vw, 80vw">
-            <img src="images/hero.jpg" width="1800" height="1200" loading="lazy" alt="大きな窓から木の床に光が差し込む部屋">
-          </picture>
-          <figcaption>光の<wbr>溝に<wbr>面した<wbr>2階の<wbr>居室</figcaption>
-        </figure>
-      </div>
+      <!-- ▼断面図：黒＝切った面、細い線＝奥に見えるもの、青緑＝目に見えないもの（空気・光・風・視線）。
+           お客さん用では、CAD から書き出した図面に差し替えるか、この <figure>〜</figure> を丸ごと削除 -->
+      <figure class="work-section">
+        <svg viewBox="0 0 560 382" role="img" aria-label="光の溝の家の断面図。3階建ての中央にある細い吹き抜けを、天窓の光が1階まで下りていく。両隣には建物が迫っている">
+          <defs><marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="sec-arrow" d="M0 0L10 5L0 10z"/></marker></defs>
+          <!-- 隣の家 -->
+          <path class="sec-thin" d="M128 84H44V348M424 84H512V348"/>
+          <!-- 光（上ほど濃い） -->
+          <path class="sec-tint-3" d="M293 240V342.6H220L250 248V240z"/><path class="sec-tint-2" d="M293 137.4V240H208L250 145.4V137.4z"/><path class="sec-tint-1" d="M293 28.8V137.4H194L250 42.8V28.8z"/>
+          <!-- 奥に見える打ち放しの壁の、型枠の跡 -->
+          <g class="sec-dot"><circle cx="260" cy="56.8" r="1.1"/><circle cx="283" cy="56.8" r="1.1"/><circle cx="260" cy="78.4" r="1.1"/><circle cx="283" cy="78.4" r="1.1"/><circle cx="260" cy="100" r="1.1"/><circle cx="283" cy="100" r="1.1"/><circle cx="260" cy="121.6" r="1.1"/><circle cx="283" cy="121.6" r="1.1"/><circle cx="260" cy="143.2" r="1.1"/><circle cx="283" cy="143.2" r="1.1"/><circle cx="260" cy="164.8" r="1.1"/><circle cx="283" cy="164.8" r="1.1"/><circle cx="260" cy="186.4" r="1.1"/><circle cx="283" cy="186.4" r="1.1"/><circle cx="260" cy="251.2" r="1.1"/><circle cx="283" cy="251.2" r="1.1"/><circle cx="260" cy="272.8" r="1.1"/><circle cx="283" cy="272.8" r="1.1"/><circle cx="260" cy="294.4" r="1.1"/><circle cx="283" cy="294.4" r="1.1"/><circle cx="260" cy="316" r="1.1"/><circle cx="283" cy="316" r="1.1"/><circle cx="260" cy="337.6" r="1.1"/><circle cx="283" cy="337.6" r="1.1"/></g>
+          <!-- 地面 -->
+          <path class="sec-ground" d="M0 348H128M424 348H560"/>
+          <!-- 切った面（鉄筋コンクリートの壁・床・基礎） -->
+          <path class="sec-cut" fill-rule="evenodd" d="M128 21.8h8V34.8H242V20.8h8V42.8H136V63.6H128zM293 20.8h8V34.8H416V21.8h8V63.6h-8V42.8H301V342.6H293zM128 106.8h8V137.4H250v8H136V166.2H128zM301 137.4H416V106.8h8V166.2h-8V145.4H301zM128 209.4h8V240H250v8H136V268.8H128zM301 240H416V209.4h8V268.8h-8V248H301zM128 342.6H424V378H128zM140 350.6V368H291V350.6zM303 350.6V368H412V350.6z"/>
+          <!-- 窓・天窓・手すり -->
+          <path class="sec-line" d="M132 268.8V342.6M132 166.2V209.4M132 63.6V106.8M420 268.8V342.6M420 166.2V209.4M420 63.6V106.8M242 17.8H301M242 20.8H301M248 240v-38M243 202h7M248 137.4v-38M243 99.4h7"/>
+          <!-- 光が当たる壁の面と、光の向き -->
+          <path class="sec-lit" d="M291.5 28.8V342.6"/><g class="sec-flow"><path d="M256 28.8L287 96.8" marker-end="url(#arrow)"/><path d="M256 50.8L287 184.8" marker-end="url(#arrow)"/></g>
+          <!-- 人 -->
+          <g class="sec-person"><g transform="translate(216 240)"><circle cy="-54.5" r="4.2"/><path d="M0 -49.2c4 0 6.6 2.3 6.6 6.8l-1.3 17.3h-1.1l-1.1 25h-2.7v-22.3h-1.1v22.3h-2.7l-1.1 -25h-1.1l-1.3 -17.3c0 -4.5 2.6 -6.8 6.6 -6.8z"/></g><g transform="translate(267.5 342.6)"><circle cy="-54.5" r="4.2"/><path d="M0 -49.2c4 0 6.6 2.3 6.6 6.8l-1.3 17.3h-1.1l-1.1 25h-2.7v-22.3h-1.1v22.3h-2.7l-1.1 -25h-1.1l-1.3 -17.3c0 -4.5 2.6 -6.8 6.6 -6.8z"/></g><g transform="translate(355 137.4)"><circle cy="-54.5" r="4.2"/><path d="M0 -49.2c4 0 6.6 2.3 6.6 6.8l-1.3 17.3h-1.1l-1.1 25h-2.7v-22.3h-1.1v22.3h-2.7l-1.1 -25h-1.1l-1.3 -17.3c0 -4.5 2.6 -6.8 6.6 -6.8z"/></g></g>
+          <!-- 文字 -->
+          <g class="sec-text"><text x="309" y="28.8">天窓</text><text class="sec-mid"><tspan x="271.5" y="210">光</tspan><tspan x="271.5" dy="1.1em">の</tspan><tspan x="271.5" dy="1.1em">溝</tspan></text><text x="144" y="334.6">1階</text><text x="144" y="232">2階</text><text x="144" y="129.4">3階</text><text x="434" y="108">隣の家</text></g>
+        </svg>
+        <figcaption>
+          <h2>光が下りる断面</h2>
+          <p>天窓から入った光は、中央の壁を伝って1階まで届きます。色の濃さは光の強さを、青緑の線は光の向きを表しています。</p>
+          <p class="work-section-note">※ 考え方を示した図です（縮尺なし）。</p>
+        </figcaption>
+      </figure>
 
+      <!-- ▼前後の作品：作品を足したら、リンク先・写真・名前を直す -->
+      <nav class="work-nav" aria-label="ほかの作品">
+        <a href="work-01.html">
+          <picture><source type="image/webp" srcset="images/work-01-800.webp"><img src="images/work-01.jpg" width="1800" height="1200" loading="lazy" alt=""></picture>
+          <span><span class="work-nav-label">前の作品</span><span class="work-nav-name">森の<wbr>端の<wbr>家</span></span>
+        </a>
+        <a href="work-03.html">
+          <picture><source type="image/webp" srcset="images/work-03-800.webp"><img src="images/work-03.jpg" width="1800" height="1200" loading="lazy" alt=""></picture>
+          <span><span class="work-nav-label">次の作品</span><span class="work-nav-name">段々の<wbr>家</span></span>
+        </a>
+      </nav>
       <a class="back-link" href="index.html#works">設計実績の一覧へ戻る</a>
     </article>
   </main>

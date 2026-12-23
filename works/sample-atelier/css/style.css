@@ -15,6 +15,7 @@
   --dark: #14444a;        /* お問い合わせ・フッターの濃い背景。差し色を濃くした色 */
   --on-dark: #ffffff;     /* 濃い背景の上の文字 */
   --on-dark-soft: #c3d9da;/* 濃い背景の上の薄い文字 */
+  --figure: #8ea3a6;      /* 断面図の中の人や木 */
 
   /* フォント */
   --font-sans: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
@@ -47,10 +48,11 @@ picture { display: contents; } picture source { display: none; } /* 写真を軽
 /* 日本語の改行：見出し・表・リストなどは、HTML に入れた <wbr>（文節の切れ目）でだけ改行する。
    文章を差し替えたら <wbr> も入れ直す（入れなくても崩れはしないが、改行の位置が不自然になることがある） */
 h1, h2, h3, summary, dt, dd, th, td, li,
-.hero-sub, .profile-role {
+.hero-sub, .profile-role, .work-nav a {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
+h1, h2, h3 { text-wrap: balance; } /* 2行になる見出しは、行の長さをそろえる（最後の行に1文字だけ残るのを防ぐ） */
 /* 説明文（段落 p）は文字ごとに改行し、両端そろえで右端をそろえる（2026-12-20 本人が選択）。
    行頭に「、」「。」などが来ないよう line-break: strict。見出し・表・リストは上の文節改行のまま */
 figcaption, td, th { word-break: keep-all; overflow-wrap: anywhere; }
@@ -107,19 +109,22 @@ table { border-collapse: collapse; width: 100%; }
 /* ---------- ヒーロー ----------
    左の白い余白に縦書きの言葉、右に写真。写真の上に文字や板を重ねない（作品の写真をそのまま見せる） */
 .hero {
-  --edge: max(24px, calc((100% - var(--container)) / 2));   /* ほかのセクションの左端とそろえる */
-  display: grid; grid-template-columns: minmax(340px, 34%) 1fr;
+  --edge: max(24px, calc((100% - var(--container)) / 2));   /* ほかのセクションの左端 */
+  /* 304px＝ほかのセクションの「見出しの列 240px＋間 64px」。写真の左端と、下のページの本文の左端がそろう */
+  display: grid; grid-template-columns: calc(var(--edge) + 304px) minmax(0, 1fr);
   height: min(calc(100svh - var(--header-h)), 800px); min-height: 540px;
 }
-.hero-img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 30% 60%; } /* 写真のどこを中心に見せるか */
+.hero-img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 60%; } /* 写真のどこを中心に見せるか */
 .hero-text {
-  order: -1; display: flex; flex-direction: column; justify-content: space-between; align-items: center;
-  padding: 56px 24px 40px;
+  order: -1; justify-self: end; width: 304px;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+  padding: 56px 0 40px;
 }
 .hero-copy {
   writing-mode: vertical-rl;   /* 縦書き */
   font-family: var(--font-serif); font-weight: 500; white-space: nowrap;
-  font-size: clamp(28px, min(3.2vw, 5.2vh), 46px); line-height: 2; letter-spacing: 0.16em;
+  font-size: clamp(28px, min(4vw, 5.2vh), 46px); line-height: 2; letter-spacing: 0.16em;
+  margin-left: -0.5em;         /* 行間の余白のぶん左へ寄せて、文字の端をほかの見出しの左端とそろえる */
 }
 .hero-sub { text-align: start; font-size: 13px; color: var(--ink-soft); }
 
@@ -132,7 +137,7 @@ table { border-collapse: collapse; width: 100%; }
 .section-note { color: var(--ink-soft); }
 
 /* どのセクションも「左に見出し、右に中身」。左の幅をそろえて、ページを縦に貫く1本の通り芯にする */
-.split { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 64px; }
+.split { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 64px; align-items: baseline; }
 
 /* ---------- 考え方 ---------- */
 .concept .lead {
@@ -149,7 +154,8 @@ table { border-collapse: collapse; width: 100%; }
    作品集の見開きのように、大きい横長と細い縦長を組み合わせる。
    4件で1組（横長・縦長 → 縦長・横長）。5件目からは同じ並びをくり返すので、作品を足すだけでよい */
 .works { padding-top: 0; }
-.works-head { margin-bottom: 48px; align-items: baseline; }
+.works-head { margin-bottom: 48px; }
+.sample-note { margin-top: 4px; font-size: 13px; color: var(--ink-soft); }
 .works-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 72px 32px; }
 .work-card { grid-column: span 8; }
 .work-card:nth-child(4n+2), .work-card:nth-child(4n+3) { grid-column: span 4; }
@@ -158,7 +164,9 @@ table { border-collapse: collapse; width: 100%; }
 .work-card:nth-child(4n+3) img { object-position: 70% 50%; }
 .work-meta { margin-top: 18px; }
 .work-meta h3 { font-family: var(--font-serif); font-weight: 600; font-size: 22px; letter-spacing: 0.1em; line-height: 1.6; }
-.work-card a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+/* 作品名の下の細い線は「押せる」しるし（スマホにはマウスを乗せる動きがないため、いつも見せておく） */
+.work-meta h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; text-decoration-color: var(--line); transition: text-decoration-color .2s; }
+.work-card a:hover h3 { text-decoration-color: currentColor; }
 .work-meta p { font-size: 14px; color: var(--ink-soft); }
 
 /* ---------- 家づくりの流れ ---------- */
@@ -177,9 +185,10 @@ table { border-collapse: collapse; width: 100%; }
 /* ---------- 設計料 ---------- */
 .fee { border-top: 1px solid var(--line); }
 .fee-table { margin-block: 32px 20px; border-top: 1px solid var(--ink); }
-.fee-table div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.fee-table div { display: grid; grid-template-columns: 10em minmax(0, 1fr); gap: 32px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
 .fee-table dt { font-weight: 500; }
 .fee-table dd { font-family: var(--font-serif); font-weight: 500; font-size: 24px; line-height: 1.5; }
+.fee-table small { margin-right: .6em; font-family: var(--font-sans); font-weight: 400; font-size: 14px; color: var(--ink-soft); }
 .fee-note { font-size: 14px; color: var(--ink-soft); }
 
 /* ---------- 事務所案内 ----------
@@ -225,8 +234,8 @@ table { border-collapse: collapse; width: 100%; }
 /* =========================================================
    作品の詳細ページ（work-01.html など）
    ========================================================= */
-.work-hero img { width: 100%; max-height: 80vh; object-fit: cover; }
-.work-detail { padding-block: 96px 120px; }
+.work-hero img { width: 100%; max-height: min(66vh, 680px); object-fit: cover; object-position: 50% var(--focus, 50%); } /* 写真の下に作品名まで見える高さ */
+.work-detail { padding-block: 64px 120px; }
 .breadcrumb { font-size: 13px; color: var(--ink-soft); margin-bottom: 40px; }
 .breadcrumb a { text-decoration: underline; text-underline-offset: 3px; }
 .work-title { font-family: var(--font-serif); font-weight: 600; font-size: 32px; letter-spacing: 0.14em; }
@@ -236,12 +245,54 @@ table { border-collapse: collapse; width: 100%; }
 .work-spec { font-size: 14px; border-top: 1px solid var(--ink); }
 .work-spec th, .work-spec td { padding: 12px 4px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .work-spec th { width: 6.5em; font-weight: 500; color: var(--ink-soft); }
-.work-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 80px; }
+/* 断面図：図の幅は上の文章と、説明の幅は上の表とそろえる */
+.work-section { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 72px; align-items: end; margin-top: 88px; }
+.work-section svg { display: block; width: 100%; height: auto; }
+.work-section h2 { font-family: var(--font-serif); font-weight: 600; font-size: 20px; letter-spacing: 0.1em; line-height: 1.6; margin-bottom: 8px; }
+.work-section p { font-size: 15px; line-height: 1.9; color: var(--ink-soft); }
+.work-section .work-section-note { margin-top: 8px; font-size: 13px; }
+.work-section-pair { display: grid; grid-template-columns: 198fr 360fr; gap: 12px; }   /* 図が2枚のとき。数字は図の横幅の比 */
+/* 図の線と塗り。色は :root から取るので、サイトの色を変えると図の色も変わる */
+.sec-cut { fill: var(--ink); }                              /* 切った面 */
+.sec-line, .sec-thin, .sec-ground, .sec-lit, .sec-gaze, .sec-flow path { fill: none; stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.sec-ground { stroke-width: 1.5; }
+.sec-thin { stroke: var(--figure); }                        /* 奥に見えるもの */
+.sec-thin * { vector-effect: non-scaling-stroke; }
+.sec-white { fill: var(--bg); }
+.sec-person, .sec-back, .sec-dot { fill: var(--figure); }
+.sec-limb { fill: none; stroke: var(--figure); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.sec-flow path { stroke: var(--accent); stroke-width: 2; }  /* 目に見えないもの（空気・光・風・視線） */
+.sec-arrow { fill: var(--accent); }
+.sec-lit { stroke: var(--accent); stroke-width: 3; }
+.sec-tint-1, .sec-tint-2, .sec-tint-3 { fill: var(--accent); fill-opacity: .24; }
+.sec-tint-2 { fill-opacity: .16; }
+.sec-tint-3 { fill-opacity: .09; }
+.sec-room { fill: var(--dark); }                            /* 夜の店内 */
+.sec-pool { fill: #eaf1f1; }
+.sec-board, .sec-shade { fill: var(--on-dark); }
+.sec-on { stroke: #9fbabd; }
+.sec-gaze { stroke: var(--on-dark); stroke-width: 2; }
+.sec-gaze, .sec-flow .sec-dash { stroke-dasharray: 5 4; }
+.sec-text { font-size: 10.5px; letter-spacing: 0; fill: var(--ink); }
+.sec-text-on { fill: var(--on-dark); }
+.sec-mid { text-anchor: middle; }
+.sec-end { text-anchor: end; }
+
+.work-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 88px; }
 .work-gallery figcaption { font-size: 13px; color: var(--ink-soft); margin-top: 8px; }
 /* 写真が1枚だけのときは横幅いっぱいに、横長に切り取って見せる */
 .work-gallery figure:only-child { grid-column: 1 / -1; }
-.work-gallery figure:only-child img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.back-link { display: inline-block; margin-top: 80px; padding: 14px 32px; border: 1px solid var(--ink); font-size: 14px; transition: background .2s, color .2s; }
+.work-gallery figure:only-child img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 60%; }
+
+/* 前後の作品：左右の端に写真、内側に名前 */
+.work-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 96px; padding-top: 40px; border-top: 1px solid var(--line); }
+.work-nav a { display: flex; align-items: center; gap: 24px; font-family: var(--font-serif); font-weight: 600; font-size: 18px; letter-spacing: 0.1em; line-height: 1.6; }
+.work-nav a:last-child { flex-direction: row-reverse; text-align: right; }
+.work-nav img { width: 180px; aspect-ratio: 3 / 2; object-fit: cover; }
+.work-nav-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; text-decoration-color: var(--line); transition: text-decoration-color .2s; }
+.work-nav a:hover .work-nav-name { text-decoration-color: currentColor; }
+.work-nav-label { display: block; margin-bottom: 4px; font-family: var(--font-sans); font-weight: 400; font-size: 13px; color: var(--ink-soft); }
+.back-link { display: inline-block; margin-top: 56px; padding: 14px 32px; border: 1px solid var(--ink); font-size: 14px; transition: background .2s, color .2s; }
 .back-link:hover { background: var(--ink); color: var(--bg); }
 
 /* =========================================================
@@ -256,7 +307,7 @@ table { border-collapse: collapse; width: 100%; }
 .sample-bar a { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .sample-bar a:hover { text-decoration: none; }
 .sample-bar a:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
-@media (max-width: 768px) { .sample-bar { font-size: 12px; gap: 2px 12px; } .sample-bar-note { display: none; } }
+@media (max-width: 768px) { .sample-bar { font-size: 12px; gap: 2px 12px; } .sample-bar-lead { display: none; } } /* スマホでは「サンプル（すべて架空）」だけを残す */
 
 @media (max-width: 960px) {
   .section { padding-block: 88px; }
@@ -269,6 +320,7 @@ table { border-collapse: collapse; width: 100%; }
   .office-photo { margin-inline: calc((100vw - min(100vw - 48px, var(--container))) / -2); }
   .office-photo img { height: 60vw; max-height: 480px; }
   .work-detail-inner { grid-template-columns: 1fr; gap: 48px; }
+  .work-section { grid-template-columns: 1fr; gap: 24px; margin-top: 72px; }
 
   /* スマホ・タブレット用メニュー */
   .menu-toggle {
@@ -303,25 +355,43 @@ table { border-collapse: collapse; width: 100%; }
   /* スマホ：上に写真、下に縦書き。1画面に両方おさまる高さにする */
   .hero { grid-template-columns: 1fr; height: auto; min-height: 0; }
   .hero-img { height: 42svh; min-height: 260px; }
-  .hero-text { order: 0; flex-direction: row-reverse; align-items: flex-end; gap: 24px; padding: 32px 24px 0; }
-  .hero-copy { font-size: 24px; line-height: 1.9; letter-spacing: 0.1em; }
+  .hero-text { order: 0; justify-self: stretch; width: auto; flex-direction: row-reverse; align-items: flex-end; gap: 24px; padding: 32px 24px 0; }
+  .hero-copy { font-size: 24px; line-height: 1.9; letter-spacing: 0.1em; margin-left: 0; }
   .hero-sub { line-height: 1.8; }
 
   .concept-points { gap: 24px; margin-top: 48px; }
   .concept-points li { grid-template-columns: 1fr; gap: 4px; }
-  .works-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .work-card:nth-child(n) { grid-column: 1 / -1; }
-  .work-card img { height: auto; aspect-ratio: 3 / 2; }
-  .work-card:nth-child(4n+2) img, .work-card:nth-child(4n+3) img { aspect-ratio: 4 / 5; }
-  .work-card:first-child img { width: calc(100% + 48px); max-width: none; margin-inline: -24px; }
-  .fee-table dd { font-size: 20px; }
   .news-list li { flex-direction: column; gap: 0; }
   .office-table th { width: 6em; }
   .contact-btn { min-width: 0; width: 100%; padding-inline: 16px; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
 
   .work-title { font-size: 24px; }
-  .work-gallery { grid-template-columns: 1fr; margin-top: 56px; }
+}
+
+/* =========================================================
+   700px以下：作品の写真を1列にする（それより広いタブレットは、横長と縦長を並べたまま）
+   ========================================================= */
+@media (max-width: 700px) {
+  .works-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .work-card:nth-child(n) { grid-column: 1 / -1; }
+  .work-card img { height: auto; aspect-ratio: 3 / 2; }
+  .work-card:nth-child(4n+2) img, .work-card:nth-child(4n+3) img { aspect-ratio: 4 / 5; }
+  .work-card:first-child img { width: calc(100% + 48px); max-width: none; margin-inline: -24px; }
+
+  .fee-table div { grid-template-columns: 1fr auto; gap: 16px; }
+  .fee-table dd { font-size: 20px; }
+  .fee-table small { font-size: 13px; }
+
+  .work-section, .work-gallery { margin-top: 56px; }
+  .work-section-pair, .work-gallery { grid-template-columns: 1fr; }
+  .sec-text { font-size: 19px; }                      /* 図が縮むぶん、図の中の文字を大きくする */
+  .work-section-pair .sec-text { font-size: 9px; }    /* 2枚の図は1枚ずつ大きく見せるので、そのまま */
+
+  .work-nav { gap: 16px; margin-top: 72px; padding-top: 32px; }
+  .work-nav a, .work-nav a:last-child { flex-direction: column; align-items: flex-start; gap: 12px; font-size: 16px; text-align: left; }
+  .work-nav img { width: 100%; }
+  .back-link { display: block; margin-top: 40px; text-align: center; }
 }
 
 /* スマートフォン用：画面の下の相談ボタン（768px 以下だけ表示） */
