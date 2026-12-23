@@ -87,6 +87,7 @@
 
         <!-- 構造図（床伏図）をモチーフにしたSVG。柱・梁が順に描かれる。
              縮尺をそろえて描いている（168目盛り＝6,000mm）。柱C1は600角で、プロフィールの柱断面図と同じ。
+             通りの番号は、平面図の左下を起点に、X は左から右、Y は下から上へ付ける。
              斜めの線1本は床（スラブ）の範囲、×は床のない吹き抜けを表す、図面の決まりごと -->
         <figure class="hero-drawing" aria-hidden="true">
           <svg viewBox="0 0 450 450" xmlns="http://www.w3.org/2000/svg">
@@ -102,9 +103,9 @@
               <circle cx="62" cy="15" r="11"/><text x="62" y="19">X1</text>
               <circle cx="230" cy="15" r="11"/><text x="230" y="19">X2</text>
               <circle cx="398" cy="15" r="11"/><text x="398" y="19">X3</text>
-              <circle cx="15" cy="62" r="11"/><text x="15" y="66">Y1</text>
+              <circle cx="15" cy="62" r="11"/><text x="15" y="66">Y3</text>
               <circle cx="15" cy="230" r="11"/><text x="15" y="234">Y2</text>
-              <circle cx="15" cy="398" r="11"/><text x="15" y="402">Y3</text>
+              <circle cx="15" cy="398" r="11"/><text x="15" y="402">Y1</text>
             </g>
             <g class="beam">
               <path pathLength="1" d="M62 57H398M62 67H398"/>
@@ -149,7 +150,7 @@
               <text transform="translate(426.500 146) rotate(-90)">6,000</text><text transform="translate(426.500 314) rotate(-90)">6,000</text><text transform="translate(442.500 230) rotate(-90)">12,000</text>
             </g>
           </svg>
-          <figcaption><span>2階 床伏図　S=1:100</span><span class="drawing-note">特記なき柱は<wbr>C1とする</span></figcaption>
+          <figcaption><span>2階 床伏図　単位：mm</span><span class="drawing-note">特記なき柱は<wbr>C1とする</span></figcaption>
         </figure>
       </div>
     </section>
@@ -210,8 +211,8 @@
           <figure class="rewrite-card rewrite-card--after">
             <figcaption class="rewrite-label">建築が<wbr>わかる<wbr>書き方</figcaption>
             <blockquote>
-              <p>耐震等級3は、<wbr>建築基準法が<wbr>求める<wbr>最低限の<wbr>強さ<wbr><span class="nb">（等級1）</span>の<strong>1.5倍</strong>の<wbr>地震の<wbr>力に<wbr>耐えられる<wbr>ことを<wbr>示す、<wbr>いちばん上の<wbr>等級です。</p>
-              <p>当社では、<wbr>簡易な<wbr>壁の<wbr>量の<wbr>計算ではなく、<wbr>柱や<wbr>梁の<wbr>一本一本に<wbr>かかる<wbr>力を<wbr>確かめる<strong><span class="nb">「許容応力度計算」</span></strong>で、<wbr>全棟の<wbr>等級3を<wbr>確認しています。</p>
+              <p>耐震等級3は、<wbr>建築基準法が<wbr>想定する<wbr>大地震<wbr><span class="nb">（数百年に一度程度）</span>の<strong>1.5倍</strong>の<wbr>力を<wbr>受けても、<wbr>倒壊・崩壊しない<wbr>強さを<wbr>示す、<wbr>いちばん上の<wbr>等級です。</p>
+              <p>当社では、<wbr>簡易な<wbr>壁の<wbr>量の<wbr>計算ではなく、<wbr>柱や<wbr>梁の<wbr>一本一本が、<wbr>かかる<wbr>力に<wbr>耐えられるかを<wbr>確かめる<strong><span class="nb">「許容応力度計算」</span></strong>で、<wbr>全棟の<wbr>等級3を<wbr>確認しています。</p>
             </blockquote>
             <!-- 等級ごとの強さの図。棒の長さは --v の数字（倍率）から自動で決まる -->
             <figure class="grade">
@@ -281,7 +282,7 @@
                 <!-- マウスを乗せると、サイト全体がゆっくり下へ流れる画像（飾りなので読み上げない） -->
                 <picture>
                   <source srcset="images/works-komuten-full.webp" type="image/webp">
-                  <img class="work-scroll" src="images/works-komuten-full.jpg" width="800" height="4328" loading="lazy" alt="" aria-hidden="true">
+                  <img class="work-scroll" src="images/works-komuten-full.jpg" width="800" height="4344" loading="lazy" alt="" aria-hidden="true">
                 </picture>
               </div>
               <div class="work-body">
@@ -459,10 +460,10 @@
               <rect class="rc-concrete" x="30" y="20" width="180" height="180"/>
               <rect class="rc-hoop" x="46" y="36" width="148" height="148" rx="6" pathLength="1"/>
               <g class="rc-bar">
-                <circle cx="58" cy="48" r="7" style="--d:0"/><circle cx="101" cy="48" r="7" style="--d:1"/><circle cx="139" cy="48" r="7" style="--d:2"/><circle cx="182" cy="48" r="7" style="--d:3"/>
-                <circle cx="58" cy="172" r="7" style="--d:4"/><circle cx="101" cy="172" r="7" style="--d:5"/><circle cx="139" cy="172" r="7" style="--d:6"/><circle cx="182" cy="172" r="7" style="--d:7"/>
-                <circle cx="58" cy="91" r="7" style="--d:8"/><circle cx="58" cy="129" r="7" style="--d:9"/>
-                <circle cx="182" cy="91" r="7" style="--d:10"/><circle cx="182" cy="129" r="7" style="--d:11"/>
+                <circle cx="58" cy="48" r="7" style="--d:0"/><circle cx="99.3" cy="48" r="7" style="--d:1"/><circle cx="140.7" cy="48" r="7" style="--d:2"/><circle cx="182" cy="48" r="7" style="--d:3"/>
+                <circle cx="58" cy="172" r="7" style="--d:4"/><circle cx="99.3" cy="172" r="7" style="--d:5"/><circle cx="140.7" cy="172" r="7" style="--d:6"/><circle cx="182" cy="172" r="7" style="--d:7"/>
+                <circle cx="58" cy="89.3" r="7" style="--d:8"/><circle cx="58" cy="130.7" r="7" style="--d:9"/>
+                <circle cx="182" cy="89.3" r="7" style="--d:10"/><circle cx="182" cy="130.7" r="7" style="--d:11"/>
               </g>
               <g class="rc-dim">
                 <line x1="30" y1="222" x2="210" y2="222"/>
@@ -483,7 +484,7 @@
             <dl class="profile-data">
               <div><dt>専門</dt><dd>建築構造・RC造<wbr><span class="nb">（大学院修了）</span></dd></div>
               <div><dt>資格</dt><dd>一級建築士の<wbr>取得に<wbr>向けて<wbr>勉強中</dd></div>
-              <div><dt>できる<wbr>こと</dt><dd>HTML・CSSでの<wbr>サイト制作、<wbr>構造図・設計図の<wbr>読み取り、<wbr>性能や<wbr>構造の<wbr>解説文の<wbr>作成</dd></div>
+              <div><dt>できる<wbr>こと</dt><dd>HTML・CSSでの<wbr>サイト制作、<wbr>意匠図・構造図の<wbr>読み取り、<wbr>性能や<wbr>構造の<wbr>解説文の<wbr>作成</dd></div>
               <div><dt>対応地域</dt><dd>オンラインの<wbr>打ち合わせで<wbr>全国対応</dd></div>
             </dl>
           </div>

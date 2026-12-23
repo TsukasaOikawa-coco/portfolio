@@ -179,6 +179,7 @@ table { border-collapse: collapse; width: 100%; }
 .sd-line { stroke: var(--ink); stroke-width: 2; fill: none; }
 .sd-base { fill: #a3b1a7; }
 .sd-insul { fill: none; stroke: var(--wood); stroke-width: 15; stroke-linejoin: miter; }
+.sd-insul-floor { stroke-width: 12; }
 .sd-frame { fill: none; stroke: var(--accent); stroke-width: 9; stroke-linejoin: miter; }
 .sd-brace { fill: none; stroke: var(--accent); stroke-width: 5; }
 .sd-roof { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linejoin: miter; }
