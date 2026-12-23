@@ -123,28 +123,29 @@
             <svg viewBox="0 0 680 500" role="img" aria-labelledby="sd-title">
               <title id="sd-title">2階建ての木の家を縦に切った断面図。柱・梁・筋かい、断熱材、基礎の位置を示している</title>
               <!-- 庭の木 -->
-              <path class="sd-leaf" d="M62 412V330M62 340c-34 0-46-30-34-54c-8-34 16-62 36-70c22 10 42 38 32 72c10 26-4 52-34 52z"/>
-              <path class="sd-soft" d="M62 412V270"/>
+              <path class="sd-leaf" d="M62 340c-34 0-46-30-34-54c-8-34 16-62 36-70c22 10 42 38 32 72c10 26-4 52-34 52z"/>
+              <path class="sd-soft" d="M62 414V270"/>
               <!-- 地面 -->
-              <rect class="sd-ground" x="0" y="412" width="680" height="88"/>
-              <path class="sd-line" d="M0 412H150M510 412H680"/>
+              <rect class="sd-ground" x="0" y="414" width="680" height="86"/>
+              <path class="sd-line" d="M0 414H150M510 414H680"/>
               <!-- 基礎：底の板（底盤）から、柱の下に立ち上がりがのびる「ベタ基礎」 -->
               <path class="sd-base" d="M150 392h20v20h150v-20h20v20h150v-20h20v50h-28l-10-12H188l-10 12h-28z"/>
-              <!-- 断熱材・屋根・柱と梁・筋かい -->
-              <path class="sd-insul" d="M173 378V196L330 96L487 196V378Z"/>
-              <path class="sd-roof" d="M104 226L330 74L556 226"/>
-              <path class="sd-frame" d="M160 392V200M500 392V200M330 392V96M155 388H505M160 292H500M180 196H480"/>
-              <path class="sd-brace" d="M334 384L496 298M334 298L496 384"/>
+              <!-- 断熱材（柱の外側と屋根をくるみ、1階は床の下に入れる）・屋根・柱と梁・筋かい（柱と柱の間、幅は1間＝約1.8m）。30mm＝1目盛り -->
+              <path class="sd-insul" d="M147 392.5V188.4L330 65.3L513 188.4V392.5"/>
+              <path class="sd-insul sd-insul-floor" d="M170 399H320M340 399H490"/>
+              <path class="sd-roof" d="M104 201L330 49L556 201"/>
+              <path class="sd-frame" d="M160 392V196H500V392M330 392V76M439 392V292M155 388H505M160 292H500"/>
+              <path class="sd-brace" d="M443 384L496 296M443 296L496 384"/>
               <!-- 家具と人 -->
-              <path class="sd-soft" d="M196 356h62M204 356v26M250 356v26M400 276h70v10M400 276v10M400 264h16"/>
+              <path class="sd-soft" d="M196 360h56M203 360v22M245 360v22M400 276h70v10M400 276v10M400 264h16"/>
               <g class="sd-people">
-                <circle cx="284" cy="318" r="9"/><path d="M273 382v-28c-3-24 25-24 22 0v28h-8v-24h-6v24z"/>
-                <circle cx="222" cy="334" r="7"/><path d="M213 354c0-14 18-14 18 0z"/>
-                <circle cx="240" cy="222" r="9"/><path d="M229 286v-28c-3-24 25-24 22 0v28h-8v-24h-6v24z"/>
+                <circle cx="284" cy="334" r="6.8"/><path d="M275.8 383v-21c-2.3-18 18.7-18 16.4 0v21h-6v-18h-4.4v18z"/>
+                <circle cx="224" cy="343" r="5.3"/><path d="M217.2 358c0-10.5 13.6-10.5 13.6 0z"/>
+                <circle cx="240" cy="238" r="6.8"/><path d="M231.8 287v-21c-2.3-18 18.7-18 16.4 0v21h-6v-18h-4.4v18z"/>
               </g>
               <!-- 引き出し線と文字。番号は、右の説明（1〜3）の番号とそろえる -->
-              <g class="sd-lead"><path d="M462 316L552 330"/><path d="M426 158L534 110"/><path d="M212 196L150 128"/><path d="M226 422L212 456"/></g>
-              <g class="sd-dot"><circle cx="462" cy="316" r="4"/><circle cx="426" cy="158" r="4"/><circle cx="212" cy="196" r="4"/><circle cx="226" cy="422" r="4"/></g>
+              <g class="sd-lead"><path d="M479 325L552 331"/><path d="M426 130L534 106"/><path d="M212 196L150 128"/><path d="M226 422L212 456"/></g>
+              <g class="sd-dot"><circle cx="479" cy="325" r="4"/><circle cx="426" cy="130" r="4"/><circle cx="212" cy="196" r="4"/><circle cx="226" cy="422" r="4"/></g>
               <g class="sd-label"><text x="592" y="339">筋かい</text><text x="574" y="112">断熱材</text><text x="96" y="118">杉の梁</text><text x="190" y="480">鉄筋コンクリートの基礎</text></g>
               <g class="sd-no"><circle cx="569" cy="331" r="17"/><circle cx="551" cy="104" r="17"/><circle cx="73" cy="110" r="17"/><text x="569" y="338.5">1</text><text x="551" y="111.5">2</text><text x="73" y="117.5">3</text></g>
             </svg>
@@ -155,12 +156,12 @@
             <li class="strength-item">
               <span class="strength-no">1</span>
               <h3><span class="strength-value">耐震等級3</span>全棟で<wbr>構造計算を<wbr>しています</h3>
-              <p>木造2階建てでは省略される<wbr>ことも多い許容応力度計算を、すべての家で行っています。柱や梁の太さ、壁の配置を数字で確かめ、地震に強い家を設計します。</p>
+              <p>一般的な木造2階建てには義務づけられていない許容応力度計算を、すべての家で行います。柱や梁の太さ、壁の配置を数字で確かめ、地震に強い家を設計します。</p>
             </li>
             <li class="strength-item">
               <span class="strength-no">2</span>
               <h3><span class="strength-value">断熱等級6、<wbr>C値 0.5</span>夏涼しく、<wbr>冬あたたかい<wbr>家です</h3>
-              <p>断熱の性能はUA値0.46以下が標準です。すき間の少なさを示すC値は、完成前に全棟で測ります。少ない冷暖房で家じゅうの温度差が小さくなり、光熱費も抑えられます。</p>
+              <p>熱の逃げやすさを示すUA値は0.46以下が標準です。すき間の量を示すC値は、完成前に全棟で測ります。どちらも、数字が小さいほど高性能です。少ない冷暖房で家じゅうの温度差が小さくなり、光熱費も抑えられます。</p>
             </li>
             <li class="strength-item">
               <span class="strength-no">3</span>
@@ -334,7 +335,7 @@
         <ul class="after-list">
           <li><span class="after-term">半年・<wbr>1年・<wbr>2年</span><span>無料の<wbr>定期点検</span></li>
           <li><span class="after-term">5年・10年</span><span>無料の<wbr>定期点検<wbr><span class="nb">（床下・屋根まで確認）</span></span></li>
-          <li><span class="after-term">10年</span><span>構造と<wbr>雨もりの<wbr>瑕疵保険<wbr><span class="nb">（法律で定められた保証）</span></span></li>
+          <li><span class="after-term">10年</span><span>構造と<wbr>雨もりの<wbr>保証<wbr><span class="nb">（法律上の<wbr>義務。<wbr>瑕疵保険に<wbr>加入）</span></span></li>
           <li><span class="after-term">最長30年</span><span>点検と<wbr>メンテナンスを<wbr>続けた<wbr>場合の<wbr>延長保証</span></li>
         </ul>
       </div>
