@@ -1,6 +1,6 @@
 /* =========================================================
    及川 司 ポートフォリオ
-   打ち放しコンクリートの灰色と、青焼き図面の青。
+   白い紙に、墨と青焼き図面の青。
    構造図（伏図・配筋図）を唯一の装飾モチーフにする。
    ========================================================= */
 
@@ -53,8 +53,11 @@ figcaption, td, th { word-break: keep-all; overflow-wrap: anywhere; }
 /* かっこ（）「」で囲んだ語句は、途中で改行しない（2026-12-20 本人の依頼）。行に入りきらないほど長いときだけ中で折る */
 .nb { display: inline-block; max-width: 100%; }
 p { word-break: normal; line-break: strict; overflow-wrap: anywhere; text-align: justify; }
-.contact p, .sample-bar p, .center p { text-align: inherit; } /* 中央ぞろえの欄はそのまま */
+.contact p { text-align: inherit; } /* 中央ぞろえの欄はそのまま */
 p, li, dd { text-wrap: pretty; }
+/* （）「」を含む段落は左ぞろえにする。両端そろえのままだと、かっこの手前の行の文字の間が大きく広がるため */
+p:has(.nb) { text-align: start; text-wrap: wrap; }
+.contact p:has(.nb) { text-align: inherit; }
 a, button, summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: none; }
@@ -172,25 +175,27 @@ picture { display: block; }
 .btn-cta { background: var(--cta); color: #fff; border-color: var(--cta); }
 .btn-cta:hover { background: var(--cta-hover); border-color: var(--cta-hover); }
 
-/* ---------- Hero ---------- */
-.hero {
-  padding: 96px 0 120px;
-}
-
+/* ---------- Hero ----------
+   床伏図を画面の右端まで広げ、図面の上に言葉が載っている1枚の紙のように見せる */
+.hero { overflow: hidden; border-bottom: 1px solid var(--line); }
 .hero-inner {
+  --edge: max(24px, calc((100vw - var(--container)) / 2));
   display: grid;
-  grid-template-columns: 1fr minmax(0, 440px);
-  gap: 64px;
+  grid-template-columns: minmax(0, 40em) minmax(0, 1fr);
+  gap: 48px;
   align-items: center;
+  min-height: min(calc(100svh - var(--header-h)), 780px);
+  padding-left: var(--edge);
 }
-
+.hero-text { padding-block: 64px; }
 .hero-title {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: clamp(30px, 4vw, 56px);
+  font-size: clamp(30px, 4.2vw, 60px);
   text-wrap: wrap;
-  line-height: 1.45;
-  letter-spacing: 0.04em;
+  white-space: nowrap;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
   margin-bottom: 32px;
 }
 
@@ -207,18 +212,15 @@ picture { display: block; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; }
 
 /* 図面（床伏図） */
-.hero-drawing {
-  padding: 0;
-}
-.hero-drawing svg { width: 100%; height: auto; overflow: visible; }
+.hero-drawing { align-self: stretch; position: relative; min-height: 520px; }
+.hero-drawing svg { position: absolute; inset: 24px auto auto 0; width: max(112%, 540px); height: calc(100% - 72px); overflow: visible; }
 .hero-drawing figcaption {
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  position: absolute; right: 24px; bottom: 16px;
+  padding: 4px 10px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
   color: var(--ink-soft);
-  border-top: 1px solid var(--line);
-  margin-top: 16px;
-  padding-top: 10px;
-  text-align: right;
+  background: var(--paper);
 }
 
 .hero-drawing .grid line { stroke: var(--accent); stroke-width: .6; stroke-dasharray: 12 3 2 3; opacity: .6; }
@@ -239,8 +241,8 @@ picture { display: block; }
   animation-delay: calc(var(--d) * 70ms + 200ms);
 }
 .hero-drawing .beam path {
-  stroke-dasharray: 600;
-  stroke-dashoffset: 600;
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
   animation: beam-in 1.4s ease forwards 1s;
 }
 .hero-drawing .member-label,
@@ -265,7 +267,7 @@ picture { display: block; }
 }
 .section-lead { color: var(--ink-soft); max-width: 50em; margin-bottom: 64px; }
 .section-lead.has-note { margin-bottom: 16px; }
-.works-note { font-size: 14px; color: var(--ink-soft); margin-bottom: 56px; padding-left: 12px; border-left: 2px solid var(--accent); }
+.works-note { font-size: 14px; color: var(--ink-soft); margin-bottom: 64px; }
 
 /* ---------- 強み ---------- */
 .strengths { border-top: 1px solid var(--line); }
@@ -283,78 +285,52 @@ picture { display: block; }
   line-height: 1.6;
 }
 .strength p { font-size: 16px; color: var(--ink-soft); }
-.strength .strength-merit {
-  margin-top: 14px;
-  padding-left: 14px;
-  border-left: 2px solid var(--accent);
-  color: var(--ink);
-  font-weight: 500;
-}
+.strength .strength-merit { margin-top: 12px; color: var(--ink); font-weight: 700; }
 
-/* ---------- 料金 ---------- */
-.plans {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  align-items: stretch;   /* 2つのプランの高さをそろえる */
-}
-/* 保守：2つのプランの下に横長で。左に名前と金額、右に内容 */
-.plan--support {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 0 56px;
-  align-items: center;
-}
-.plan--support .plan-price { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-.plan {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  padding: 36px 32px;
-  position: relative;
-}
-.plan-featured {
-  background: var(--sheet);
-  border: 2px solid var(--accent);
-}
-.plan-name { font-family: var(--font-serif); font-weight: 600; font-size: 21px; margin-bottom: 4px; }
-.plan-target { font-size: 14px; color: var(--ink-soft); }
+/* ---------- 料金（比較表） ---------- */
+.plan-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.plan-table thead td { width: 9em; }
+.plan-table th, .plan-table td { text-align: left; vertical-align: top; font-weight: 400; }
+.plan-table thead th { padding: 0 32px 32px 0; }
+.plan-table thead th + th { padding-left: 32px; padding-right: 0; }
+.plan-table thead tr { border-bottom: 2px solid var(--ink); }
+.plan-table tbody tr { border-bottom: 1px solid var(--line); }
+.plan-table tbody th, .plan-table tbody td { padding: 15px 0; font-size: 15px; line-height: 1.7; }
+.plan-table tbody th { color: var(--accent); font-weight: 500; }
+.plan-table tbody td { padding-right: 32px; }
+.plan-table tbody td + td { padding-left: 32px; padding-right: 0; }
+.plan-name { display: block; font-family: var(--font-serif); font-weight: 600; font-size: 22px; }
+.plan-target { display: block; font-size: 14px; color: var(--ink-soft); }
 .plan-price {
-  font-size: 40px;
+  display: block;
+  font-size: 64px;
   font-weight: 500;
-  line-height: 1;
-  letter-spacing: .02em;
-  margin: 24px 0;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--line);
+  line-height: 1.1;
+  letter-spacing: 0;
+  margin: 8px 0 16px;
   font-variant-numeric: tabular-nums;
 }
-.plan-price span { font-size: 15px; margin-left: 4px; letter-spacing: .04em; }
-.plan-list li {
-  font-size: 15px;
-  line-height: 1.7;
-  padding-left: 20px;
-  position: relative;
-  margin-bottom: 10px;
+.plan-price > span { font-size: 16px; margin-left: 6px; letter-spacing: .04em; }
+
+/* 保守：比較表の下に。左に名前と金額、右に内容 */
+.support {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px 56px;
+  align-items: start;
+  margin-top: 72px;
 }
-.plan-list li::before {
-  content: "";
-  position: absolute;
-  left: 0; top: .8em;
-  width: 10px; height: 1px;
-  background: var(--accent);
-}
-/* 各プランの中身（同じ項目を同じ順で並べ、比べやすくする） */
+.support .plan-price { font-size: 44px; margin-bottom: 0; }
+.plan-spec { border-top: 1px solid var(--line); }
 .plan-spec div {
   display: grid;
   grid-template-columns: 6.5em 1fr;
   gap: 8px;
-  padding: 9px 0;
+  padding: 13px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.7;
 }
-.plan-spec div:last-child { border-bottom: none; }
 .plan-spec dt { color: var(--accent); font-weight: 500; }
 
 /* 追加料金・別途かかる費用 */
@@ -362,9 +338,7 @@ picture { display: block; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px 56px;
-  margin-top: 48px;
-  padding-top: 32px;
-  border-top: 1px solid var(--line);
+  margin-top: 64px;
   font-size: 14px;
   color: var(--ink-soft);
 }
@@ -388,46 +362,34 @@ picture { display: block; }
 .cta-inline .btn { flex-shrink: 0; }
 
 /* ---------- 制作実績 ---------- */
-.works-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 56px 40px;
-}
-.works-grid .work:not(.work--compact) .work-thumb { aspect-ratio: 16 / 10; object-position: center; }
-.works-grid .work:not(.work--compact) h3 { font-size: 20px; }
-/* このサイト自身の実績は、横長の小さなカードにする */
-.work--compact { grid-column: 1 / -1; }
-.work--compact .work-link { display: grid; grid-template-columns: 240px 1fr; gap: 32px; align-items: center; }
-.work--compact .work-thumb { margin-bottom: 0; }
+/* 1作品＝1段。大きな画像と説明を横に並べ、2つ目は左右を入れかえる */
+.works-grid { display: grid; gap: 88px; }
+.work { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 1fr auto auto 1fr; gap: 0 32px; }
+.work-link { display: contents; }
+.work-media { grid-column: 1 / span 8; grid-row: 1 / -1; }
+.work-body { grid-column: 9 / -1; grid-row: 2; }
+.work-sub-link { grid-column: 9 / -1; grid-row: 3; }
+.work:nth-child(even) .work-media { grid-column: 5 / -1; }
+.work:nth-child(even) .work-body, .work:nth-child(even) .work-sub-link { grid-column: 1 / span 4; }
 .work-thumb {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
-  object-position: top;
   border: 1px solid var(--line);
-  margin-bottom: 20px;
   background: var(--sheet);
+  transition: border-color .2s;
 }
-.work-link .work-thumb { transition: border-color .2s; }
 .work-link:hover .work-thumb { border-color: var(--ink); }
-.work-link:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
-.work-thumb--empty {
-  display: grid;
-  place-items: center;
-  border-style: dashed;
-  background: transparent;
-}
-.work-thumb--empty span { font-size: 14px; color: var(--ink-soft); letter-spacing: .2em; }
+.work-link:hover h3 { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.works-self { margin-top: 64px; font-size: 15px; color: var(--ink-soft); }
 .work-cat { font-size: 13px; color: var(--accent); margin-bottom: 4px; }
-.work h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; line-height: 1.6; }
-.work-body p:last-child { font-size: 14px; color: var(--ink-soft); }
-.work-facts { margin: 4px 0 14px; font-size: 14px; border-top: 1px solid var(--line); }
+.work h3 { font-family: var(--font-serif); font-size: 26px; font-weight: 600; margin-bottom: 16px; line-height: 1.5; }
+.work-facts { margin: 0 0 24px; font-size: 14px; border-top: 1px solid var(--line); }
 .work-facts div { display: grid; grid-template-columns: 3.5em 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .work-facts dt { color: var(--accent); font-weight: 500; }
 .work-facts dd { color: var(--ink-soft); }
-.work-body .work-more { font-size: 14px; color: var(--ink); font-weight: 500; }
-.work-more::after { content: " →"; }
-.work-sub-link { margin-top: 6px; font-size: 14px; }
+.work-body .work-more { display: inline-block; font-size: 15px; color: var(--ink); font-weight: 700; border-bottom: 1px solid var(--ink); }
+.work-sub-link { margin-top: 12px; font-size: 14px; }
 .work-sub-link a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
 .work-sub-link a:hover { color: var(--accent); }
 
@@ -438,9 +400,12 @@ picture { display: block; }
 .rewrite-label { font-size: 14px; font-weight: 700; color: var(--ink-soft); margin-bottom: 16px; }
 .rewrite-card--after .rewrite-label { color: var(--accent); }
 .rewrite-card blockquote { margin: 0 0 28px; font-family: var(--font-serif); font-weight: 600; font-size: 17px; line-height: 1.9; }
-.rewrite-card blockquote p + p { margin-top: 12px; }
-.rewrite-card blockquote strong { color: var(--accent); font-weight: 600; }
+.rewrite-card blockquote p { text-wrap: pretty; }
+.rewrite-card blockquote p + p { margin-top: 20px; }
+.rewrite-card blockquote strong { white-space: nowrap; color: var(--accent); font-weight: 600; }
+.rewrite-card:not(.rewrite-card--after) { border: 0; padding-block: 0 8px; }
 .rewrite-card:not(.rewrite-card--after) blockquote { color: var(--ink-soft); }
+.rewrite-card--after blockquote { font-size: clamp(18px, 1.9vw, 24px); }
 .rewrite-notes { list-style: none; margin: 0; padding: 20px 0 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
 .rewrite-notes li { position: relative; padding-left: 1.4em; }
 .rewrite-notes li + li { margin-top: 6px; }
@@ -448,7 +413,7 @@ picture { display: block; }
 .rewrite-card--after .rewrite-notes li::before { content: "○"; color: var(--accent); }
 /* PC：左に文章、右にポイント（カードは上下に「前→後」で並べる） */
 @media (min-width: 961px) {
-  .rewrite-card { display: grid; grid-template-columns: minmax(0, 1fr) 20em; column-gap: 48px; align-items: start; }
+  .rewrite-card { display: grid; grid-template-columns: minmax(0, 1fr) 18em; column-gap: 48px; align-items: start; }
   .rewrite-label { grid-column: 1 / -1; }
   .rewrite-card blockquote { margin: 0; }
   .rewrite-notes { padding: 4px 0 4px 28px; border-top: 0; border-left: 1px solid var(--line); }
@@ -516,11 +481,11 @@ picture { display: block; }
 }
 .flow-step p { font-size: 15px; color: var(--ink-soft); }
 .flow-step .flow-you { font-size: 14px; color: var(--ink); }
-.flow-you span { margin-right: 12px; font-size: 13px; font-weight: 700; color: var(--accent); }
+.flow-step p.flow-you { text-align: start; }
+.flow-you > span:first-child { margin-right: 12px; font-size: 13px; font-weight: 700; color: var(--accent); }
 
 /* 制作実績：画像の入れ物。マウスを乗せたときに流れる全体画像を重ねる */
-.work-media { position: relative; margin-bottom: 20px; }
-.work-media .work-thumb { margin-bottom: 0; }
+.work-media { position: relative; }
 .work-scroll {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
@@ -543,22 +508,21 @@ picture { display: block; }
 .js .is-visible .reveal { clip-path: inset(0 0 0 0); }
 
 /* ---------- プロフィール ---------- */
+#profile .section-title { margin-bottom: 56px; }
 .profile-body {
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 340px minmax(0, 1fr);
   gap: 64px;
   align-items: start;
 }
 .profile-figure {
-  background: var(--sheet);
-  border: 1px solid var(--line);
-  padding: 20px 20px 12px;
+  margin: 0;
 }
 .profile-figure svg { width: 100%; height: auto; }
 .profile-figure figcaption {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--ink-soft);
-  letter-spacing: .06em;
+  letter-spacing: .04em;
   border-top: 1px solid var(--line);
   padding-top: 8px;
   margin-top: 8px;
@@ -748,7 +712,7 @@ picture { display: block; }
 .case-structure strong { display: block; color: var(--ink); font-weight: 700; }
 .case-block:last-of-type { border-bottom: none; }
 .case-points li + li { margin-top: 28px; }
-.case-points h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; padding-left: 14px; border-left: 2px solid var(--accent); line-height: 1.6; }
+.case-points h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; line-height: 1.6; }
 .case-next { margin-top: 40px; font-size: 15px; }
 .case-next a { text-decoration: underline; text-underline-offset: 3px; }
 .case-next a:hover { color: var(--accent); }
@@ -775,18 +739,19 @@ picture { display: block; }
    Responsive
    ========================================================= */
 @media (max-width: 960px) {
-  .hero-inner { grid-template-columns: 1fr; gap: 56px; }
-  .hero-drawing { max-width: 460px; }
-  .strengths, .plans, .works-grid { grid-template-columns: 1fr; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; }
+  .hero-text { padding: 56px 24px 32px 0; }
+  .hero-drawing { min-height: 0; height: 340px; }
+  .hero-drawing svg { width: 100%; }
+  .work { display: block; }
+  .work-link { display: block; }
+  .work-body { margin-top: 20px; }
+  .works-grid { gap: 64px; }
   .rewrite { gap: 20px; }
   .rewrite-card { padding: 28px 24px; }
-  .work--compact .work-link { grid-template-columns: 1fr; gap: 0; }
-  .work--compact .work-thumb { margin-bottom: 20px; }
+  .rewrite-card:not(.rewrite-card--after) { padding-inline: 0; }
   .strength { grid-template-columns: 1fr; gap: 12px; padding: 32px 0; }
-  .plans { gap: 32px; }
-  .plan-featured { order: -1; }
-  .plan--support { grid-template-columns: 1fr; }
-  .plan--support .plan-price { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  .support { grid-template-columns: 1fr; }
   .flow-step { grid-template-columns: 1fr; gap: 6px; padding: 22px 0 22px 44px; }
   .plan-notes { grid-template-columns: 1fr; }
   .cta-inline { flex-direction: column; align-items: stretch; }
@@ -840,8 +805,20 @@ picture { display: block; }
   .pc-only { display: none; }
   .sp-only { display: inline; }
   .section { padding: 80px 0; }
-  .hero { padding: 56px 0 72px; }
-  .hero-title { font-size: 27px; letter-spacing: .04em; }
+  .hero-title { font-size: clamp(27px, 8.2vw, 34px); }
+
+  /* 料金の比較表：項目名を1行に広げ、その下に2つのプランを並べる */
+  .plan-table, .plan-table thead, .plan-table tbody { display: block; }
+  .plan-table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+  .plan-table thead td { display: none; }
+  .plan-table thead th, .plan-table thead th + th { padding: 0 0 20px; }
+  .plan-table tbody tr { padding: 12px 0; }
+  .plan-table tbody th { grid-column: 1 / -1; padding: 0; font-size: 13px; }
+  .plan-table tbody td, .plan-table tbody td + td { padding: 0; font-size: 14px; }
+  .plan-name { font-size: 17px; letter-spacing: 0; }
+  .plan-table .plan-price { font-size: 40px; white-space: nowrap; }
+  .plan-table .plan-price > span { font-size: 12px; margin-left: 4px; letter-spacing: 0; }
+  .plan-target { font-size: 13px; line-height: 1.7; }
   .section-lead { margin-bottom: 40px; }
   .works-note { margin-bottom: 40px; }
 
