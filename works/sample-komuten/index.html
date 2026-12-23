@@ -8,7 +8,7 @@
   <meta name="description" content="杉野工務店は、〇〇市を中心に注文住宅・リフォームを手がける地域の工務店です。全棟構造計算・耐震等級3、自社大工による丁寧な家づくり。">
   <!-- ▼制作サンプルなので検索エンジンに載せない設定。本番では この1行を削除 -->
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#faf7f1">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:site_name" content="杉野工務店">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:title" content="杉野工務店｜地元の木でつくる、耐震等級3の注文住宅">
@@ -101,59 +101,61 @@
     <!-- ▼見学会がない時期は、この <aside>〜</aside> を丸ごと削除してOK -->
     <aside class="event" aria-label="イベントのお知らせ">
       <div class="container event-inner">
-        <p class="event-label">見学会</p>
-        <p class="event-text">
-          <strong>平屋の<wbr>完成見学会</strong>
-          <span>2027年1月23日<wbr><span class="nb">（土）</span>・24日<wbr><span class="nb">（日）</span><wbr>｜〇〇市〇〇町｜予約制・<wbr>各日6組まで</span>
-        </p>
-        <a class="event-link" href="#contact">予約する</a>
+        <p class="event-date">1月23日<small><span class="nb">（土）</span></small>・24日<small><span class="nb">（日）</span></small></p>
+        <p class="event-text"><strong>平屋の完成見学会</strong><span>〇〇市〇〇町。予約制、各日6組まで</span></p>
+        <a class="event-link" href="#contact">見学会を予約する</a>
       </div>
     </aside>
 
     <!-- ===================== 家づくりの特長 ===================== -->
     <section id="strength" class="section strength">
       <div class="container">
-        <div class="section-head center">
+        <div class="section-head">
           <h2 class="section-title">杉野工務店の<wbr>家づくり</h2>
           <p class="section-lead">建てた<wbr>あとも、<wbr>ずっと<wbr>近くに<wbr>いられる<wbr>工務店でありたい。<br class="pc-only">3つの<wbr>ことを<wbr>大切に<wbr>しています。</p>
         </div>
-        <ul class="strength-list">
-          <li class="strength-item">
-            <p class="strength-num" aria-hidden="true">1</p>
-            <h3>全棟で<wbr>構造計算。<br>耐震等級3が<wbr>標準です</h3>
-            <p>木造2階建てでは<wbr>省略される<wbr>ことも<wbr>多い<wbr><span class="nb">「許容応力度計算」</span>を、<wbr>すべての<wbr>家で<wbr>行っています。<wbr>柱や<wbr>梁の<wbr>太さ、<wbr>壁の<wbr>配置を<wbr>数字で<wbr>確かめ、<wbr>地震に<wbr>強い家を<wbr>設計します。</p>
-          </li>
-          <li class="strength-item">
-            <p class="strength-num" aria-hidden="true">2</p>
-            <h3>夏涼しく、<wbr>冬あたたかい<br>高断熱・高気密</h3>
-            <p>断熱等級6を<wbr>標準とし、<wbr>完成前には<wbr>全棟で<wbr>気密測定を<wbr>行います。<wbr>少ない<wbr>冷暖房で<wbr>家じゅうの<wbr>温度差が<wbr>小さくなり、<wbr>光熱費も<wbr>抑えられます。</p>
-          </li>
-          <li class="strength-item">
-            <p class="strength-num" aria-hidden="true">3</p>
-            <h3>自社の<wbr>大工が、<br>地元の<wbr>木で<wbr>建てます</h3>
-            <p>〇〇県産の<wbr>杉・ひのきを<wbr>使い、<wbr>経験を<wbr>積んだ<wbr>自社の<wbr>大工が<wbr>施工します。<wbr>現場は<wbr>いつでも<wbr>見学OK。<wbr>つくる<wbr>過程も<wbr>安心して<wbr>ご覧ください。</p>
-          </li>
-        </ul>
+        <div class="strength-inner">
+          <!-- 家の断面図。線の色や太さは css の「家づくりの特長」で変わる。▼性能の数字はお客さんの標準仕様に合わせる -->
+          <figure class="section-drawing">
+            <svg viewBox="0 0 680 500" role="img" aria-labelledby="sd-title">
+              <title id="sd-title">2階建ての木の家を縦に切った断面図。柱・梁・筋かい、断熱材、基礎の位置を示している</title>
+              <path class="sd-leaf" d="M62 412V330M62 340c-34 0-46-30-34-54c-8-34 16-62 36-70c22 10 42 38 32 72c10 26-4 52-34 52z"/>
+              <path class="sd-soft" d="M62 412V270"/>
+              <rect class="sd-ground" x="0" y="412" width="680" height="88"/>
+              <path class="sd-line" d="M0 412H150M510 412H680"/>
+              <path class="sd-base" d="M150 392h360v42H470v-20H190v20H150z"/>
+              <path class="sd-insul" d="M173 378V196L330 96L487 196V378Z"/>
+              <path class="sd-roof" d="M104 226L330 74L556 226"/>
+              <path class="sd-frame" d="M160 392V200M500 392V200M330 392V96M155 388H505M160 292H500M180 196H480"/>
+              <path class="sd-brace" d="M334 384L496 298M334 298L496 384"/>
+              <path class="sd-soft" d="M196 356h62M204 356v26M250 356v26M400 276h70v10M400 276v10M400 264h16"/>
+              <g class="sd-people">
+                <circle cx="284" cy="318" r="9"/><path d="M273 382v-28c-3-24 25-24 22 0v28h-8v-24h-6v24z"/>
+                <circle cx="222" cy="334" r="7"/><path d="M213 354c0-14 18-14 18 0z"/>
+                <circle cx="240" cy="222" r="9"/><path d="M229 286v-28c-3-24 25-24 22 0v28h-8v-24h-6v24z"/>
+              </g>
+              <g class="sd-lead"><path d="M462 316L560 330"/><path d="M426 158L540 110"/><path d="M212 196L150 128"/><path d="M200 424L180 462"/></g>
+              <g class="sd-dot"><circle cx="462" cy="316" r="4"/><circle cx="426" cy="158" r="4"/><circle cx="212" cy="196" r="4"/><circle cx="200" cy="424" r="4"/></g>
+              <g class="sd-label"><text x="566" y="338">筋かい</text><text x="546" y="112">断熱材</text><text x="118" y="118" text-anchor="middle">杉の梁</text><text x="190" y="484">鉄筋コンクリートの基礎</text></g>
+            </svg>
 
-        <!-- ▼差し替え：家の性能の数字。お客さんの標準仕様に合わせる -->
-        <dl class="spec-board" aria-label="標準仕様の性能">
-          <div>
-            <dt>耐震性能</dt>
-            <dd><span class="spec-value">耐震等級3</span><span class="spec-note">許容応力度計算に<wbr>よる</span></dd>
-          </div>
-          <div>
-            <dt>断熱性能</dt>
-            <dd><span class="spec-value">断熱等級6</span><span class="spec-note">UA値 0.46 以下</span></dd>
-          </div>
-          <div>
-            <dt>気密性能</dt>
-            <dd><span class="spec-value">C値 0.5</span><span class="spec-note">全棟で<wbr>気密測定を<wbr>実施</span></dd>
-          </div>
-          <div>
-            <dt>保証</dt>
-            <dd><span class="spec-value">最長30年</span><span class="spec-note">定期点検は<wbr>無料</span></dd>
-          </div>
-        </dl>
+            <figcaption>緑が<wbr>柱・梁・筋かい、<wbr>黄土色が<wbr>断熱材。<wbr>完成すると<wbr>見えなくなる<wbr>部分です。</figcaption>
+          </figure>
+          <ul class="strength-list">
+            <li class="strength-item">
+              <h3><span class="strength-value">耐震等級3</span>全棟で<wbr>構造計算を<wbr>しています</h3>
+              <p>木造2階建てでは省略される<wbr>ことも多い許容応力度計算を、すべての家で行っています。柱や梁の太さ、壁の配置を数字で確かめ、地震に強い家を設計します。</p>
+            </li>
+            <li class="strength-item">
+              <h3><span class="strength-value">断熱等級6、<wbr>C値 0.5</span>夏涼しく、<wbr>冬<wbr>あたたかい<wbr>家です</h3>
+              <p>断熱の性能はUA値 0.46以下が標準です。すき間の少なさを示すC値は、完成前に全棟で測ります。少ない冷暖房で家じゅうの温度差が小さくなり、光熱費も抑えられます。</p>
+            </li>
+            <li class="strength-item">
+              <h3><span class="strength-value">地元の<wbr>杉と<wbr>ひのき</span>自社の<wbr>大工が<wbr>建てます</h3>
+              <p>〇〇県産の木を使い、経験を積んだ自社の大工が施工します。工事中の現場はいつでも見学できますので、つくる過程もご覧ください。</p>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -203,42 +205,47 @@
     <!-- ===================== 価格の目安 ===================== -->
     <section id="price" class="section price">
       <div class="container">
-        <div class="section-head center">
+        <div class="section-head">
           <h2 class="section-title">価格の<wbr>目安</h2>
-          <p class="section-lead"><span class="nb">「結局いくらかかるの？」</span>が<wbr>分かるよう、<wbr>目安を<wbr>公開しています<wbr><span class="nb">（税込）</span>。</p>
+          <p class="section-lead"><span class="nb">「結局いくらかかるの？」</span>が<wbr>分かるよう、<wbr>目安を<wbr>公開しています<wbr><span class="nb">（税込）。</span></p>
         </div>
         <!-- ▼差し替え：プラン名・価格・含まれるもの -->
         <ul class="price-list">
           <li class="price-card">
             <h3>規格住宅<small><span class="nb">「すぎのこ」</span></small></h3>
             <p class="price-value">1,980<span>万円〜</span></p>
-            <p class="price-desc">プロが<wbr>練った<wbr>間取りから<wbr>選ぶ、<wbr>コストを<wbr>抑えた<wbr>プラン。<wbr>延床 30坪の<wbr>場合。</p>
+            <div class="price-body">
+              <p class="price-desc">プロが<wbr>練った<wbr>間取りから<wbr>選ぶ、<wbr>コストを<wbr>抑えた<wbr>プラン。<wbr>延床 30坪の<wbr>場合。</p>
             <ul class="check-list">
               <li>耐震等級3・断熱等級6</li>
               <li>間取りは<wbr>12パターンから</li>
               <li>最短 4か月で<wbr>お引き渡し</li>
             </ul>
+            </div>
           </li>
           <li class="price-card is-main">
-            <p class="price-badge">いちばん<wbr>人気</p>
-            <h3>注文住宅</h3>
+            <h3>注文住宅<small>いちばん<wbr>選ばれています</small></h3>
             <p class="price-value">2,500<span>万円〜</span></p>
-            <p class="price-desc">ご家族の<wbr>暮らしに<wbr>合わせて、<wbr>一から<wbr>設計する<wbr>自由設計。<wbr>延床 30坪の<wbr>場合。</p>
+            <div class="price-body">
+              <p class="price-desc">ご家族の<wbr>暮らしに<wbr>合わせて、<wbr>一から<wbr>設計する<wbr>自由設計。<wbr>延床 30坪の<wbr>場合。</p>
             <ul class="check-list">
               <li>耐震等級3・断熱等級6</li>
               <li>間取り・素材を<wbr>自由に<wbr>設計</li>
               <li>設計担当と<wbr>大工が<wbr>最後まで<wbr>担当</li>
             </ul>
+            </div>
           </li>
           <li class="price-card">
             <h3>リフォーム・リノベーション</h3>
             <p class="price-value">50<span>万円〜</span></p>
-            <p class="price-desc">水まわりの<wbr>交換から、<wbr>耐震補強を<wbr>含む<wbr>全面改修まで。<wbr>まずは<wbr>現地を<wbr>拝見します。</p>
+            <div class="price-body">
+              <p class="price-desc">水まわりの<wbr>交換から、<wbr>耐震補強を<wbr>含む<wbr>全面改修まで。<wbr>まずは<wbr>現地を<wbr>拝見します。</p>
             <ul class="check-list">
               <li>耐震診断・補強の<wbr>ご相談</li>
               <li>断熱改修・窓の<wbr>交換</li>
               <li>現地調査・<wbr>お見積もり無料</li>
             </ul>
+            </div>
           </li>
         </ul>
         <p class="price-note">※ 価格は<wbr>建物本体の<wbr>目安です。<wbr>土地代・<wbr>外構工事・<wbr>諸費用<wbr><span class="nb">（登記・ローン手数料など）</span>は<wbr>別途かかります。<wbr>資金計画も<wbr>ご一緒に<wbr>考えますので、<wbr>お気軽に<wbr>ご相談ください。</p>
@@ -248,7 +255,7 @@
     <!-- ===================== お客様の声 ===================== -->
     <section id="voice" class="section voice">
       <div class="container">
-        <div class="section-head center">
+        <div class="section-head">
           <h2 class="section-title">お客様の<wbr>声</h2>
           <p class="section-lead">実際に<wbr>住んでいる<wbr>ご家族に、<wbr>家づくりを<wbr>ふり<wbr>返っていただきました。</p>
         </div>
@@ -273,7 +280,7 @@
     <!-- ===================== 家づくりの流れ ===================== -->
     <section id="flow" class="section flow">
       <div class="container">
-        <div class="section-head center">
+        <div class="section-head">
           <h2 class="section-title">家づくりの<wbr>流れ</h2>
           <p class="section-lead">ご相談から<wbr>お引き渡しまで、<wbr>およそ8か<wbr>月〜<wbr>1年が<wbr>目安です。</p>
         </div>
@@ -297,10 +304,10 @@
         </div>
         <!-- ▼差し替え：点検の時期と保証内容 -->
         <ul class="after-list">
-          <li><span class="after-term">半年・<wbr>1年・<wbr>2年</span>無料の<wbr>定期点検</li>
-          <li><span class="after-term">5年・10年</span>無料の<wbr>定期点検<wbr><span class="nb">（床下・屋根まで確認）</span></li>
-          <li><span class="after-term">10年</span>構造と<wbr>雨もりの<wbr>瑕疵保険<wbr><span class="nb">（法律で定められた保証）</span></li>
-          <li><span class="after-term">最長30年</span>点検と<wbr>メンテナンスを<wbr>続けた<wbr>場合の<wbr>延長保証</li>
+          <li><span class="after-term">半年・<wbr>1年・<wbr>2年</span><span>無料の<wbr>定期点検</span></li>
+          <li><span class="after-term">5年・10年</span><span>無料の<wbr>定期点検<wbr><span class="nb">（床下・屋根まで確認）</span></span></li>
+          <li><span class="after-term">10年</span><span>構造と<wbr>雨もりの<wbr>瑕疵保険<wbr><span class="nb">（法律で定められた保証）</span></span></li>
+          <li><span class="after-term">最長30年</span><span>点検と<wbr>メンテナンスを<wbr>続けた<wbr>場合の<wbr>延長保証</span></li>
         </ul>
       </div>
     </section>
@@ -371,8 +378,10 @@
           </div>
           <div class="contact-box">
             <h3>メールで</h3>
+            <div class="contact-btns">
             <a class="btn btn-cta" href="mailto:info@example.com?subject=見学会の予約">見学会を予約する</a>
             <a class="btn btn-line-light" href="mailto:info@example.com?subject=資料請求">資料を請求する</a>
+            </div>
           </div>
         </div>
       </div>

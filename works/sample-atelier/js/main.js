@@ -25,7 +25,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// スマートフォンの「設計の相談をする」固定ボタン：お問い合わせ欄やフッターが見えている間は隠す
+// スマートフォンの「設計の相談をする」固定ボタン：いちばん上の写真と言葉、お問い合わせ欄、フッターが見えている間は隠す
 const spCta = document.querySelector('.sp-cta');
 if (spCta && 'IntersectionObserver' in window) {
   const visible = new Set();
@@ -36,5 +36,5 @@ if (spCta && 'IntersectionObserver' in window) {
     });
     spCta.classList.toggle('is-hidden', visible.size > 0);
   });
-  document.querySelectorAll('#contact, .site-footer').forEach((el) => ctaObserver.observe(el));
+  document.querySelectorAll('.hero, #contact, .site-footer').forEach((el) => ctaObserver.observe(el));
 }
