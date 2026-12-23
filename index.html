@@ -82,23 +82,17 @@
           <p class="hero-note">ご相談・<wbr>お見積りは<wbr>無料です。<wbr>まだ<wbr>何も<wbr>決まっていなくても<wbr>大丈夫です。</p>
         </div>
 
-        <!-- 構造図（床伏図）をモチーフにしたSVG。柱・梁が順に描かれる。画面の右端の外まで建物が続いて見えるよう、X4〜X6 まで描いてある -->
+        <!-- 構造図（床伏図）をモチーフにしたSVG。柱・梁が順に描かれる -->
         <figure class="hero-drawing" aria-hidden="true">
-          <svg viewBox="0 0 400 400" preserveAspectRatio="xMinYMid meet" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
             <g class="grid">
               <line x1="60" y1="20" x2="60" y2="370"/><line x1="200" y1="20" x2="200" y2="370"/><line x1="340" y1="20" x2="340" y2="370"/>
-              <line x1="20" y1="60" x2="900" y2="60"/><line x1="20" y1="200" x2="900" y2="200"/><line x1="20" y1="340" x2="900" y2="340"/>
-              <line x1="480" y1="20" x2="480" y2="370"/>
-              <line x1="620" y1="20" x2="620" y2="370"/>
-              <line x1="760" y1="20" x2="760" y2="370"/>
+              <line x1="20" y1="60" x2="370" y2="60"/><line x1="20" y1="200" x2="370" y2="200"/><line x1="20" y1="340" x2="370" y2="340"/>
             </g>
             <g class="grid-label">
               <circle cx="60" cy="14" r="11"/><text x="60" y="18">X1</text>
               <circle cx="200" cy="14" r="11"/><text x="200" y="18">X2</text>
               <circle cx="340" cy="14" r="11"/><text x="340" y="18">X3</text>
-              <circle cx="480" cy="14" r="11"/><text x="480" y="18">X4</text>
-              <circle cx="620" cy="14" r="11"/><text x="620" y="18">X5</text>
-              <circle cx="760" cy="14" r="11"/><text x="760" y="18">X6</text>
               <circle cx="14" cy="60" r="11"/><text x="14" y="64">Y1</text>
               <circle cx="14" cy="200" r="11"/><text x="14" y="204">Y2</text>
               <circle cx="14" cy="340" r="11"/><text x="14" y="344">Y3</text>
@@ -107,15 +101,12 @@
               <rect x="210" y="210" width="120" height="120"/>
             </g>
             <g class="beam">
-              <path d="M60 55 H900 M60 65 H900"/>
-              <path d="M60 195 H900 M60 205 H900"/>
-              <path d="M60 335 H900 M60 345 H900"/>
+              <path d="M60 55 H340 M60 65 H340"/>
+              <path d="M60 195 H340 M60 205 H340"/>
+              <path d="M60 335 H340 M60 345 H340"/>
               <path d="M55 60 V340 M65 60 V340"/>
               <path d="M195 60 V340 M205 60 V340"/>
               <path d="M335 60 V340 M345 60 V340"/>
-              <path d="M475 60 V340 M485 60 V340"/>
-              <path d="M615 60 V340 M625 60 V340"/>
-              <path d="M755 60 V340 M765 60 V340"/>
             </g>
             <g class="column">
               <rect x="49" y="49" width="22" height="22" style="--d:0"/>
@@ -127,27 +118,18 @@
               <rect x="49" y="329" width="22" height="22" style="--d:6"/>
               <rect x="189" y="329" width="22" height="22" style="--d:7"/>
               <rect x="329" y="329" width="22" height="22" style="--d:8"/>
-              <rect x="469" y="49" width="22" height="22" style="--d:9"/>
-              <rect x="469" y="189" width="22" height="22" style="--d:10"/>
-              <rect x="469" y="329" width="22" height="22" style="--d:11"/>
-              <rect x="609" y="49" width="22" height="22" style="--d:12"/>
-              <rect x="609" y="189" width="22" height="22" style="--d:13"/>
-              <rect x="609" y="329" width="22" height="22" style="--d:14"/>
-              <rect x="749" y="49" width="22" height="22" style="--d:15"/>
-              <rect x="749" y="189" width="22" height="22" style="--d:16"/>
-              <rect x="749" y="329" width="22" height="22" style="--d:17"/>
             </g>
             <g class="member-label">
-              <text x="130" y="48">G1</text><text x="270" y="48">G1</text><text x="410" y="48">G1</text><text x="550" y="48">G1</text><text x="690" y="48">G1</text>
-              <text x="130" y="188">G2</text><text x="270" y="188">G2</text><text x="410" y="188">G2</text><text x="550" y="188">G2</text><text x="690" y="188">G2</text>
+              <text x="130" y="48">G1</text><text x="270" y="48">G1</text>
+              <text x="130" y="188">G2</text><text x="270" y="188">G2</text>
               <text x="130" y="328">G1</text>
               <text x="88" y="88">C1</text>
               <text x="270" y="274">S1</text>
             </g>
             <g class="dim">
-              <line x1="60" y1="385" x2="900" y2="385"/>
-              <line x1="60" y1="379" x2="60" y2="391"/><line x1="200" y1="379" x2="200" y2="391"/><line x1="340" y1="379" x2="340" y2="391"/><line x1="480" y1="379" x2="480" y2="391"/><line x1="620" y1="379" x2="620" y2="391"/><line x1="760" y1="379" x2="760" y2="391"/>
-              <text x="130" y="380">3,640</text><text x="270" y="380">3,640</text><text x="410" y="380">3,640</text><text x="550" y="380">3,640</text><text x="690" y="380">3,640</text>
+              <line x1="60" y1="385" x2="340" y2="385"/>
+              <line x1="60" y1="379" x2="60" y2="391"/><line x1="200" y1="379" x2="200" y2="391"/><line x1="340" y1="379" x2="340" y2="391"/>
+              <text x="130" y="380">3,640</text><text x="270" y="380">3,640</text>
             </g>
           </svg>
           <figcaption>2階 床伏図　S=1:100</figcaption>

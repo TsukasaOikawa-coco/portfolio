@@ -24,3 +24,12 @@ document.addEventListener('keydown', (e) => {
     toggle.focus();
   }
 });
+
+// スマートフォンの固定ボタン（電話・見学会を予約）：いちばん上の予約ボタンが見えている間は隠す（同じボタンが重なって、下の文字が隠れるのを防ぐ）
+const fixedCta = document.querySelector('.sp-fixed-cta');
+const heroBtns = document.querySelector('.hero-btns');
+if (fixedCta && heroBtns && 'IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    fixedCta.classList.toggle('is-hidden', entry.isIntersecting);
+  }).observe(heroBtns);
+}

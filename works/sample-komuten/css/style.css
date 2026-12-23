@@ -30,7 +30,7 @@
 
 /* ---------- 基本設定（ふつうは触らない） ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
 body {
   margin: 0;
   background: var(--bg);
@@ -58,7 +58,10 @@ h1, h2, h3, summary, dt, dd, th, td, li,
 figcaption, td, th { word-break: keep-all; overflow-wrap: anywhere; }
 /* かっこ（）「」で囲んだ語句は、途中で改行しない（2026-12-20 本人の依頼）。行に入りきらないほど長いときだけ中で折る */
 .nb { display: inline-block; max-width: 100%; }
-p { word-break: normal; line-break: strict; overflow-wrap: anywhere; text-align: justify; }
+p { word-break: normal; line-break: strict; overflow-wrap: anywhere; text-align: start; }
+/* 両端そろえは、文字の間を均等に広げられるブラウザ（Chrome など）だけにする。
+   iPhone の Safari は「空白」だけを広げるので、「〒000-0000　　　　〇〇県」のように文字がずれて見えるため */
+@supports (text-justify: inter-character) { p { text-align: justify; } }
 .sample-bar p { text-align: inherit; } /* 中央ぞろえの欄はそのまま */
 /* （）「」を含む段落は左ぞろえにする。両端そろえのままだと、かっこの手前の行の文字の間が大きく広がるため */
 p:has(.nb) { text-align: start; text-wrap: wrap; }
@@ -144,7 +147,7 @@ table { border-collapse: collapse; width: 100%; }
 .event { background: var(--accent); color: #fff; }
 .event-inner { display: flex; align-items: center; gap: 16px 40px; padding-block: 24px; }
 .event-date { flex-shrink: 0; font-family: var(--font-round); font-weight: 700; font-size: 32px; line-height: 1.3; letter-spacing: 0.02em; }
-.event-date small { font-size: 18px; }
+.event-date span { white-space: nowrap; }
 .event-text { flex: 1; line-height: 1.7; }
 .event-text strong { display: block; font-family: var(--font-round); font-size: 18px; }
 .event-text span { font-size: 14px; }
@@ -432,6 +435,8 @@ table { border-collapse: collapse; width: 100%; }
     border-top: 1px solid var(--line); background: var(--bg);
     padding-bottom: env(safe-area-inset-bottom);
   }
+  .sp-fixed-cta { transition: transform .2s, visibility .2s; }
+  .sp-fixed-cta.is-hidden { transform: translateY(100%); visibility: hidden; }
   .sp-fixed-cta a { display: grid; place-items: center; height: 60px; font-weight: 700; color: var(--accent); }
   .sp-fixed-cta a.is-main { background: var(--cta); color: #fff; }
 }
