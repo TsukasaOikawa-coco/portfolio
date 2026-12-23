@@ -208,7 +208,7 @@ table { border-collapse: collapse; width: 100%; }
 /* ---------- 価格の目安（1プラン＝1行。左に名前、中に内容、右に金額） ---------- */
 .price-list { border-top: 2px solid var(--accent); }
 .price-card {
-  display: grid; grid-template-columns: 15em minmax(0, 1fr) auto; gap: 8px 40px; align-items: center;
+  display: grid; grid-template-columns: 12em minmax(0, 1fr) auto; gap: 8px 24px; align-items: center;
   padding: 32px 24px; border-bottom: 1px solid var(--line);
 }
 .price-card.is-main { background: var(--bg-sub); }
