@@ -51,7 +51,7 @@ h1, h2, h3, summary, dt, dd, li,
    行頭に「、」「。」などが来ないよう line-break: strict。見出し・表・リストは上の文節改行のまま */
 figcaption, td, th { word-break: keep-all; overflow-wrap: anywhere; }
 /* かっこ（）「」で囲んだ語句は、途中で改行しない（2026-12-20 本人の依頼）。行に入りきらないほど長いときだけ中で折る */
-.nb { display: inline-block; max-width: 100%; }
+.nb { display: inline-block; max-width: 100%; word-break: keep-all; overflow-wrap: anywhere; } /* 1行に入りきらないほど画面が細いときは、中の <wbr> で改行 */
 p { word-break: normal; line-break: strict; overflow-wrap: anywhere; text-align: start; }
 /* 両端そろえは、文字の間を均等に広げられるブラウザ（Chrome など）だけにする。
    iPhone の Safari は「空白」だけを広げるので、「〒000-0000　　　　〇〇県」のように文字がずれて見えるため */
@@ -903,7 +903,7 @@ picture { display: block; }
   .plan-table tbody td, .plan-table tbody td + td { padding: 0; font-size: 14px; }
   .plan-table .is-both td { grid-column: 1 / -1; }
   .contact-fields div { grid-template-columns: minmax(0, 1fr); }
-  .plan-name { font-size: 17px; letter-spacing: 0; }
+  .plan-name { font-size: clamp(14px, 4.4vw, 17px); letter-spacing: 0; white-space: nowrap; } /* 細い画面でも「スタンダードプラン」を1行に */
   .plan-table .plan-price { font-size: 40px; white-space: nowrap; }
   .plan-table .plan-price > span { font-size: 12px; margin-left: 4px; letter-spacing: 0; }
   .plan-target { font-size: 13px; line-height: 1.7; }
@@ -949,6 +949,7 @@ picture { display: block; }
   .case-side { grid-column: 1; grid-row: 3; flex-direction: column; }
   .case-visual { margin-inline: -24px; }
   .case-visual img { border-inline: 0; }
+  .case-colors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
   .case-structure li { grid-template-columns: minmax(0, 1fr); padding: 20px 0 24px; }
   .case-structure li > div { padding-left: 32px; }
   .case-structure li::before { top: 21px; }

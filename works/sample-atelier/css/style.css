@@ -57,7 +57,7 @@ h1, h2, h3 { text-wrap: balance; } /* 2行になる見出しは、行の長さ�
    行頭に「、」「。」などが来ないよう line-break: strict。見出し・表・リストは上の文節改行のまま */
 figcaption, td, th { word-break: keep-all; overflow-wrap: anywhere; }
 /* かっこ（）「」で囲んだ語句は、途中で改行しない（2026-12-20 本人の依頼）。行に入りきらないほど長いときだけ中で折る */
-.nb { display: inline-block; max-width: 100%; }
+.nb { display: inline-block; max-width: 100%; word-break: keep-all; overflow-wrap: anywhere; } /* 1行に入りきらないほど画面が細いときは、中の <wbr> で改行 */
 p { word-break: normal; line-break: strict; overflow-wrap: anywhere; text-align: start; }
 /* 両端そろえは、文字の間を均等に広げられるブラウザ（Chrome など）だけにする。
    iPhone の Safari は「空白」だけを広げるので、「〒000-0000　　　　〇〇県」のように文字がずれて見えるため */
@@ -167,7 +167,7 @@ table { border-collapse: collapse; width: 100%; }
 /* 作品名の下の細い線は「押せる」しるし（スマホにはマウスを乗せる動きがないため、いつも見せておく） */
 .work-meta h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; text-decoration-color: var(--line); transition: text-decoration-color .2s; }
 .work-card a:hover h3 { text-decoration-color: currentColor; }
-.work-meta p { font-size: 14px; color: var(--ink-soft); }
+.work-meta p { font-size: 14px; color: var(--ink-soft); word-break: keep-all; text-align: start; }
 
 /* ---------- 家づくりの流れ ---------- */
 .flow { border-top: 1px solid var(--line); }
@@ -379,8 +379,8 @@ table { border-collapse: collapse; width: 100%; }
   .work-card:nth-child(4n+2) img, .work-card:nth-child(4n+3) img { aspect-ratio: 4 / 5; }
   .work-card:first-child img { width: calc(100% + 48px); max-width: none; margin-inline: -24px; }
 
-  .fee-table div { grid-template-columns: 1fr auto; gap: 16px; }
-  .fee-table dd { font-size: 20px; }
+  .fee-table div { grid-template-columns: max-content minmax(0, 1fr); gap: 16px; }
+  .fee-table dd { font-size: 20px; text-align: right; }
   .fee-table small { font-size: 13px; }
 
   .work-section, .work-gallery { margin-top: 56px; }

@@ -59,7 +59,7 @@ h1, h2, h3 { text-wrap: balance; } /* 2行になる見出しは、行の長さ�
    行頭に「、」「。」などが来ないよう line-break: strict。見出し・表・リストは上の文節改行のまま */
 figcaption, td, th { word-break: keep-all; overflow-wrap: anywhere; }
 /* かっこ（）「」で囲んだ語句は、途中で改行しない（2026-12-20 本人の依頼）。行に入りきらないほど長いときだけ中で折る */
-.nb { display: inline-block; max-width: 100%; }
+.nb { display: inline-block; max-width: 100%; word-break: keep-all; overflow-wrap: anywhere; } /* 1行に入りきらないほど画面が細いときは、中の <wbr> で改行 */
 p { word-break: normal; line-break: strict; overflow-wrap: anywhere; text-align: start; }
 /* 両端そろえは、文字の間を均等に広げられるブラウザ（Chrome など）だけにする。
    iPhone の Safari は「空白」だけを広げるので、「〒000-0000　　　　〇〇県」のように文字がずれて見えるため */
@@ -149,7 +149,7 @@ table { border-collapse: collapse; width: 100%; }
 /* ---------- イベント告知 ---------- */
 .event { background: var(--accent); color: #fff; }
 .event-inner { display: flex; align-items: center; gap: 16px 40px; padding-block: 24px; }
-.event-date { flex-shrink: 0; font-family: var(--font-round); font-weight: 700; font-size: 32px; line-height: 1.3; letter-spacing: 0.02em; }
+.event-date { flex-shrink: 0; text-align: start; font-family: var(--font-round); font-weight: 700; font-size: 32px; line-height: 1.3; letter-spacing: 0.02em; }
 .event-date span { white-space: nowrap; }
 .event-text { flex: 1; line-height: 1.7; }
 .event-text strong { display: block; font-family: var(--font-round); font-size: 18px; }
@@ -235,7 +235,7 @@ table { border-collapse: collapse; width: 100%; }
 .price-desc { font-size: 15px; }
 /* 含まれるもの：3つのプランで縦の位置をそろえる（幅が足りないときは自動で1列になる） */
 .check-list { margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(178px, 1fr)); gap: 2px 14px; font-size: 14px; line-height: 1.7; color: var(--ink-soft); }
-.check-list li { position: relative; padding-left: 20px; }
+.check-list li { position: relative; padding-left: 20px; text-wrap: balance; }
 .check-list li::before {
   content: ""; position: absolute; left: 1px; top: 0.6em; width: 11px; height: 6px;
   border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg);
