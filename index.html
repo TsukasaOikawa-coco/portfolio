@@ -87,8 +87,8 @@
 
         <!-- 構造図（床伏図）をモチーフにしたSVG。柱・梁が順に描かれる。
              縮尺をそろえて描いている（168目盛り＝6,000mm）。柱C1は600角で、プロフィールの柱断面図と同じ。
-             通りの番号は、平面図の左下を起点に、X は左から右、Y は下から上へ付ける。
-             斜めの線1本は床（スラブ）の範囲、×は床のない吹き抜けを表す、図面の決まりごと -->
+             図面の表し方は、作図のルールによって違う。この図では、斜めの線1本を床（スラブ）の範囲、
+             ×印を床のない吹抜けとして表し、通りの番号は左下を起点に、X は左から右、Y は下から上へ付けている -->
         <figure class="hero-drawing" aria-hidden="true">
           <svg viewBox="0 0 450 450" xmlns="http://www.w3.org/2000/svg">
             <g class="slab">
@@ -212,11 +212,11 @@
             <figcaption class="rewrite-label">建築が<wbr>わかる<wbr>書き方</figcaption>
             <blockquote>
               <p>耐震等級3は、<wbr>建築基準法が<wbr>想定する<wbr>大地震<wbr><span class="nb">（数百年に一度程度）</span>の<strong>1.5倍</strong>の<wbr>力を<wbr>受けても、<wbr>倒壊・崩壊しない<wbr>強さを<wbr>示す、<wbr>いちばん上の<wbr>等級です。</p>
-              <p>当社では、<wbr>簡易な<wbr>壁の<wbr>量の<wbr>計算ではなく、<wbr>柱や<wbr>梁の<wbr>一本一本が、<wbr>かかる<wbr>力に<wbr>耐えられるかを<wbr>確かめる<strong><span class="nb">「許容応力度計算」</span></strong>で、<wbr>全棟の<wbr>等級3を<wbr>確認しています。</p>
+              <p>当社では、<wbr>柱や<wbr>梁の<wbr>一本一本から、<wbr>耐力壁・<wbr>接合部・<wbr>基礎まで、<wbr>かかる<wbr>力に<wbr>耐えられるかを<wbr>確かめる<strong><span class="nb">「許容応力度計算」</span></strong>で、<wbr>全棟が<wbr>等級3の<wbr>基準を<wbr>満たすことを<wbr>確認しています。</p>
             </blockquote>
             <!-- 等級ごとの強さの図。棒の長さは --v の数字（倍率）から自動で決まる -->
             <figure class="grade">
-              <figcaption>耐えられる<wbr>地震の<wbr>力の<wbr>大きさ</figcaption>
+              <figcaption>倒壊・崩壊せずに<wbr>耐えられる<wbr>地震の力</figcaption>
               <dl class="grade-bars">
                 <div style="--v:1"><dt>等級1</dt><dd>1倍</dd></div>
                 <div style="--v:1.25"><dt>等級2</dt><dd>1.25倍</dd></div>
@@ -282,7 +282,7 @@
                 <!-- マウスを乗せると、サイト全体がゆっくり下へ流れる画像（飾りなので読み上げない） -->
                 <picture>
                   <source srcset="images/works-komuten-full.webp" type="image/webp">
-                  <img class="work-scroll" src="images/works-komuten-full.jpg" width="800" height="4344" loading="lazy" alt="" aria-hidden="true">
+                  <img class="work-scroll" src="images/works-komuten-full.jpg" width="800" height="4423" loading="lazy" alt="" aria-hidden="true">
                 </picture>
               </div>
               <div class="work-body">
