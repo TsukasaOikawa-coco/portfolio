@@ -443,7 +443,7 @@ picture { display: block; }
 /* 工程表：1工程＝1行。左から「工程名」「内容」「お客様にお願いすること」。左端の縦線と丸が工程をつなぐ */
 .flow-step {
   display: grid;
-  grid-template-columns: minmax(0, 13em) minmax(0, 1fr) minmax(0, 21.5em);
+  grid-template-columns: minmax(0, 14em) minmax(0, 1fr) minmax(0, 20.5em);
   gap: 8px 32px;
   align-items: baseline;
   padding: 26px 0 26px 48px;

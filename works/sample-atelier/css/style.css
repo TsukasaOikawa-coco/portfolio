@@ -140,9 +140,9 @@ table { border-collapse: collapse; width: 100%; }
 }
 .concept-body > p:not(.lead) { max-width: 44em; }
 .concept-points { margin-top: 64px; display: grid; gap: 28px; }
-.concept-points li { display: grid; grid-template-columns: 12em minmax(0, 1fr); gap: 32px; align-items: baseline; }
+.concept-points li { display: grid; grid-template-columns: 10em minmax(0, 1fr); gap: 32px; align-items: baseline; }
 .concept-points h3 { font-family: var(--font-serif); font-size: 19px; font-weight: 600; }
-.concept-points p { max-width: 36em; font-size: 15px; color: var(--ink-soft); line-height: 1.9; }
+.concept-points p { font-size: 15px; color: var(--ink-soft); line-height: 1.9; }
 
 /* ---------- 設計実績 ----------
    作品集の見開きのように、大きい横長と細い縦長を組み合わせる。
@@ -165,7 +165,7 @@ table { border-collapse: collapse; width: 100%; }
 .flow .section-note { margin-bottom: 48px; }
 .flow-list { display: grid; gap: 36px; counter-reset: step; }
 .flow-list li {
-  display: grid; grid-template-columns: 2em 13em minmax(0, 1fr) 6em; gap: 24px; align-items: baseline;
+  display: grid; grid-template-columns: 2em 11em minmax(0, 1fr) 4.5em; gap: 20px; align-items: baseline;
   counter-increment: step;
 }
 .flow-list li::before { content: counter(step); font-family: var(--font-serif); font-size: 22px; line-height: 1; color: var(--accent); }
