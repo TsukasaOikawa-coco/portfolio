@@ -76,7 +76,10 @@
     <!-- ===================== ヒーロー（最初に見える大きな写真） ===================== -->
     <section class="hero" aria-label="トップ">
       <!-- ▼差し替え：いちばん見せたい建築写真（横長 1800×1200px 程度） -->
-      <img class="hero-img" src="images/hero.jpg" fetchpriority="high" width="1800" height="1200" alt="大きな窓から木の床に光が差し込む、白い壁の部屋">
+      <picture>
+        <source type="image/webp" srcset="images/hero-800.webp 800w, images/hero-1200.webp 1200w, images/hero-1800.webp 1800w" sizes="(max-width: 960px) 130vw, 90vw">
+        <img class="hero-img" src="images/hero.jpg" fetchpriority="high" width="1800" height="1200" alt="大きな窓から木の床に光が差し込む、白い壁の部屋">
+      </picture>
       <div class="hero-text">
         <h1 class="hero-copy">光と<wbr>風を<wbr>読み<br>長く<wbr>住み継がれる<wbr>家を</h1>
         <p class="hero-sub">住宅・店舗の<wbr>設計監理<br>一級建築士事務所</p>
@@ -119,7 +122,10 @@
         <ul class="works-grid">
           <li class="work-card">
             <a href="work-01.html">
-              <img src="images/work-01.jpg" width="1800" height="1200" loading="lazy" alt="黒い木の外壁と天窓のある、切妻屋根の住宅の外観">
+              <picture>
+                <source type="image/webp" srcset="images/work-01-800.webp 800w, images/work-01-1200.webp 1200w, images/work-01-1800.webp 1800w" sizes="(max-width: 768px) 100vw, 56vw">
+                <img src="images/work-01.jpg" width="1800" height="1200" loading="lazy" alt="黒い木の外壁と天窓のある、切妻屋根の住宅の外観">
+              </picture>
               <div class="work-meta">
                 <h3>森の<wbr>端の<wbr>家</h3>
                 <p>新築住宅｜長野県｜木造2階建て</p>
@@ -128,7 +134,10 @@
           </li>
           <li class="work-card">
             <a href="work-02.html">
-              <img src="images/work-02.jpg" width="1800" height="1200" loading="lazy" alt="打ち放しコンクリートの壁と床に落ちる光">
+              <picture>
+                <source type="image/webp" srcset="images/work-02-800.webp 800w, images/work-02-1200.webp 1200w, images/work-02-1800.webp 1800w" sizes="(max-width: 768px) 100vw, 56vw">
+                <img src="images/work-02.jpg" width="1800" height="1200" loading="lazy" alt="打ち放しコンクリートの壁と床に落ちる光">
+              </picture>
               <div class="work-meta">
                 <h3>光の<wbr>溝の<wbr>家</h3>
                 <p>新築住宅｜東京都｜RC造3階建て</p>
@@ -137,7 +146,10 @@
           </li>
           <li class="work-card">
             <a href="work-03.html">
-              <img src="images/work-03.jpg" width="1800" height="1200" loading="lazy" alt="白い壁に沿って上がる木の階段">
+              <picture>
+                <source type="image/webp" srcset="images/work-03-800.webp 800w, images/work-03-1200.webp 1200w, images/work-03-1800.webp 1800w" sizes="(max-width: 768px) 100vw, 56vw">
+                <img src="images/work-03.jpg" width="1800" height="1200" loading="lazy" alt="白い壁に沿って上がる木の階段">
+              </picture>
               <div class="work-meta">
                 <h3>段々の<wbr>家</h3>
                 <p>リノベーション｜神奈川県｜木造2階建て</p>
@@ -146,7 +158,10 @@
           </li>
           <li class="work-card">
             <a href="work-04.html">
-              <img src="images/work-04.jpg" width="1800" height="1200" loading="lazy" alt="ペンダント照明が並ぶ飲食店のカウンター">
+              <picture>
+                <source type="image/webp" srcset="images/work-04-800.webp 800w, images/work-04-1200.webp 1200w, images/work-04-1800.webp 1800w" sizes="(max-width: 768px) 100vw, 56vw">
+                <img src="images/work-04.jpg" width="1800" height="1200" loading="lazy" alt="ペンダント照明が並ぶ飲食店のカウンター">
+              </picture>
               <div class="work-meta">
                 <h3>灯りの<wbr>カウンター</h3>
                 <p>店舗内装｜京都府｜飲食店</p>
@@ -219,7 +234,10 @@
       <div class="container office-inner">
         <figure class="office-photo">
           <!-- ▼差し替え：代表者の写真や、事務所・模型の写真（縦長 1200×1500px 程度） -->
-          <img src="images/about.jpg" width="1200" height="1500" loading="lazy" alt="白い建築模型が並ぶ展示スペース">
+          <picture>
+            <source type="image/webp" srcset="images/about-800.webp 800w, images/about-1200.webp 1200w" sizes="(max-width: 960px) 100vw, 48vw">
+            <img src="images/about.jpg" width="1200" height="1500" loading="lazy" alt="白い建築模型が並ぶ展示スペース">
+          </picture>
         </figure>
         <div class="office-body">
           <h2 class="section-title">事務所案内</h2>

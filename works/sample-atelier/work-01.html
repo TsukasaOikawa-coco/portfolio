@@ -62,7 +62,10 @@
   <main id="main">
     <!-- ▼作品ページの作り方：このファイルをコピーして work-02.html などに名前を変え、文章と写真を差し替える -->
     <div class="work-hero">
-      <img src="images/work-01.jpg" width="1800" height="1200" alt="黒い木の外壁と天窓のある、切妻屋根の住宅の外観">
+      <picture>
+        <source type="image/webp" srcset="images/work-01-800.webp 800w, images/work-01-1200.webp 1200w, images/work-01-1800.webp 1800w" sizes="100vw">
+        <img src="images/work-01.jpg" fetchpriority="high" width="1800" height="1200" alt="黒い木の外壁と天窓のある、切妻屋根の住宅の外観">
+      </picture>
     </div>
 
     <article class="container work-detail">
@@ -89,11 +92,17 @@
 
       <div class="work-gallery">
         <figure>
-          <img src="images/hero.jpg" width="1800" height="1200" loading="lazy" alt="大きな窓から木の床に光が差し込む部屋">
+          <picture>
+            <source type="image/webp" srcset="images/hero-800.webp 800w, images/hero-1200.webp 1200w, images/hero-1800.webp 1800w" sizes="(max-width: 768px) 100vw, 40vw">
+            <img src="images/hero.jpg" width="1800" height="1200" loading="lazy" alt="大きな窓から木の床に光が差し込む部屋">
+          </picture>
           <figcaption>林に<wbr>向かって<wbr>ひらいた<wbr>リビング</figcaption>
         </figure>
         <figure>
-          <img src="images/work-03.jpg" width="1800" height="1200" loading="lazy" alt="白い壁に沿って上がる木の階段">
+          <picture>
+            <source type="image/webp" srcset="images/work-03-800.webp 800w, images/work-03-1200.webp 1200w, images/work-03-1800.webp 1800w" sizes="(max-width: 768px) 100vw, 40vw">
+            <img src="images/work-03.jpg" width="1800" height="1200" loading="lazy" alt="白い壁に沿って上がる木の階段">
+          </picture>
           <figcaption>吹き抜けに<wbr>架かる<wbr>階段</figcaption>
         </figure>
       </div>

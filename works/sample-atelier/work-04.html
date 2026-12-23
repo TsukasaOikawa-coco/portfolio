@@ -62,7 +62,10 @@
   <main id="main">
     <!-- ▼作品ページの作り方：このファイルをコピーして work-02.html などに名前を変え、文章と写真を差し替える -->
     <div class="work-hero">
-      <img src="images/work-04.jpg" width="1800" height="1200" alt="ペンダント照明が並ぶ飲食店のカウンター">
+      <picture>
+        <source type="image/webp" srcset="images/work-04-800.webp 800w, images/work-04-1200.webp 1200w, images/work-04-1800.webp 1800w" sizes="100vw">
+        <img src="images/work-04.jpg" fetchpriority="high" width="1800" height="1200" alt="ペンダント照明が並ぶ飲食店のカウンター">
+      </picture>
     </div>
 
     <article class="container work-detail">
@@ -89,7 +92,10 @@
 
       <div class="work-gallery">
         <figure>
-          <img src="images/about.jpg" width="1800" height="1200" loading="lazy" alt="白い建築模型が並ぶ展示スペース">
+          <picture>
+            <source type="image/webp" srcset="images/about-800.webp 800w, images/about-1200.webp 1200w" sizes="(max-width: 768px) 100vw, 80vw">
+            <img src="images/about.jpg" width="1200" height="1500" loading="lazy" alt="白い建築模型が並ぶ展示スペース">
+          </picture>
           <figcaption>照明の<wbr>高さを<wbr>決める<wbr>ために<wbr>使った<wbr>検討模型</figcaption>
         </figure>
       </div>

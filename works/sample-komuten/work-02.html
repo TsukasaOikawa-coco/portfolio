@@ -68,7 +68,10 @@
   <main id="main">
     <!-- ▼事例ページの作り方：このファイルをコピーして work-02.html などに名前を変え、文章と写真を差し替える -->
     <div class="work-hero">
-      <img src="images/work-02.jpg" width="1800" height="1200" alt="木の外壁と広いバルコニーのある2階建ての家">
+      <picture>
+        <source type="image/webp" srcset="images/work-02-800.webp 800w, images/work-02-1200.webp 1200w, images/work-02-1800.webp 1800w" sizes="100vw">
+        <img src="images/work-02.jpg" fetchpriority="high" width="1800" height="1200" alt="木の外壁と広いバルコニーのある2階建ての家">
+      </picture>
     </div>
 
     <article class="container work-detail">
@@ -103,7 +106,10 @@
 
       <div class="work-gallery">
         <figure>
-          <img src="images/about.jpg" width="1200" height="1500" loading="lazy" alt="木の小屋組が見える作業場と作業台">
+          <picture>
+            <source type="image/webp" srcset="images/about-800.webp 800w, images/about-1200.webp 1200w" sizes="(max-width: 768px) 100vw, 80vw">
+            <img src="images/about.jpg" width="1200" height="1500" loading="lazy" alt="木の小屋組が見える作業場と作業台">
+          </picture>
           <figcaption>柱や<wbr>梁は、<wbr>自社の<wbr>作業場で<wbr>大工が<wbr>加工しています</figcaption>
         </figure>
       </div>
