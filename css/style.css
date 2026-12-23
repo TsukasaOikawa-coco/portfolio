@@ -57,7 +57,8 @@ p { word-break: normal; line-break: strict; overflow-wrap: anywhere; text-align:
    iPhone の Safari は「空白」だけを広げるので、「〒000-0000　　　　〇〇県」のように文字がずれて見えるため */
 @supports (text-justify: inter-character) { p { text-align: justify; } }
 .contact p { text-align: inherit; } /* 中央ぞろえの欄はそのまま */
-li, dd { text-wrap: pretty; }   /* p には付けない（Safari で行が短く折れて、右の余白が広がるため） */
+li, dd { text-wrap: pretty; }
+p { text-wrap: wrap; }   /* p には pretty を付けない（Safari で行が短く折れて、右の余白が広がるため） */
 /* （）「」を含む段落は左ぞろえにする。両端そろえのままだと、かっこの手前の行の文字の間が大きく広がるため */
 p:has(.nb) { text-align: start; text-wrap: wrap; }
 .contact p:has(.nb) { text-align: inherit; }
@@ -744,6 +745,9 @@ picture { display: block; }
   .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; }
   .hero-text { padding: 56px 0 32px; }
   .hero-drawing { padding: 0 0 32px; }
+  /* 図が小さくなるぶん、図の中の文字を大きくして読めるようにする */
+  .hero-drawing .grid-label text { font-size: 11px; }
+  .hero-drawing .member-label text, .hero-drawing .dim text { font-size: 13px; }
   .hero-drawing svg, .hero-drawing figcaption { max-width: 460px; margin-left: 0; }
   .work { display: block; }
   .work-link { display: block; }
@@ -762,7 +766,7 @@ picture { display: block; }
   .profile-body { grid-template-columns: 1fr; gap: 32px; }
   .faq-layout { grid-template-columns: 1fr; }
   .faq-layout .section-title { margin-bottom: 24px; }
-  .profile-figure { max-width: 240px; margin-inline: auto; } /* スマホでは中央に（左に寄ると右側だけ空いて見える） */
+  .profile-figure { max-width: 260px; margin-inline: auto; text-align: center; } /* スマホでは中央に（左に寄ると右側だけ空いて見える） */
 
   /* メニューは 960px 以下でハンバーガーに切り替える（768〜960px で項目が詰まって崩れるのを防ぐ） */
   .menu-toggle {
