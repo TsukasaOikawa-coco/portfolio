@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- ▼差し替え：会社名と説明文（検索結果に出る文章） -->
+  <title>施工事例｜杉野工務店</title>
+  <meta name="description" content="杉野工務店が手がけた、平屋・2階建て・リノベーションの施工事例と、リフォームの例です。広さと費用の目安も載せています。">
+  <!-- ▼制作サンプルなので検索エンジンに載せない設定。本番では この1行を削除 -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:site_name" content="杉野工務店">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="施工事例｜杉野工務店">
+  <meta property="og:description" content="杉野工務店が手がけた、平屋・2階建て・リノベーションの施工事例と、リフォームの例です。広さと費用の目安も載せています。">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- ▼公開するときに、https://www.example.com/ を本番の住所に書き換えて、この下の3行を囲んでいるコメントの印を外す。
+       canonical＝このページの正式な住所、og:url / og:image＝SNSでシェアされたときのURLと画像（https から始まる住所でないと表示されない）
+  <link rel="canonical" href="https://www.example.com/works.html">
+  <meta property="og:url" content="https://www.example.com/works.html">
+  <meta property="og:image" content="https://www.example.com/images/work-01.jpg">
+  -->
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">本文へ移動</a>
+
+  <!-- ▼制作サンプルであることを示す帯。お客さんに納品するときは この <aside>〜</aside> を丸ごと削除 -->
+  <aside class="sample-bar" aria-label="サンプルサイトのお知らせ">
+    <p><span class="sample-bar-lead">この<wbr>サイトは、<wbr>及川 司が<wbr>制作した</span><strong>サンプル</strong>です<wbr><span class="nb">（会社・事例・数字はすべて架空）。</span></p>
+    <a href="../../cases/komuten.html">← 制作の解説・ご相談はこちら</a>
+  </aside>
+
+  <!-- ===================== ヘッダー ===================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="images/favicon.svg" width="40" height="40" alt="">
+        <span>杉野工務店<small>〇〇市の木の家づくり</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="global-nav" aria-label="メニューを開く">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="global-nav" class="global-nav" aria-label="メインメニュー">
+        <ul>
+          <li><a href="index.html#strength">家づくりの特長</a></li>
+          <li><a href="works.html" aria-current="page">施工事例</a></li>
+          <li><a href="index.html#price">価格の目安</a></li>
+          <li><a href="index.html#voice">お客様の声</a></li>
+          <li><a href="index.html#company">会社案内</a></li>
+          <li><a href="index.html#faq">よくある質問</a></li>
+        </ul>
+        <div class="header-cta">
+          <!-- ▼差し替え：電話番号（tel: の後ろはハイフンなし） -->
+          <a class="header-tel" href="tel:0000000000">0000-00-0000<small>受付 9:00〜18:00<span class="nb">（水曜定休）</span></small></a>
+          <a class="btn btn-cta" href="index.html#contact">見学会を予約する</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== 写真のある事例 ===================== -->
+    <div class="container case-page">
+      <p class="breadcrumb"><a href="index.html">トップ</a> ／ 施工事例</p>
+      <div class="section-head">
+        <h1 class="section-title">施工事例</h1>
+        <p class="section-lead">これまでに<wbr>建てた家と、<wbr>リノベーションした<wbr>家です。<br class="pc-only">写真を<wbr>選ぶと、<wbr>ご要望や<wbr>工夫した<wbr>ところ、<wbr>建物の<wbr>データを<wbr>ご覧いただけます。</p>
+        <!-- ▼制作サンプル用の注意書き。お客さんに納品するときは、下の1行を削除 -->
+        <p class="sample-note">※ 事例と金額はすべて架空のものです。写真は無料素材サイト<span class="nb">（Unsplash）</span>の画像を使っています。</p>
+      </div>
+      <!-- ▼事例の足し方：<li class="work-card">〜</li> を丸ごとコピーして、いちばん上に貼る（新しい事例ほど上）。
+           リンク先・写真・種類・名前・データを書き換える -->
+      <ul class="case-grid">
+        <li class="work-card">
+          <a href="work-01.html">
+            <picture>
+              <source type="image/webp" srcset="images/work-01-800.webp 800w, images/work-01-1200.webp 1200w, images/work-01-1800.webp 1800w" sizes="(max-width: 700px) 100vw, (max-width: 960px) 46vw, 365px">
+              <img src="images/work-01.jpg" fetchpriority="high" width="1800" height="1200" alt="木々に囲まれた庭に建つ、木の外壁の平屋。大きな窓の前にウッドデッキが続く">
+            </picture>
+            <div class="work-body">
+              <ul class="tags"><li>平屋</li><li>新築</li></ul>
+              <h2>庭と<wbr>つながる、<wbr>ひだまりの<wbr>平屋</h2>
+              <p class="work-data">〇〇市｜<wbr>延床&nbsp;28坪｜<wbr>建物&nbsp;2,600万円台</p>
+            </div>
+          </a>
+        </li>
+        <li class="work-card">
+          <a href="work-02.html">
+            <picture>
+              <source type="image/webp" srcset="images/work-02-800.webp 800w, images/work-02-1200.webp 1200w, images/work-02-1800.webp 1800w" sizes="(max-width: 700px) 100vw, (max-width: 960px) 46vw, 365px">
+              <img src="images/work-02.jpg" width="1800" height="1200" loading="lazy" alt="木の外壁と広いバルコニーのある2階建ての家">
+            </picture>
+            <div class="work-body">
+              <ul class="tags"><li>2階建て</li><li>新築</li></ul>
+              <h2>木の<wbr>外壁と<wbr>バルコニーの、<wbr>子育ての<wbr>家</h2>
+              <p class="work-data">〇〇町｜<wbr>延床&nbsp;32坪｜<wbr>建物&nbsp;2,900万円台</p>
+            </div>
+          </a>
+        </li>
+        <li class="work-card">
+          <a href="work-03.html">
+            <picture>
+              <source type="image/webp" srcset="images/work-03-800.webp 800w, images/work-03-1200.webp 1200w, images/work-03-1800.webp 1800w" sizes="(max-width: 700px) 100vw, (max-width: 960px) 46vw, 365px">
+              <img src="images/work-03.jpg" width="1800" height="1200" loading="lazy" alt="木の梁と柱が見える勾配天井のリビング">
+            </picture>
+            <div class="work-body">
+              <ul class="tags"><li>リノベーション</li><li>築40年</li></ul>
+              <h2>梁を<wbr>見せた、<wbr>明るい<wbr>LDKへ</h2>
+              <p class="work-data">〇〇市｜<wbr>改修&nbsp;18坪｜<wbr>工事&nbsp;1,200万円台</p>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ===================== 写真のない小さな工事（文字だけの行） ===================== -->
+    <!-- ▼写真がなくても、工事の内容と費用の目安だけで載せられる。いらなければ、この <section>〜</section> を丸ごと削除 -->
+    <section class="section jobs">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">リフォームの<wbr>例</h2>
+          <p class="section-lead">水まわりの<wbr>交換や<wbr>耐震補強など、<wbr>一部分だけの<wbr>工事も<wbr>承っています。<wbr>金額は<wbr>税込です。</p>
+        </div>
+        <ul class="job-list">
+          <li>
+            <h3>内窓の<wbr>取り付け</h3>
+            <p>〇〇市｜<wbr>築28年・2階建て｜<wbr><span class="nb">窓 8か所</span></p>
+            <p class="job-price">80万円台</p>
+          </li>
+          <li>
+            <h3>対面キッチンへの<wbr>入れ替え</h3>
+            <p>〇〇町｜<wbr>築25年・2階建て｜<wbr>内装も<wbr>含む</p>
+            <p class="job-price">170万円台</p>
+          </li>
+          <li>
+            <h3>浴室の<wbr>入れ替え</h3>
+            <p>〇〇市｜<wbr>築31年・平屋｜<wbr>洗面台も<wbr>交換</p>
+            <p class="job-price">150万円台</p>
+          </li>
+          <li>
+            <h3>耐震補強</h3>
+            <p>〇〇村｜<wbr>築48年・2階建て｜<wbr><span class="nb">1階の壁 8か所</span></p>
+            <p class="job-price">180万円台</p>
+          </li>
+          <li>
+            <h3>外壁の<wbr>塗り替え</h3>
+            <p>〇〇町｜<wbr>築15年・2階建て｜<wbr>足場も<wbr>含む</p>
+            <p class="job-price">120万円台</p>
+          </li>
+          <li>
+            <h3>手すりの<wbr>取り付けと<wbr>段差の<wbr>解消</h3>
+            <p>〇〇市｜<wbr>築38年・平屋｜<wbr><span class="nb">玄関・廊下・トイレ</span></p>
+            <p class="job-price">50万円台</p>
+          </li>
+        </ul>
+
+        <div class="work-links">
+          <a class="btn btn-line" href="index.html">トップページへ戻る</a>
+          <a class="btn btn-cta" href="index.html#contact">見学会を予約する</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== フッター ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-logo">杉野工務店</p>
+        <p><span class="nb">〒000-0000</span> 〇〇県〇〇市<wbr><span class="nb">〇〇町1-2-3</span><br>電話 0000-00-0000</p>
+      </div>
+      <p class="footer-sample">※ この<wbr>サイトは<wbr>制作サンプルです。<wbr>会社名・<wbr>施工事例・<wbr>人物・<wbr>お客様の<wbr>声は<wbr>すべて<wbr>架空の<wbr>ものです。</p>
+      <p class="copyright"><small>&copy; 2026 Sugino Komuten</small></p>
+    </div>
+  </footer>
+
+  <!-- ===================== スマホ用：画面下に固定の連絡ボタン ===================== -->
+  <nav class="sp-fixed-cta" aria-label="お問い合わせボタン">
+    <a href="tel:0000000000">電話する</a>
+    <a href="index.html#contact" class="is-main">見学会を予約</a>
+  </nav>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
