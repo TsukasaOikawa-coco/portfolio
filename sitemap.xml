@@ -2,7 +2,7 @@
 <!-- 検索エンジンに「このサイトにはこのページがあります」と伝える一覧。ページを増やしたら <url> を追加する -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tsukasaoikawa-coco.github.io/portfolio/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://tsukasaoikawa-coco.github.io/portfolio/cases/atelier.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://tsukasaoikawa-coco.github.io/portfolio/cases/komuten.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://tsukasaoikawa-coco.github.io/portfolio/cases/atelier.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://tsukasaoikawa-coco.github.io/portfolio/cases/komuten.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://tsukasaoikawa-coco.github.io/portfolio/privacy.html</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

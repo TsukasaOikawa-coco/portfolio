@@ -98,7 +98,7 @@ table { border-collapse: collapse; width: 100%; }
 }
 .global-nav ul { display: flex; align-items: center; gap: 32px; }
 .global-nav a { font-size: 14px; padding-block: 6px; border-bottom: 1px solid transparent; transition: border-color .2s; }
-.global-nav a:hover { border-color: var(--ink); }
+.global-nav a:hover, .global-nav a[aria-current="page"] { border-color: var(--ink); }
 .global-nav .nav-contact {
   padding: 8px 22px; border: 1px solid var(--ink); transition: background .2s, color .2s;
 }
@@ -157,11 +157,12 @@ table { border-collapse: collapse; width: 100%; }
 .works-head { margin-bottom: 48px; }
 .sample-note { margin-top: 4px; font-size: 13px; color: var(--ink-soft); }
 .works-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 72px 32px; }
-.work-card { grid-column: span 8; }
-.work-card:nth-child(4n+2), .work-card:nth-child(4n+3) { grid-column: span 4; }
+.works-grid .work-card { grid-column: span 8; }
+.works-grid .work-card:nth-child(4n+2), .works-grid .work-card:nth-child(4n+3) { grid-column: span 4; }
 .work-card a { display: block; }
-.work-card img { width: 100%; height: clamp(320px, 37vw, 520px); object-fit: cover; }
-.work-card:nth-child(4n+3) img { object-position: 70% 50%; }
+.work-card img { width: 100%; object-fit: cover; }
+.works-grid img { height: clamp(320px, 37vw, 520px); }
+.works-grid .work-card:nth-child(4n+3) img { object-position: 70% 50%; }
 .work-meta { margin-top: 18px; }
 .work-meta h3 { font-family: var(--font-serif); font-weight: 600; font-size: 22px; letter-spacing: 0.1em; line-height: 1.6; }
 /* 作品名の下の細い線は「押せる」しるし（スマホにはマウスを乗せる動きがないため、いつも見せておく） */
@@ -232,6 +233,29 @@ table { border-collapse: collapse; width: 100%; }
 .footer-sample { flex: 1; }
 
 /* =========================================================
+   設計実績の一覧ページ（works.html）
+
+   左に年、右に作品。作品集の巻末にある年表のように、新しい順に並べる。
+   ・写真のある作品（.work-card）… 2つずつ並ぶ。その年の件数が奇数なら、1件目が横いっぱいに広がるので、すき間はできない
+   ・写真のない作品（.work-row） … 1件1行の文字だけ
+   ========================================================= */
+.works-page { padding-block: 64px 120px; }
+.works-page .works-head { margin-bottom: 80px; }
+.year-title { font-family: var(--font-serif); font-weight: 600; font-size: 22px; letter-spacing: 0.08em; line-height: 1; }
+.year:has(.work-card) { align-items: start; }                       /* 写真のある年は、年を写真の上端にそろえる */
+.year:not(:has(.work-card)) { border-top: 1px solid var(--line); }  /* 文字だけの年は、線で区切る */
+.year-works { --gap: 80px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+.year-works .work-card, .work-card ~ .work-row:last-child { margin-bottom: var(--gap); }   /* 写真のある年のあとは、間をあける */
+.year:not(:has(.work-card)) + .year:has(.work-card) { margin-top: 64px; }                  /* 文字だけの年の次に写真の年が来たとき */
+.year-works .work-card img { aspect-ratio: 3 / 2; object-position: 50% var(--focus, 50%); }
+.year-works .work-card:first-child:nth-last-child(odd of .work-card) { grid-column: 1 / -1; }
+.year-works .work-card:first-child:nth-last-child(odd of .work-card) img { aspect-ratio: 2 / 1; }
+.work-row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; align-items: baseline; padding-block: 14px; }
+.work-row + .work-row, .work-card + .work-row { border-top: 1px solid var(--line); }
+.work-row h3 { font-family: var(--font-serif); font-weight: 600; font-size: 18px; letter-spacing: 0.1em; line-height: 1.6; }
+.work-row p { font-size: 14px; color: var(--ink-soft); word-break: keep-all; text-align: start; }
+
+/* =========================================================
    作品の詳細ページ（work-01.html など）
    ========================================================= */
 .work-hero img { width: 100%; max-height: clamp(240px, calc(100svh - 325px), 680px); object-fit: cover; object-position: 50% var(--focus, 50%); } /* 画面の高さから、ヘッダーと作品名の分（325px）を引いた高さ。小さいノートPCでも作品名まで見える */
@@ -292,8 +316,9 @@ table { border-collapse: collapse; width: 100%; }
 .work-nav-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; text-decoration-color: var(--line); transition: text-decoration-color .2s; }
 .work-nav a:hover .work-nav-name { text-decoration-color: currentColor; }
 .work-nav-label { display: block; margin-bottom: 4px; font-family: var(--font-sans); font-weight: 400; font-size: 13px; color: var(--ink-soft); }
-.back-link { display: inline-block; margin-top: 56px; padding: 14px 32px; border: 1px solid var(--ink); font-size: 14px; transition: background .2s, color .2s; }
-.back-link:hover { background: var(--ink); color: var(--bg); }
+/* 線で囲んだボタン：トップの「設計実績をすべて見る」、詳細ページの「一覧へ戻る」 */
+.line-btn { display: inline-block; margin-top: 56px; padding: 14px 32px; border: 1px solid var(--ink); font-size: 14px; transition: background .2s, color .2s; }
+.line-btn:hover { background: var(--ink); color: var(--bg); }
 
 /* =========================================================
    タブレット（960px以下）
@@ -319,6 +344,10 @@ table { border-collapse: collapse; width: 100%; }
   .office-inner { grid-template-columns: 1fr; gap: 48px; }
   .office-photo { margin-inline: calc((100vw - min(100vw - 48px, var(--container))) / -2); }
   .office-photo img { height: 60vw; max-height: 480px; }
+  .works-page { padding-bottom: 88px; }
+  .works-page .works-head { margin-bottom: 56px; }
+  .year { grid-template-columns: 5em minmax(0, 1fr); gap: 24px; }   /* 年は細い列にして、左に置いたまま */
+  .year-title { font-size: 18px; }
   .work-detail-inner { grid-template-columns: 1fr; gap: 48px; }
   .work-section { grid-template-columns: 1fr; gap: 24px; margin-top: 72px; }
 
@@ -374,10 +403,19 @@ table { border-collapse: collapse; width: 100%; }
    ========================================================= */
 @media (max-width: 700px) {
   .works-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .work-card:nth-child(n) { grid-column: 1 / -1; }
-  .work-card img { height: auto; aspect-ratio: 3 / 2; }
-  .work-card:nth-child(4n+2) img, .work-card:nth-child(4n+3) img { aspect-ratio: 4 / 5; }
-  .work-card:first-child img { width: calc(100% + 48px); max-width: none; margin-inline: -24px; }
+  .works-grid .work-card:nth-child(n) { grid-column: 1 / -1; }
+  .works-grid img { height: auto; aspect-ratio: 3 / 2; }
+  .works-grid .work-card:nth-child(4n+2) img, .works-grid .work-card:nth-child(4n+3) img { aspect-ratio: 4 / 5; }
+  .works-grid .work-card:first-child img { width: calc(100% + 48px); max-width: none; margin-inline: -24px; }
+
+  .year:has(.work-card) { grid-template-columns: minmax(0, 1fr); gap: 16px; }   /* 写真のある年は、年を写真の上に置いて、写真を画面の幅いっぱいに見せる */
+  .year:not(:has(.work-card)) { grid-template-columns: 60px minmax(0, 1fr); gap: 14px; }
+  .year-title { font-size: 16px; }
+  .year-works, .work-row { grid-template-columns: minmax(0, 1fr); }
+  .year-works { --gap: 48px; }
+  .year-works .work-card:first-child:nth-last-child(odd of .work-card) img { aspect-ratio: 3 / 2; }
+  .work-row h3 { font-size: 17px; }
+  .work-row p { font-size: 13px; }
 
   .fee-table div { grid-template-columns: max-content minmax(0, 1fr); gap: 16px; }
   .fee-table dd { font-size: 20px; text-align: right; }
@@ -391,7 +429,7 @@ table { border-collapse: collapse; width: 100%; }
   .work-nav { gap: 16px; margin-top: 72px; padding-top: 32px; }
   .work-nav a, .work-nav a:last-child { flex-direction: column; align-items: flex-start; gap: 12px; font-size: 16px; text-align: left; }
   .work-nav img { width: 100%; }
-  .back-link { display: block; margin-top: 40px; text-align: center; }
+  .line-btn { display: block; margin-top: 40px; text-align: center; }
 }
 
 /* スマートフォン用：画面の下の相談ボタン（768px 以下だけ表示） */

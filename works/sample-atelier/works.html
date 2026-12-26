@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- ▼差し替え：事務所名と説明文（検索結果に出る文章） -->
+  <title>設計実績｜山並建築設計室</title>
+  <meta name="description" content="山並建築設計室がこれまでに手がけた、住宅・店舗・リノベーションの一覧です。">
+  <!-- ▼制作サンプルなので検索エンジンに載せない設定。本番では この1行を削除 -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:site_name" content="山並建築設計室">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="設計実績｜山並建築設計室">
+  <meta property="og:description" content="山並建築設計室がこれまでに手がけた、住宅・店舗・リノベーションの一覧です。">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- ▼公開するときに、https://www.example.com/ を本番の住所に書き換えて、この下の3行を囲んでいるコメントの印を外す。
+       canonical＝このページの正式な住所、og:url / og:image＝SNSでシェアされたときのURLと画像（https から始まる住所でないと表示されない）
+  <link rel="canonical" href="https://www.example.com/works.html">
+  <meta property="og:url" content="https://www.example.com/works.html">
+  <meta property="og:image" content="https://www.example.com/images/work-01.jpg">
+  -->
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">本文へ移動</a>
+
+  <!-- ▼制作サンプルであることを示す帯。お客さんに納品するときは この <aside>〜</aside> を丸ごと削除 -->
+  <aside class="sample-bar" aria-label="サンプルサイトのお知らせ">
+    <p><span class="sample-bar-lead">この<wbr>サイトは、<wbr>及川 司が<wbr>制作した</span><strong>サンプル</strong>です<wbr><span class="nb">（名前・作品はすべて架空）。</span></p>
+    <a href="../../cases/atelier.html">← 制作の解説・ご相談はこちら</a>
+  </aside>
+
+  <!-- ===================== ヘッダー ===================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        山並建築設計室<small>YAMANAMI ARCHITECTS</small>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="global-nav" aria-label="メニューを開く">
+        <span></span><span></span>
+      </button>
+      <nav id="global-nav" class="global-nav" aria-label="メインメニュー">
+        <ul>
+          <li><a href="index.html#concept">考え方</a></li>
+          <li><a href="works.html" aria-current="page">設計実績</a></li>
+          <li><a href="index.html#flow">家づくりの流れ</a></li>
+          <li><a href="index.html#fee">設計料</a></li>
+          <li><a href="index.html#office">事務所案内</a></li>
+          <li><a href="index.html#contact" class="nav-contact">ご相談</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container works-page">
+      <p class="breadcrumb"><a href="index.html">トップ</a> ／ 設計実績</p>
+
+      <div class="split works-head">
+        <h1 class="section-title">設計実績</h1>
+        <div>
+          <p class="section-note">手がけた<wbr>住宅・店舗を、<wbr>完成した<wbr>年の<wbr>新しい<wbr>順に<wbr>並べています。<br class="pc-only">写真を<wbr>選ぶと、<wbr>作品の<wbr>考え方と<wbr>図面を<wbr>ご覧いただけます。</p>
+          <!-- ▼制作サンプル用の注意書き。お客さんに納品するときは、下の1行を削除 -->
+          <p class="sample-note">※ 作品はすべて架空のものです。写真は無料素材サイト<span class="nb">（Unsplash）</span>の画像を使っています。</p>
+        </div>
+      </div>
+
+      <!-- ▼作品の足し方（新しい作品ほど上に置く）
+           1. その年の <section class="split year">〜</section> があれば、中の <ul> のいちばん上に <li class="work-card">〜</li> を足す
+           2. その年がまだなければ、<section class="split year">〜</section> を丸ごとコピーして、いちばん上に貼り、年と作品を書き換える
+           ・--focus は、写真を横長に切り取るときに見せたい高さ（0%＝上、100%＝下）
+           ・写真がない作品は、下のほうにある <li class="work-row">〜</li> の形で1行だけ載せる（作品ページは作らなくてよい） -->
+      <section class="split year">
+        <h2 class="year-title">2026年</h2>
+        <ul class="year-works">
+          <li class="work-card" style="--focus: 42%">
+            <a href="work-04.html">
+              <picture>
+                <source type="image/webp" srcset="images/work-04-800.webp 800w, images/work-04-1200.webp 1200w, images/work-04-1800.webp 1800w" sizes="(max-width: 700px) 100vw, 60vw">
+                <img src="images/work-04.jpg" fetchpriority="high" width="1800" height="1200" alt="ペンダント照明が並ぶ飲食店のカウンター">
+              </picture>
+              <div class="work-meta">
+                <h3>灯りの<wbr>カウンター</h3>
+                <p>店舗内装｜<wbr>京都府｜<wbr>飲食店</p>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="split year">
+        <h2 class="year-title">2025年</h2>
+        <ul class="year-works">
+          <li class="work-card">
+            <a href="work-01.html">
+              <picture>
+                <source type="image/webp" srcset="images/work-01-800.webp 800w, images/work-01-1200.webp 1200w, images/work-01-1800.webp 1800w" sizes="(max-width: 700px) 100vw, 60vw">
+                <img src="images/work-01.jpg" width="1800" height="1200" loading="lazy" alt="黒い木の外壁と天窓のある、切妻屋根の住宅の外観">
+              </picture>
+              <div class="work-meta">
+                <h3>森の<wbr>端の<wbr>家</h3>
+                <p>新築住宅｜<wbr>長野県｜<wbr>木造2階建て</p>
+              </div>
+            </a>
+          </li>
+          <li class="work-card">
+            <a href="work-03.html">
+              <picture>
+                <source type="image/webp" srcset="images/work-03-800.webp 800w, images/work-03-1200.webp 1200w, images/work-03-1800.webp 1800w" sizes="(max-width: 700px) 100vw, 60vw">
+                <img src="images/work-03.jpg" width="1800" height="1200" loading="lazy" alt="白い壁に沿って上がる木の階段">
+              </picture>
+              <div class="work-meta">
+                <h3>段々の<wbr>家</h3>
+                <p>リノベーション｜<wbr>神奈川県｜<wbr>木造2階建て</p>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="split year">
+        <h2 class="year-title">2024年</h2>
+        <ul class="year-works">
+          <li class="work-card" style="--focus: 100%">
+            <a href="work-02.html">
+              <picture>
+                <source type="image/webp" srcset="images/work-02-800.webp 800w, images/work-02-1200.webp 1200w, images/work-02-1800.webp 1800w" sizes="(max-width: 700px) 100vw, 60vw">
+                <img src="images/work-02.jpg" width="1800" height="1200" loading="lazy" alt="打ち放しコンクリートの壁と床に落ちる光">
+              </picture>
+              <div class="work-meta">
+                <h3>光の<wbr>溝の<wbr>家</h3>
+                <p>新築住宅｜<wbr>東京都｜<wbr>RC造3階建て</p>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ▼写真のない作品（文字だけの行） -->
+      <section class="split year">
+        <h2 class="year-title">2023年</h2>
+        <ul class="year-works">
+          <li class="work-row">
+            <h3>畑の<wbr>となりの<wbr>平屋</h3>
+            <p>新築住宅｜<wbr>埼玉県｜<wbr>木造平屋建て</p>
+          </li>
+          <li class="work-row">
+            <h3>通りの<wbr>焼き菓子店</h3>
+            <p>店舗内装｜<wbr>東京都｜<wbr>菓子店</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="split year">
+        <h2 class="year-title">2022年</h2>
+        <ul class="year-works">
+          <li class="work-row">
+            <h3>ふたつの<wbr>玄関の<wbr>家</h3>
+            <p>新築住宅｜<wbr>千葉県｜<wbr>木造2階建て</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="split year">
+        <h2 class="year-title">2021年</h2>
+        <ul class="year-works">
+          <li class="work-row">
+            <h3>北窓の<wbr>アトリエ</h3>
+            <p>新築住宅｜<wbr>神奈川県｜<wbr>木造2階建て</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="split year">
+        <h2 class="year-title">2020年</h2>
+        <ul class="year-works">
+          <li class="work-row">
+            <h3>縁側を<wbr>つなぐ<wbr>家</h3>
+            <p>リノベーション｜<wbr>茨城県｜<wbr>木造平屋建て</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="split year">
+        <h2 class="year-title">2018年</h2>
+        <ul class="year-works">
+          <li class="work-row">
+            <h3>細長い<wbr>土地の<wbr>家</h3>
+            <p>新築住宅｜<wbr>東京都｜<wbr>木造3階建て</p>
+          </li>
+          <li class="work-row">
+            <h3>角の<wbr>喫茶店</h3>
+            <p>店舗内装｜<wbr>群馬県｜<wbr>飲食店</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="split year">
+        <h2 class="year-title">2016年</h2>
+        <ul class="year-works">
+          <li class="work-row">
+            <h3>丘の<wbr>上の<wbr>小さな<wbr>家</h3>
+            <p>新築住宅｜<wbr>神奈川県｜<wbr>木造2階建て</p>
+          </li>
+        </ul>
+      </section>
+
+      <a class="line-btn" href="index.html">トップページへ戻る</a>
+    </div>
+  </main>
+
+  <!-- ===================== フッター ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-logo">山並建築設計室</p>
+      <p class="footer-sample">※ この<wbr>サイトは<wbr>制作サンプルです。<wbr>事務所名・<wbr>作品・<wbr>人物は<wbr>すべて<wbr>架空の<wbr>ものです。</p>
+      <p class="copyright"><small>&copy; 2026 Yamanami Architects</small></p>
+    </div>
+  </footer>
+
+  <!-- スマートフォンだけ、画面の下に相談ボタンを出す（お問い合わせ欄・フッターが見えている間は隠れる） -->
+  <nav aria-label="相談ボタン"><a href="index.html#contact" class="sp-cta">設計の相談をする</a></nav>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
